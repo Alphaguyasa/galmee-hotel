@@ -1403,6 +1403,7 @@ export type Database = {
           stay_id: string
         }[]
       }
+      ht_id_photo_view: { Args: { p_stay: string }; Returns: string }
       ht_set_guest_id: {
         Args: {
           p_check_in?: boolean

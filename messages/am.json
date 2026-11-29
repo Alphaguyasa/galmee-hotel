@@ -185,7 +185,16 @@
     "photoRetake": "እንደገና አንሳ",
     "photoRemove": "አስወግድ",
     "photoTooBig": "ፎቶውን በበቂ ሁኔታ ማሳነስ አልተቻለም። ወደ ካርዱ ቀረብ ብለው እንደገና ይሞክሩ።",
-    "photoFailed": "ፎቶው አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ፣ ወይም ያለ ፎቶ ያስገቡ።"
+    "photoFailed": "ፎቶው አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ፣ ወይም ያለ ፎቶ ያስገቡ።",
+    "photoView": "የመታወቂያ ፎቶ ይመልከቱ",
+    "photoViewOpening": "በመክፈት ላይ…",
+    "photoViewTitle": "የመታወቂያ ፎቶ፦ {name}",
+    "photoViewAlt": "የ{name} የመታወቂያ ካርድ ፎቶ",
+    "photoViewClose": "ዝጋ",
+    "photoViewLogged": "ይህ መክፈት በስምዎና በሰዓቱ ይመዘገባል።",
+    "photoViewNotAllowed": "የመታወቂያ ፎቶ መክፈት የሚችሉት ባለቤቱና ሥራ አስኪያጆች ብቻ ናቸው።",
+    "photoViewNone": "ለዚህ ቆይታ የተቀመጠ የመታወቂያ ፎቶ የለም።",
+    "photoViewFailed": "ፎቶው ሊከፈት አልቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
   },
   "errors": {
     "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",

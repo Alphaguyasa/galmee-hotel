@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
@@ -22,6 +23,7 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
   if (!guest) notFound();
   // Reception sees ID numbers in full only on the stay's check-in and the printed register.
   const showId = (n: string) => (profile.role === "staff" ? maskIdNumber(n) : n);
+  const canSeePhotos = profile.role === "owner" || profile.role === "manager";
   return (
     <div className="grid max-w-xl gap-4">
       <header className="grid gap-1">
@@ -53,6 +55,11 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
                   </span>
                 ) : null}
               </Link>
+              {canSeePhotos && s.hasIdPhoto ? (
+                <div className="px-3 pb-3">
+                  <IdPhotoView stay={s.id} guestName={guest.name} compact />
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>

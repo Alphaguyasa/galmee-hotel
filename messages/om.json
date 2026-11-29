@@ -185,7 +185,16 @@
     "photoRetake": "Irra deebi'ii kaasi",
     "photoRemove": "Haqi",
     "photoTooBig": "Suuraan gahaatti xiqqeessuu hin dandeenye. Kaardiitti dhihaadhuu irra deebi'ii yaali.",
-    "photoFailed": "Suuraan hin olkaa'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali, yookaan suuraa malee galchi."
+    "photoFailed": "Suuraan hin olkaa'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali, yookaan suuraa malee galchi.",
+    "photoView": "Suuraa eenyummaa ilaali",
+    "photoViewOpening": "Banamaa jira…",
+    "photoViewTitle": "Suuraa eenyummaa: {name}",
+    "photoViewAlt": "Suuraa kaardii eenyummaa {name}",
+    "photoViewClose": "Cufi",
+    "photoViewLogged": "Banuun kun maqaa keessanii fi yeroo wajjin galmaa'a.",
+    "photoViewNotAllowed": "Suuraa eenyummaa kan banuu danda'an abbaa qabeenyaa fi hoji-gaggeessitoota qofa.",
+    "photoViewNone": "Turtii kanaaf suuraan eenyummaa kuufame hin jiru.",
+    "photoViewFailed": "Suuraan banamuu hin dandeenye. Walqunnamtii mirkaneessaa irra deebi'aa yaalaa."
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",

@@ -185,7 +185,16 @@
     "photoRetake": "Retake",
     "photoRemove": "Remove",
     "photoTooBig": "The photo could not be made small enough. Try again closer to the card.",
-    "photoFailed": "The photo was not saved. Check the connection and try again, or check in without it."
+    "photoFailed": "The photo was not saved. Check the connection and try again, or check in without it.",
+    "photoView": "View ID photo",
+    "photoViewOpening": "Opening…",
+    "photoViewTitle": "ID photo: {name}",
+    "photoViewAlt": "ID card photo of {name}",
+    "photoViewClose": "Close",
+    "photoViewLogged": "This opening is recorded with your name and the time.",
+    "photoViewNotAllowed": "Only the owner and managers can open ID photos.",
+    "photoViewNone": "No ID photo is stored for this stay.",
+    "photoViewFailed": "The photo could not be opened. Check the connection and try again."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

@@ -10,6 +10,7 @@ import {
 import { ActionForm } from "@/components/hotel/action-form";
 import { SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
+import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { MoneyForm } from "@/components/hotel/money-form";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -87,6 +88,8 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           {t("printReceipt")}
         </Link>
       ) : null}
+
+      {canManage && stay.hasIdPhoto ? <IdPhotoView stay={stay.id} guestName={stay.guestName} /> : null}
 
       {canCheckIn && suggestions ? (
         <section className="grid gap-2" aria-labelledby="checkin">

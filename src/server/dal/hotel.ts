@@ -94,6 +94,8 @@ export type StayDetailDTO = {
   idType: string | null;
   idNumber: string | null;
   nationality: string | null;
+  /** Whether an ID photo is stored; the path itself is only handed out by `ht_id_photo_view`. */
+  hasIdPhoto: boolean;
   source: string;
   totals: { nights: number; room: number; charges: number; paid: number; balance: number };
   charges: { id: string; kind: string; description: string | null; amount: number; reversible: boolean; createdAt: string }[];
@@ -105,7 +107,7 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
   const { data: s, error } = await supabase
     .from("ht_stays")
     .select(
-      "id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
+      "id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
     )
     .eq("id", id)
     .maybeSingle();
@@ -137,6 +139,7 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
     idType: s.id_type,
     idNumber: s.id_number,
     nationality: s.nationality,
+    hasIdPhoto: Boolean(s.id_photo_path),
     source: s.source,
     totals: {
       nights: t.nights,
@@ -349,7 +352,7 @@ export async function searchGuests(q: string): Promise<GuestRowDTO[]> {
 }
 
 export type GuestDetailDTO = GuestRowDTO & {
-  stays: { id: string; roomNumber: string; checkIn: string; checkOut: string; status: StayDetailDTO["status"]; idType: string | null; idNumber: string | null }[];
+  stays: { id: string; roomNumber: string; checkIn: string; checkOut: string; status: StayDetailDTO["status"]; idType: string | null; idNumber: string | null; hasIdPhoto: boolean }[];
 };
 
 export async function getGuest(id: string): Promise<GuestDetailDTO | null> {
@@ -358,7 +361,7 @@ export async function getGuest(id: string): Promise<GuestDetailDTO | null> {
     supabase.from("customer_balances").select("customer_id, name, phone, balance").eq("customer_id", id).maybeSingle(),
     supabase
       .from("ht_stays")
-      .select("id, check_in, check_out, status, id_type, id_number, ht_rooms(number)")
+      .select("id, check_in, check_out, status, id_type, id_number, id_photo_path, ht_rooms(number)")
       .eq("customer_id", id)
       .order("check_in", { ascending: false })
       .limit(100),
@@ -378,6 +381,7 @@ export async function getGuest(id: string): Promise<GuestDetailDTO | null> {
       status: s.status as StayDetailDTO["status"],
       idType: s.id_type,
       idNumber: s.id_number,
+      hasIdPhoto: Boolean(s.id_photo_path),
     })),
   };
 }
