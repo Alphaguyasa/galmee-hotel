@@ -30,6 +30,7 @@ npm run dev
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key (row level security protects the data) |
+| `SENTRY_DSN` | Optional, server only: sends server errors to Sentry (`src/instrumentation.ts`): error, stack, route and path only, never cookies, query strings or form data. Unset means nothing is sent |
 
 Secret keys for SMS, Telegram and payments live in Supabase Edge Function secrets, never in this repo.
 
