@@ -16,7 +16,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [ ] Rate plan management screen (seasonal prices)
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
 - [ ] Company/credit statements on the shared credit ledger
-- [ ] Staff invite and role gates
+- [x] Staff invite and role gates
 - [x] Export all tenant data to Excel
 
 ## Front desk
@@ -39,7 +39,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] next-intl with `am`, `om`, `en`; language switcher; Ethiopic-friendly font (Noto Sans Ethiopic)
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
-- [ ] Staff management (owner only): invite staff, set role
+- [x] Staff management (owner only): invite staff, set role
 - [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
