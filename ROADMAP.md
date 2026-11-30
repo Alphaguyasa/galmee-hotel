@@ -15,7 +15,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [ ] Offline check-in
 - [ ] Rate plan management screen (seasonal prices)
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
-- [ ] Company/credit statements on the shared credit ledger
+- [x] Company/credit statements on the shared credit ledger
 - [x] Staff invite and role gates
 - [x] Export all tenant data to Excel
 
@@ -45,7 +45,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 ## M1: Core screens
 
 - [x] Customers: list, search by name/phone, detail with balance
-- [ ] Payments and credit: record payment, credit statement
+- [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
 - [x] Offline queue for the main money action with sync status indicator
 
