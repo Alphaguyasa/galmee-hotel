@@ -238,7 +238,17 @@
     "noMatch": "No guest matches that search.",
     "owes": "Owes {amount}",
     "stays": "Stays",
-    "noStays": "No stays yet."
+    "noStays": "No stays yet.",
+    "payTitle": "Take a payment on the balance",
+    "payAction": "Record payment",
+    "payDone": "Payment recorded.",
+    "statement": "Credit statement ({count, plural, one {# entry} other {# entries}})",
+    "statementDate": "Date",
+    "statementAmount": "Amount",
+    "statementBalance": "Balance",
+    "lineDebt": "Left on credit at check-out",
+    "lineRepayment": "Paid",
+    "openStay": "Open the stay"
   },
   "requests": {
     "title": "Booking requests",

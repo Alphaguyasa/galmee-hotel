@@ -238,7 +238,17 @@
     "noMatch": "Keessummaan wal fakkaatu hin jiru.",
     "owes": "Liqii {amount}",
     "stays": "Turtiiwwan",
-    "noStays": "Ammaaf turtiin hin jiru."
+    "noStays": "Ammaaf turtiin hin jiru.",
+    "payTitle": "Kaffaltii hambaa irratti fudhadhu",
+    "payAction": "Kaffaltii galmeessi",
+    "payDone": "Kaffaltiin galmeeffameera.",
+    "statement": "Ibsa liqii ({count} galmee)",
+    "statementDate": "Guyyaa",
+    "statementAmount": "Hanga",
+    "statementBalance": "Hambaa",
+    "lineDebt": "Yeroo ba'umsaa liqiin hafe",
+    "lineRepayment": "Kaffalame",
+    "openStay": "Turtii bani"
   },
   "requests": {
     "title": "Gaaffilee qabiinsaa",

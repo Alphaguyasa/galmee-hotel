@@ -129,3 +129,16 @@ export const siteSchema = z.object({
     .transform((v) => v || undefined),
   published: z.string().transform((v) => v === "on"),
 });
+
+/** A guest or company paying off (part of) what they owe on credit. */
+export const repaymentSchema = z.object({
+  customer: uuid,
+  amount: z.coerce
+    .number()
+    .positive()
+    .max(100_000_000)
+    .refine((v) => Math.round(v * 100) === v * 100),
+  method: z.enum(["cash", "telebirr", "cbe_birr", "bank", "other"]),
+  reference: optionalText(80),
+  clientRef: uuid,
+});

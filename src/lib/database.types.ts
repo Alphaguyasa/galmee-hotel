@@ -1505,6 +1505,7 @@ export type Database = {
         Args: {
           p_amount: number
           p_customer: string
+          p_client_ref?: string
           p_method?: Database["public"]["Enums"]["pay_method"]
           p_reference?: string
         }

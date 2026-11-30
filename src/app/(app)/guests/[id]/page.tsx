@@ -1,20 +1,28 @@
 import Link from "next/link";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { notFound } from "next/navigation";
+import { payBalanceAction } from "@/actions/guests";
+import { ActionForm } from "@/components/hotel/action-form";
+import { SelectField } from "@/components/hotel/fields";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { maskIdNumber } from "@/lib/guest-register";
 import { formatBirr } from "@/lib/money";
-import { getGuest } from "@/server/dal/hotel";
+import { getGuest, getStatement } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
+
+const METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 
 export default async function GuestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [guest, { profile }, t, tStay, locale] = await Promise.all([
+  const [guest, statement, { profile }, t, tStay, locale] = await Promise.all([
     getGuest(id),
+    getStatement(id),
     getSession(),
     getTranslations("guests"),
     getTranslations("stay"),
@@ -24,6 +32,7 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
   // Reception sees ID numbers in full only on the stay's check-in and the printed register.
   const showId = (n: string) => (profile.role === "staff" ? maskIdNumber(n) : n);
   const canSeePhotos = profile.role === "owner" || profile.role === "manager";
+  const methods = METHODS.map((m) => ({ value: m, label: tStay(`methods.${m}`) }));
   return (
     <div className="grid max-w-xl gap-4">
       <header className="grid gap-1">
@@ -37,6 +46,64 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
           <p className="num font-semibold text-destructive">{t("owes", { amount: formatBirr(guest.balance, locale) })}</p>
         ) : null}
       </header>
+
+      {statement.balance > 0 ? (
+        <section className="grid gap-2 rounded-md border bg-card p-3" aria-labelledby="pay">
+          <h2 id="pay" className="text-lg font-semibold">{t("payTitle")}</h2>
+          {/* A fresh client_ref on every render: a double tap records one payment; after it the page re-renders. */}
+          <ActionForm key={statement.lines.length} action={payBalanceAction} submitLabel={t("payAction")} doneLabel={t("payDone")}>
+            <input type="hidden" name="customer" value={guest.id} />
+            <input type="hidden" name="clientRef" value={crypto.randomUUID()} />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-2">
+                <Label htmlFor="payAmount">{tStay("amountNow")}</Label>
+                <Input id="payAmount" name="amount" inputMode="decimal" defaultValue={statement.balance} className="num" required />
+              </div>
+              <SelectField name="method" label={tStay("method")} defaultValue="cash" options={methods} />
+            </div>
+            <input type="hidden" name="reference" value="" />
+          </ActionForm>
+        </section>
+      ) : null}
+
+      {statement.lines.length > 0 ? (
+        <details className="rounded-md border bg-card">
+          <summary className="flex min-h-12 cursor-pointer items-center px-3 font-semibold">
+            {t("statement", { count: statement.lines.length })}
+          </summary>
+          <table className="w-full text-sm">
+            <thead className="text-left text-muted-foreground">
+              <tr>
+                <th className="px-3 py-1 font-medium">{t("statementDate")}</th>
+                <th className="px-1 py-1 text-right font-medium">{t("statementAmount")}</th>
+                <th className="px-3 py-1 text-right font-medium">{t("statementBalance")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {[...statement.lines].reverse().map((l, i) => (
+                <tr key={i}>
+                  <td className="px-3 py-2">
+                    <span className="num">{formatEthiopianDate(l.at, locale, { withEra: false })}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {l.type === "debt" ? t("lineDebt") : t("lineRepayment")}
+                    </span>
+                    {l.stayId ? (
+                      <Link href={`/stays/${l.stayId}`} className="text-xs text-primary underline underline-offset-4">
+                        {t("openStay")}
+                      </Link>
+                    ) : null}
+                  </td>
+                  <td className={`num px-1 py-2 text-right whitespace-nowrap ${l.type === "debt" ? "text-owed" : "text-money-in"}`}>
+                    {l.type === "debt" ? "+" : "−"}
+                    {formatBirr(l.amount, locale)}
+                  </td>
+                  <td className="num px-3 py-2 text-right font-semibold whitespace-nowrap">{formatBirr(l.balanceAfter, locale)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ) : null}
       <h2 className="text-lg font-semibold">{t("stays")}</h2>
       {guest.stays.length === 0 ? (
         <p className="text-muted-foreground">{t("noStays")}</p>

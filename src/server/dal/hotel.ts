@@ -6,6 +6,7 @@ import type { BoardStatus } from "@/lib/room-board";
 import { addDays } from "@/lib/room-board";
 import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
+import { statementLines, type StatementLineDTO } from "@/lib/statement";
 
 export type BoardRoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean };
 export type BoardStayDTO = {
@@ -572,5 +573,39 @@ export const getRegisterRows = cache(async (day: string): Promise<RegisterRowDTO
 export async function logRegisterPrint(day: string): Promise<MutationResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("ht_log_register_print", { p_date: day });
+  return error ? fail(error.message) : { ok: true, data: undefined };
+}
+
+/** A guest's or company's credit statement: every debt and repayment, oldest first, with the running balance. */
+export async function getStatement(customerId: string): Promise<{ lines: StatementLineDTO[]; balance: number }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("credit_ledger")
+    .select("type, amount, created_at, ref_table, ref_id")
+    .eq("customer_id", customerId)
+    .order("created_at", { ascending: true })
+    .limit(2000);
+  if (error) throw new Error("statement_unavailable");
+  return statementLines(data);
+}
+
+/** Records a payment against what a guest owes on credit (core record_repayment), never more than the balance. */
+export async function recordRepayment(input: {
+  customer: string;
+  amount: number;
+  method: "cash" | "telebirr" | "cbe_birr" | "bank" | "other";
+  reference?: string;
+  clientRef: string;
+}): Promise<MutationResult> {
+  const { balance } = await getStatement(input.customer);
+  if (input.amount > balance) return { ok: false, error: "overpayment" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("record_repayment", {
+    p_customer: input.customer,
+    p_amount: input.amount,
+    p_method: input.method,
+    p_reference: input.reference,
+    p_client_ref: input.clientRef,
+  });
   return error ? fail(error.message) : { ok: true, data: undefined };
 }

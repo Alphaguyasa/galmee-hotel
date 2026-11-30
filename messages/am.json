@@ -238,7 +238,17 @@
     "noMatch": "የሚዛመድ እንግዳ የለም።",
     "owes": "ዕዳ {amount}",
     "stays": "ቆይታዎች",
-    "noStays": "እስካሁን ቆይታ የለም።"
+    "noStays": "እስካሁን ቆይታ የለም።",
+    "payTitle": "በቀሪ ዕዳው ላይ ክፍያ ይቀበሉ",
+    "payAction": "ክፍያውን መዝግብ",
+    "payDone": "ክፍያው ተመዝግቧል።",
+    "statement": "የዱቤ መግለጫ ({count} ግቤቶች)",
+    "statementDate": "ቀን",
+    "statementAmount": "መጠን",
+    "statementBalance": "ቀሪ",
+    "lineDebt": "በመውጫ ጊዜ በዱቤ የቀረ",
+    "lineRepayment": "የተከፈለ",
+    "openStay": "ቆይታውን ክፈት"
   },
   "requests": {
     "title": "የቦታ ማስያዣ ጥያቄዎች",
