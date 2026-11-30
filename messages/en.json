@@ -45,7 +45,8 @@
     "submit": "Start using Galmee",
     "error": "Could not create the hotel. Please try again.",
     "errorPhone": "Enter an Ethiopian phone number, for example 0911 234 567.",
-    "errorRequired": "Fill in all three fields."
+    "errorRequired": "Fill in all three fields.",
+    "haveCode": "Joining a hotel as staff? Enter your invite code"
   },
   "home": {
     "welcome": "Welcome, {name}"
@@ -300,7 +301,8 @@
     "phone": "Phone (optional)",
     "published": "Show the website to the public",
     "telegram": "Reception Telegram chat ID (optional)",
-    "telegramHint": "Website requests are sent to this Telegram chat."
+    "telegramHint": "Website requests are sent to this Telegram chat.",
+    "staffLink": "Staff and invites"
   },
   "site": {
     "rooms": "Rooms",

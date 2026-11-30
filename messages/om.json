@@ -45,7 +45,8 @@
     "submit": "Galmee fayyadamuu jalqabi",
     "error": "Hoteela uumuun hin danda'amne. Maaloo irra deebi'ii yaali.",
     "errorPhone": "Lakkoofsa bilbila Itoophiyaa galchi, fkn 0911 234 567.",
-    "errorRequired": "Bakkeewwan sadanuu guuti."
+    "errorRequired": "Bakkeewwan sadanuu guuti.",
+    "haveCode": "Hoteelatti akka hojjetaatti makamaa jirtuu? Koodii affeerraa keessanii galchaa"
   },
   "home": {
     "welcome": "Baga nagaan dhufte, {name}"
@@ -300,7 +301,8 @@
     "phone": "Bilbila (yoo jiraate)",
     "published": "Marsariitii ummataaf agarsiisi",
     "telegram": "Lakkoofsa chaatii Telegram simataa (yoo jiraate)",
-    "telegramHint": "Gaaffileen marsariitii chaatii Telegram kanatti ergamu."
+    "telegramHint": "Gaaffileen marsariitii chaatii Telegram kanatti ergamu.",
+    "staffLink": "Hojjettootaa fi affeerraa"
   },
   "site": {
     "rooms": "Kutaalee",
