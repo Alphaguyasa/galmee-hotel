@@ -609,3 +609,24 @@ export async function recordRepayment(input: {
   });
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
+
+/** Every phone number already on a guest of this hotel (RLS limits it to the caller's hotel). */
+export async function listGuestPhones(): Promise<string[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("customers").select("phone").not("phone", "is", null).limit(10_000);
+  if (error) throw new Error("guests_unavailable");
+  return data.flatMap((r) => (r.phone ? [r.phone] : []));
+}
+
+/** Adds many guests in one insert; all or nothing. Returns how many were added, or null on error. */
+export async function addGuests(rows: { name: string; phone: string | null; creditLimit: number | null }[]): Promise<number | null> {
+  if (rows.length === 0) return 0;
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("customers")
+    .insert(
+      rows.map((r) => ({ name: r.name, phone: r.phone, credit_limit: r.creditLimit })),
+      { count: "exact" },
+    );
+  return error ? null : (count ?? rows.length);
+}

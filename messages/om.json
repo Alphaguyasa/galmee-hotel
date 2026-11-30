@@ -501,5 +501,34 @@
       "rows": "Tarreewwan",
       "truncated": "Tarree {cap} jalqabaa qofa; garagalcha guutuu gaafadhu"
     }
+  },
+  "guestImport": {
+    "title": "Keessummoota faayilii irraa galchuu",
+    "link": "Keessummoonni idilee ykn dhaabbileen kee Excel keessa jiru? Tarree isaanii galchi",
+    "intro": "Excel ykn Google Sheets irraa keessummoota ykn dhaabbilee hedduu yeroo tokkotti galchi. Dura fuula sana akka CSV-tti olkaa'i (File > Save as > CSV).",
+    "format": "Tarreewwan: maqaa, bilbila, daangaa liqaa (sarara mataduree waliin ykn malee). Kan barbaachisu maqaa qofa. Turtiiwwanii fi liqiin booda galfamu.",
+    "file": "Faayilii CSV",
+    "fileHint": "Faayilii tokkoon hanga keessumaa {max}.",
+    "willAdd": "Keessummoota galfaman: {count}",
+    "andMore": "…fi kan biroo {count}",
+    "willSkip": "Sararoota darbaman: {count}",
+    "problemLine": "Sarara {line}: {reason}",
+    "problem_name": "maqaan hin jiru ykn baay'ee dheeraa dha",
+    "problem_phone": "lakkoofsi bilbilaa hin beekamne",
+    "problem_creditLimit": "daangaan liqaa lakkoofsa miti",
+    "problem_duplicateInFile": "lakkoofsa bilbilaa sarara duraa wajjin tokko",
+    "problem_alreadyACustomer": "lakkoofsa bilbilaa kanaan keessumaan duraan jira",
+    "tooMany": "Keessummoota {max} jalqabaa qofatu galfama. Kan hafan faayilii biraatiin galchi.",
+    "noPhoneColumn": "Tarreen bilbilaa hin argamne; keessummoonni lakkoofsa bilbilaa malee galfamu.",
+    "add": "Keessumaa {count} galchi",
+    "addNone": "Keessummoota galchi",
+    "done": "Keessummoota {count} galfamaniiru.",
+    "doneSkipped": "Sararoota {count} darbamaniiru.",
+    "toGuests": "Keessummoota ilaali",
+    "errorRole": "Keessummoota faayilii irraa galchuu kan danda'u abbaa qabeenyaa ykn hoggantaa qofa.",
+    "errorEmpty": "Dura faayilii CSV filadhu.",
+    "errorTooBig": "Faayiliin kun baay'ee guddaa dha. Faayilii hanga keessumaa 500 qabanitti qoodi.",
+    "errorNothing": "Faayilii kana keessaa keessumaan galfamuu danda'u hin jiru.",
+    "errorSave": "Galmeessuun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
   }
 }

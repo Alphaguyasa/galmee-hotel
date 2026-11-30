@@ -501,5 +501,34 @@
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
     }
+  },
+  "guestImport": {
+    "title": "Import guests",
+    "link": "Have your regular guests or companies in Excel? Import the list",
+    "intro": "Add many guests or companies at once from Excel or Google Sheets. Save the sheet as CSV first (File > Save as > CSV).",
+    "format": "Columns: name, phone, credit limit (with or without a header row). Only the name is needed. Stays and balances are added later.",
+    "file": "CSV file",
+    "fileHint": "Up to {max} guests per file.",
+    "willAdd": "{count, plural, =0 {No guests to add} =1 {1 guest will be added} other {# guests will be added}}",
+    "andMore": "…and {count} more",
+    "willSkip": "{count, plural, =1 {1 line will be skipped:} other {# lines will be skipped:}}",
+    "problemLine": "Line {line}: {reason}",
+    "problem_name": "name missing or too long",
+    "problem_phone": "phone number not recognised",
+    "problem_creditLimit": "credit limit is not a number",
+    "problem_duplicateInFile": "same phone number as an earlier line",
+    "problem_alreadyACustomer": "already a guest with this phone number",
+    "tooMany": "Only the first {max} guests are added. Import the rest in a second file.",
+    "noPhoneColumn": "No phone column was found, so guests are added without phone numbers.",
+    "add": "{count, plural, =1 {Add 1 guest} other {Add # guests}}",
+    "addNone": "Add guests",
+    "done": "{count, plural, =1 {1 guest added.} other {# guests added.}}",
+    "doneSkipped": "{count, plural, =1 {1 line was skipped.} other {# lines were skipped.}}",
+    "toGuests": "See guests",
+    "errorRole": "Only the owner or a manager can import guests.",
+    "errorEmpty": "Pick a CSV file first.",
+    "errorTooBig": "This file is too big. Split it into files of up to 500 guests.",
+    "errorNothing": "No guest in this file can be added.",
+    "errorSave": "Could not save. Check your connection and try again."
   }
 }

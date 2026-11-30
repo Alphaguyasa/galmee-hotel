@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { ActionState } from "@/actions/stays";
 import * as hotel from "@/server/dal/hotel";
-import { getUserId } from "@/server/dal/session";
+import { MAX_IMPORT_CHARS, planImport } from "@/lib/guest-import";
+import { getSession, getUserId } from "@/server/dal/session";
 import { formToObject, repaymentSchema } from "@/server/validation";
 
 /** Payment on a guest's credit balance. Any member may take it; the RPC re-checks the tenant. */
@@ -17,4 +18,23 @@ export async function payBalanceAction(_prev: ActionState, formData: FormData): 
   revalidatePath(`/guests/${parsed.data.customer}`);
   revalidatePath("/guests");
   return { done: true };
+}
+
+export type ImportState = { error?: string; added?: number; skipped?: number } | undefined;
+
+/** Adds the guests of a CSV file. The file is read again here; nothing from the browser preview is trusted. */
+export async function importGuestsAction(_prev: ImportState, formData: FormData): Promise<ImportState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+
+  const csv = formData.get("csv");
+  if (typeof csv !== "string" || csv.trim() === "") return { error: "errorEmpty" };
+  if (csv.length > MAX_IMPORT_CHARS) return { error: "errorTooBig" };
+
+  const plan = planImport(csv, await hotel.listGuestPhones());
+  if (plan.rows.length === 0) return { error: "errorNothing" };
+  const added = await hotel.addGuests(plan.rows);
+  if (added === null) return { error: "errorSave" };
+  revalidatePath("/guests");
+  return { added, skipped: plan.problems.length };
 }
