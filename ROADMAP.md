@@ -17,7 +17,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
 - [ ] Company/credit statements on the shared credit ledger
 - [ ] Staff invite and role gates
-- [ ] Export all tenant data to Excel
+- [x] Export all tenant data to Excel
 
 ## Front desk
 
@@ -84,7 +84,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
 - [ ] Data import from Excel/CSV
-- [ ] Export all tenant data to Excel
+- [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps
 
