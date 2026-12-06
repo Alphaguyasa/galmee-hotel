@@ -199,7 +199,9 @@
     "photoViewLogged": "Banuun kun maqaa keessanii fi yeroo wajjin galmaa'a.",
     "photoViewNotAllowed": "Suuraa eenyummaa kan banuu danda'an abbaa qabeenyaa fi hoji-gaggeessitoota qofa.",
     "photoViewNone": "Turtii kanaaf suuraan eenyummaa kuufame hin jiru.",
-    "photoViewFailed": "Suuraan banamuu hin dandeenye. Walqunnamtii mirkaneessaa irra deebi'aa yaalaa."
+    "photoViewFailed": "Suuraan banamuu hin dandeenye. Walqunnamtii mirkaneessaa irra deebi'aa yaalaa.",
+    "ratePlan": "Gatii",
+    "usualRate": "Gatii idilee kutaa sanaa"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -232,7 +234,9 @@
     "id_number_required": "Gosa eenyummaa kanaaf lakkoofsa galchi.",
     "too_long": "Dirree tokko baay'ee dheeraa dha.",
     "too_late": "Turtiin kun guyyaa tokkoo ol dura xumurameera. Odeeffannoon galmee isaa hin jijjiiramu.",
-    "invalid_photo_path": "Suuraan eenyummaa kan turtii kanaa miti. Irra deebi'ii kaasi."
+    "invalid_photo_path": "Suuraan eenyummaa kan turtii kanaa miti. Irra deebi'ii kaasi.",
+    "plan_exists": "Gosa kutaa kanaaf gatiin maqaa kanaan duraan jira.",
+    "default_inactive": "Gatiin idilee hin dhaamu. Dura gatii biraa idilee godhaa."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -316,7 +320,8 @@
     "published": "Marsariitii ummataaf agarsiisi",
     "telegram": "Lakkoofsa chaatii Telegram simataa (yoo jiraate)",
     "telegramHint": "Gaaffileen marsariitii chaatii Telegram kanatti ergamu.",
-    "staffLink": "Hojjettootaa fi affeerraa"
+    "staffLink": "Hojjettootaa fi affeerraa",
+    "ratesLink": "Gatii yeroo fi dhaabbataa"
   },
   "site": {
     "rooms": "Kutaalee",
@@ -534,5 +539,24 @@
     "errorTooBig": "Faayiliin kun baay'ee guddaa dha. Faayilii hanga keessumaa 500 qabanitti qoodi.",
     "errorNothing": "Faayilii kana keessaa keessumaan galfamuu danda'u hin jiru.",
     "errorSave": "Galmeessuun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali."
+  },
+  "rates": {
+    "title": "Gatii",
+    "intro": "Gosni kutaa hundi gatii idilee qaba; galmee hundaaf fi weebsaayitii keessan irratti fayyada. Gatii biroo kan akka Yeroo ayyaanaa ykn Dhaabbata dabalaa, achiis yeroo tokkoof isa tokko gatii idilee godhaa booda deebisaa. Simattoonnis yeroo galmeessan gatii filachuu danda'u.",
+    "usual": "Gatii idilee",
+    "off": "Dhaamseera",
+    "makeUsual": "Gatii idilee godhi",
+    "switchOff": "Dhaamsi",
+    "switchOn": "Banii",
+    "price": "Gatii halkan tokkoo (birrii)",
+    "save": "Gatii olkaa'i",
+    "saved": "Gatiin olkaa'ameera.",
+    "addTitle": "Gatii {type}f dabali",
+    "name": "Maqaa",
+    "nameHint": "Fakkeenyaaf Yeroo ayyaanaa, Dhaabbata ykn Turtii dheeraa.",
+    "add": "Gatii dabali",
+    "added": "Gatiin dabalameera.",
+    "noRates": "Ammaaf gatiin hin jiru.",
+    "back": "Gara Qindaa'inaatti deebi'i"
   }
 }

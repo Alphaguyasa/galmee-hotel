@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Users } from "lucide-react";
+import { Tags, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addRoomAction, addRoomTypeAction, saveSiteAction, setRateAction, setRoomServiceAction } from "@/actions/settings";
 import { ActionForm } from "@/components/hotel/action-form";
@@ -32,6 +32,13 @@ export default async function SettingsPage() {
       >
         <Users aria-hidden className="size-5" />
         {t("staffLink")}
+      </Link>
+      <Link
+        href="/settings/rates"
+        className="inline-flex min-h-12 items-center gap-2 rounded-md border border-border bg-card px-4 py-3 font-semibold"
+      >
+        <Tags aria-hidden className="size-5" />
+        {t("ratesLink")}
       </Link>
 
       <section className="grid gap-3" aria-labelledby="types">

@@ -9,7 +9,8 @@ import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { daysBetween } from "@/lib/ethiopian-date";
 import { addDays, addisToday, firstFreeRoom } from "@/lib/room-board";
-import { getRequest, listBoardStays, listRoomRates, listRooms } from "@/server/dal/hotel";
+import { extraRateOptions } from "@/lib/rate-plans";
+import { getRequest, listBoardStays, listRatePlans, listRoomRates, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { dayParam, uuidParam } from "@/server/validation";
 
@@ -19,10 +20,11 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
   const request = uuidParam.safeParse(params.request).success ? await getRequest(params.request!) : null;
   const checkIn = request?.checkIn ?? (dayParam.safeParse(params.in).success && params.in! >= today ? params.in! : today);
   const checkOut = request?.checkOut ?? addDays(checkIn, 1);
-  const [{ profile }, rooms, rates, t, locale] = await Promise.all([
+  const [{ profile }, rooms, rates, ratePlans, t, locale] = await Promise.all([
     getSession(),
     listRooms(),
     listRoomRates(),
+    listRatePlans(),
     getTranslations("stay"),
     getLocale() as Promise<Locale>,
   ]);
@@ -39,6 +41,8 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
       const rate = rateByRoom.get(r.id);
       return { value: r.id, label: `${r.number} · ${r.typeName}${rate != null ? ` · ${formatBirr(rate, locale)}` : ""}` };
     });
+
+  const extraRates = extraRateOptions(ratePlans, (n) => formatBirr(n, locale));
 
   return (
     <div className="grid max-w-md gap-4">
@@ -75,6 +79,14 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
           defaultValue={request ? "website" : "walk_in"}
           options={(["walk_in", "phone", "website", "other"] as const).map((s) => ({ value: s, label: t(`sources.${s}`) }))}
         />
+        {extraRates.length > 0 ? (
+          <SelectField
+            name="ratePlan"
+            label={t("ratePlan")}
+            defaultValue=""
+            options={[{ value: "", label: t("usualRate") }, ...extraRates]}
+          />
+        ) : null}
         {canOverride ? (
           <div className="grid gap-2">
             <Label htmlFor="nightlyRate">{t("rateOverride")}</Label>
