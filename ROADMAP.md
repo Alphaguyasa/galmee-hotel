@@ -84,7 +84,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [x] Receipt printing (58/80 mm thermal) and Telegram receipt (share to Telegram from the receipt screen)
 - [x] Data import from Excel/CSV
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
