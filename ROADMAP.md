@@ -12,6 +12,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-after: Tier 2 and 3
 
 - [x] Offline queue for stay payments and extra charges (wait on the phone, sync chip, sent once when back online)
+- [x] Owners see payments and charges still waiting on reception phones, and entries the server refused (home screen)
 - [ ] Offline check-in
 - [ ] Rate plan management screen (seasonal prices)
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
