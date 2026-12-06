@@ -28,7 +28,7 @@ function refresh(stay: string) {
 export async function createStayAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireLogin();
   const parsed = newStaySchema.safeParse({
-    ...formToObject(formData, ["room", "guestName", "guestPhone", "checkIn", "checkOut", "adults", "children", "nightlyRate", "source", "clientRef", "request"]),
+    ...formToObject(formData, ["room", "guestName", "guestPhone", "checkIn", "checkOut", "adults", "children", "nightlyRate", "ratePlan", "source", "clientRef", "request"]),
     checkInNow: formData.get("checkInNow") ?? "off",
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "guestPhone" ? "phone" : "form" };

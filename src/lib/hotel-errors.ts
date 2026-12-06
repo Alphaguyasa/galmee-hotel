@@ -24,7 +24,7 @@ const KNOWN = [
   "invalid_photo_path",
 ] as const;
 
-export type HotelErrorKey = (typeof KNOWN)[number] | "room_exists" | "slug_taken" | "generic";
+export type HotelErrorKey = (typeof KNOWN)[number] | "room_exists" | "slug_taken" | "plan_exists" | "default_inactive" | "generic";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function hotelErrorKey(message: string | undefined): HotelErrorKey {

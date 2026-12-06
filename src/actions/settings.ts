@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type { ActionState } from "@/actions/stays";
 import * as hotel from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
-import { formToObject, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
+import { formToObject, ratePlanPriceSchema, ratePlanSchema, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
 
 // RLS already limits these writes to owners and managers; this returns a clear message first.
 async function requireManager(): Promise<boolean> {
@@ -15,6 +15,7 @@ async function requireManager(): Promise<boolean> {
 
 function refresh() {
   revalidatePath("/settings");
+  revalidatePath("/settings/rates");
   revalidatePath("/");
 }
 
@@ -36,6 +37,41 @@ export async function setRateAction(_prev: ActionState, formData: FormData): Pro
   if (!result.ok) return { error: result.error };
   refresh();
   return { done: true };
+}
+
+export async function addRatePlanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = ratePlanSchema.safeParse(formToObject(formData, ["roomType", "name", "rate"]));
+  if (!parsed.success) return { error: "form" };
+  const result = await hotel.addRatePlan(parsed.data);
+  if (!result.ok) return { error: result.error };
+  refresh();
+  return { done: true };
+}
+
+export async function setRatePlanPriceAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = ratePlanPriceSchema.safeParse(formToObject(formData, ["plan", "rate"]));
+  if (!parsed.success) return { error: "form" };
+  const result = await hotel.setRatePlanPrice(parsed.data.plan, parsed.data.rate);
+  if (!result.ok) return { error: result.error };
+  refresh();
+  return { done: true };
+}
+
+export async function setRatePlanActiveAction(plan: string, active: boolean): Promise<void> {
+  if (!(await requireManager())) redirect("/");
+  if (!uuidParam.safeParse(plan).success) return;
+  await hotel.setRatePlanActive(plan, active);
+  refresh();
+}
+
+export async function makeRatePlanDefaultAction(plan: string): Promise<void> {
+  if (!(await requireManager())) redirect("/");
+  if (!uuidParam.safeParse(plan).success) return;
+  await hotel.makeRatePlanDefault(plan);
+  refresh();
+  revalidatePath("/h/[slug]", "page");
 }
 
 export async function addRoomAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

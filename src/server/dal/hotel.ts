@@ -8,6 +8,7 @@ import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
+import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
 
 export type BoardRoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean };
 export type BoardStayDTO = {
@@ -171,6 +172,7 @@ export async function createStay(input: {
   adults: number;
   children: number;
   nightlyRate?: number;
+  ratePlan?: string;
   source: string;
   checkInNow: boolean;
   clientRef: string;
@@ -184,6 +186,7 @@ export async function createStay(input: {
     p_guest_name: input.guestName,
     p_guest_phone: input.guestPhone,
     p_nightly_rate: input.nightlyRate,
+    p_rate_plan: input.ratePlan,
     p_adults: input.adults,
     p_children: input.children,
     p_source: input.source,
@@ -321,6 +324,78 @@ export async function setDefaultRate(roomType: string, rate: number): Promise<Mu
     .from("ht_rate_plans")
     .insert({ room_type_id: roomType, name: "Standard", nightly_rate: rate, is_default: true });
   return insertError ? fail(insertError.message) : { ok: true, data: undefined };
+}
+
+/** Every rate of every room type, for the rates screen and the new-stay form. */
+export const listRatePlans = cache(async (): Promise<RoomTypeRatesDTO[]> => {
+  const supabase = await createClient();
+  const [{ data: types, error: e1 }, { data: plans, error: e2 }] = await Promise.all([
+    supabase.from("ht_room_types").select("id, name").order("sort_order").order("name"),
+    supabase.from("ht_rate_plans").select("id, room_type_id, name, nightly_rate, is_default, active"),
+  ]);
+  if (e1 || e2) throw new Error("rates_unavailable");
+  return groupRatePlans(types ?? [], plans ?? []);
+});
+
+/** A named extra rate ("Holiday season", "Company") next to the room type's usual one. */
+export async function addRatePlan(input: { roomType: string; name: string; rate: number }): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("ht_rate_plans")
+    .insert({ room_type_id: input.roomType, name: input.name, nightly_rate: input.rate, is_default: false });
+  if (error?.code === "23505") return { ok: false, error: "plan_exists" };
+  return error ? fail(error.message) : { ok: true, data: undefined };
+}
+
+export async function setRatePlanPrice(plan: string, rate: number): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("ht_rate_plans").update({ nightly_rate: rate }).eq("id", plan).select("id");
+  if (error) return fail(error.message);
+  return data?.length ? { ok: true, data: undefined } : { ok: false, error: "rate_not_found" };
+}
+
+/** Switches a rate off or back on. The usual rate stays on: make another one usual first. */
+export async function setRatePlanActive(plan: string, active: boolean): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_rate_plans")
+    .update({ active })
+    .eq("id", plan)
+    .eq("is_default", false)
+    .select("id");
+  if (error) return fail(error.message);
+  return data?.length ? { ok: true, data: undefined } : { ok: false, error: "default_inactive" };
+}
+
+/**
+ * Makes a rate the one every booking and the website use for its room type, e.g. the holiday
+ * season rate during Timket. Only one usual rate per room type is allowed (unique index), so the
+ * old one is cleared first and put back if the switch fails.
+ */
+export async function makeRatePlanDefault(plan: string): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data: target, error } = await supabase
+    .from("ht_rate_plans")
+    .select("id, room_type_id, is_default")
+    .eq("id", plan)
+    .maybeSingle();
+  if (error) return fail(error.message);
+  if (!target) return { ok: false, error: "rate_not_found" };
+  if (target.is_default) return { ok: true, data: undefined };
+  const { data: previous, error: clearError } = await supabase
+    .from("ht_rate_plans")
+    .update({ is_default: false })
+    .eq("room_type_id", target.room_type_id)
+    .eq("is_default", true)
+    .select("id");
+  if (clearError) return fail(clearError.message);
+  const { error: setError } = await supabase.from("ht_rate_plans").update({ is_default: true, active: true }).eq("id", plan);
+  if (setError) {
+    const ids = (previous ?? []).map((p) => p.id);
+    if (ids.length) await supabase.from("ht_rate_plans").update({ is_default: true }).in("id", ids);
+    return fail(setError.message);
+  }
+  return { ok: true, data: undefined };
 }
 
 export async function addRoom(input: { number: string; roomType: string; floor?: string }): Promise<MutationResult> {

@@ -51,6 +51,7 @@ export const newStaySchema = z
     adults: z.coerce.number().int().min(1).max(20),
     children: z.coerce.number().int().min(0).max(20),
     nightlyRate: z.union([z.literal(""), z.coerce.number().min(0).max(10_000_000)]).transform((v) => (v === "" ? undefined : v)),
+    ratePlan: z.union([z.literal(""), uuid]).optional().transform((v) => v || undefined),
     source: z.enum(["walk_in", "phone", "website", "other"]),
     checkInNow: z.string().transform((v) => v === "on"),
     clientRef: uuid,
@@ -93,6 +94,17 @@ export const roomTypeSchema = z.object({
 
 export const rateSchema = z.object({
   roomType: uuid,
+  rate: z.coerce.number().min(0).max(10_000_000),
+});
+
+export const ratePlanSchema = z.object({
+  roomType: uuid,
+  name: z.string().trim().min(1).max(80),
+  rate: z.coerce.number().min(0).max(10_000_000),
+});
+
+export const ratePlanPriceSchema = z.object({
+  plan: uuid,
   rate: z.coerce.number().min(0).max(10_000_000),
 });
 
