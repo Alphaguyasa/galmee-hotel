@@ -7,6 +7,7 @@ import { addDays } from "@/lib/room-board";
 import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
+import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 
 export type BoardRoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean };
 export type BoardStayDTO = {
@@ -629,4 +630,19 @@ export async function addGuests(rows: { name: string; phone: string | null; cred
       { count: "exact" },
     );
   return error ? null : (count ?? rows.length);
+}
+
+/**
+ * Payments and charges still waiting on reception phones, or refused by the server.
+ * The view only returns rows to owners and managers; staff get null without a query.
+ */
+export async function getPendingSync(role: string): Promise<PendingSyncDTO | null> {
+  if (role !== "owner" && role !== "manager") return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_pending_sync")
+    .select("pending_sync, dead_sync, devices, oldest_pending_at")
+    .maybeSingle();
+  if (error) return null;
+  return pendingSyncNotice(data, Date.now());
 }

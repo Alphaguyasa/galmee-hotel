@@ -1305,6 +1305,17 @@ export type Database = {
       }
     }
     Views: {
+      ht_pending_sync: {
+        Row: {
+          dead_sync: number | null
+          devices: number | null
+          last_seen_at: string | null
+          oldest_pending_at: string | null
+          pending_sync: number | null
+          tenant_id: string | null
+        }
+        Relationships: []
+      }
       customer_balances: {
         Row: {
           balance: number | null
@@ -1477,6 +1488,10 @@ export type Database = {
         Returns: string
       }
       ht_reverse_charge: { Args: { p_charge: string }; Returns: string }
+      ht_sync_beacon: {
+        Args: { p_dead: number; p_device: string; p_oldest_at?: string | null; p_pending: number }
+        Returns: undefined
+      }
       ht_set_housekeeping: {
         Args: { p_room: string; p_state: string }
         Returns: undefined

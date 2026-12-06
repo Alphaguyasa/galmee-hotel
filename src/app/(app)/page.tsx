@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { BedDouble, ChevronLeft, ChevronRight, ClipboardList, MoonStar, Plus } from "lucide-react";
+import { AlertTriangle, BedDouble, ChevronLeft, ChevronRight, ClipboardList, Clock, MoonStar, Plus } from "lucide-react";
 import { loadDemoDataAction, markRoomCleanAction } from "@/actions/stays";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { addDays, addisToday, boardSummary, dayRange } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
-import { listBoardStays, listRooms } from "@/server/dal/hotel";
+import { getPendingSync, listBoardStays, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { dayParam } from "@/server/validation";
 
@@ -22,12 +22,13 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
   const today = addisToday();
   const from = dayParam.safeParse(fromParam).success ? fromParam! : today;
 
-  const [{ profile, tenant }, rooms, stays, t, locale] = await Promise.all([
+  const [{ profile, tenant }, rooms, stays, t, locale, pendingSync] = await Promise.all([
     getSession(),
     listRooms(),
     listBoardStays(from, BOARD_DAYS, today),
     getTranslations("board"),
     getLocale() as Promise<Locale>,
+    getSession().then((s) => getPendingSync(s.profile.role)),
   ]);
 
   if (rooms.length === 0) {
@@ -91,6 +92,36 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
           ))}
         </dl>
       </div>
+
+      {pendingSync ? (
+        <section
+          aria-labelledby="sync-waiting"
+          className={cn(
+            "grid gap-1 rounded-md border p-3",
+            pendingSync.urgent ? "border-urgent/40 bg-urgent/10" : "border-sync/40 bg-sync/10",
+          )}
+        >
+          <h2 id="sync-waiting" className="flex items-start gap-2 font-semibold">
+            {pendingSync.urgent ? (
+              <AlertTriangle aria-hidden className="mt-0.5 size-5 shrink-0 text-urgent" />
+            ) : (
+              <Clock aria-hidden className="mt-0.5 size-5 shrink-0 text-sync" />
+            )}
+            <span>
+              {pendingSync.pending > 0
+                ? t("syncWaiting", { count: pendingSync.pending, phones: pendingSync.phones })
+                : t("syncRefused", { count: pendingSync.refused })}
+            </span>
+          </h2>
+          <ul className="grid gap-0.5 ps-7 text-sm">
+            {pendingSync.oldestHours !== null ? <li className="num">{t("syncOldest", { hours: pendingSync.oldestHours })}</li> : null}
+            {pendingSync.pending > 0 && pendingSync.refused > 0 ? (
+              <li className="font-semibold text-urgent">{t("syncRefused", { count: pendingSync.refused })}</li>
+            ) : null}
+            <li className="text-muted-foreground">{t("syncHint", { phones: pendingSync.phones })}</li>
+          </ul>
+        </section>
+      ) : null}
 
       <RoomBoard rooms={rooms} stays={windowed} days={dayRange(from, BOARD_DAYS)} today={today} locale={locale} />
 

@@ -86,7 +86,11 @@
     "setupRooms": "Kutaalee qindeessi",
     "ofRooms": "kutaalee {count} keessaa",
     "nightAudit": "Odiitii halkanii",
-    "policeRegister": "Galmee poolisii"
+    "policeRegister": "Galmee poolisii",
+    "syncWaiting": "{count, plural, =1 {Kaffaltiin ykn kaffaltiin dabalataa 1} other {Kaffaltiiwwan ykn kaffaltiiwwan dabalataa #}} ammallee {phones, plural, =1 {bilbila simannaa tokko} other {bilbilota simannaa #}} irra jiru, hin ergamne",
+    "syncOldest": "Kan durii: {hours, plural, =0 {sa'aatii tokkoo gadi} =1 {sa'aatii 1 dura} other {sa'aatii # dura}}",
+    "syncRefused": "Sarvarichi {count, plural, =1 {galmee 1} other {galmeewwan #}} hin fudhanne",
+    "syncHint": "{phones, plural, =1 {Bilbila sana} other {Bilbilota sana}} irratti interneetii banii Galmee banaa. Galmeewwan hin fudhatamne achitti qabduu walsimsiisuu gubbaa jala jiru."
   },
   "stay": {
     "newTitle": "Turtii haaraa",

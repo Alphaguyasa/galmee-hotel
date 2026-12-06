@@ -86,7 +86,11 @@
     "setupRooms": "ክፍሎችን አዋቅር",
     "ofRooms": "ከ{count} ክፍሎች",
     "nightAudit": "የምሽት ኦዲት",
-    "policeRegister": "የፖሊስ መዝገብ"
+    "policeRegister": "የፖሊስ መዝገብ",
+    "syncWaiting": "{count, plural, =1 {1 ክፍያ ወይም ተጨማሪ ክፍያ} other {# ክፍያዎች ወይም ተጨማሪ ክፍያዎች}} ገና አልተላኩም፤ {phones, plural, =1 {በአንድ የእንግዳ መቀበያ ስልክ} other {በ# የእንግዳ መቀበያ ስልኮች}} ላይ ናቸው",
+    "syncOldest": "የቆየው፦ {hours, plural, =0 {ከአንድ ሰዓት በታች} =1 {ከ1 ሰዓት በፊት} other {ከ# ሰዓት በፊት}}",
+    "syncRefused": "አገልጋዩ {count, plural, =1 {1 ግቤት} other {# ግቤቶች}} አልተቀበለም",
+    "syncHint": "በ{phones, plural, =1 {ዚያ ስልክ} other {እነዚያ ስልኮች}} ላይ ኢንተርኔት አብርተው Galmee ይክፈቱ። ያልተቀበሉ ግቤቶች እዚያ ማያ ላይ ከላይ ባለው የማመሳሰል ቁልፍ ስር ይገኛሉ።"
   },
   "stay": {
     "newTitle": "አዲስ ቆይታ",
