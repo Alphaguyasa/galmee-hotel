@@ -201,7 +201,8 @@
     "photoViewNone": "ለዚህ ቆይታ የተቀመጠ የመታወቂያ ፎቶ የለም።",
     "photoViewFailed": "ፎቶው ሊከፈት አልቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።",
     "ratePlan": "ዋጋ",
-    "usualRate": "የክፍሉ የተለመደ ዋጋ"
+    "usualRate": "የክፍሉ የተለመደ ዋጋ",
+    "paperWidth": "የወረቀት ስፋት"
   },
   "errors": {
     "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",

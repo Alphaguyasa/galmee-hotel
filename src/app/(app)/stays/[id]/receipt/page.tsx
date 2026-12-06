@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview } from "@/components/galmee/receipt-preview";
@@ -12,8 +13,17 @@ import { getStay } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
-export default async function ReceiptPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+const PAPERS = [58, 80] as const;
+
+export default async function ReceiptPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ paper?: string }>;
+}) {
+  const [{ id }, { paper: paperParam }] = await Promise.all([params, searchParams]);
+  const paper = paperParam === "80" ? 80 : 58;
   if (!uuidParam.safeParse(id).success) notFound();
   const [stay, { tenant }, t, locale] = await Promise.all([
     getStay(id),
@@ -48,9 +58,30 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
   );
 
   return (
-    <div className="grid max-w-sm gap-4">
+    <div className={cn("grid gap-4", paper === 80 ? "max-w-md" : "max-w-sm")}>
       <p className="text-sm text-muted-foreground print:hidden">{t("receiptHint")}</p>
+      <nav aria-label={t("paperWidth")} className="flex items-center gap-2 print:hidden">
+        <span className="text-sm text-muted-foreground">{t("paperWidth")}</span>
+        <span className="inline-flex rounded-md border bg-card p-0.5">
+          {PAPERS.map((p) => (
+            <Link
+              key={p}
+              href={p === 58 ? `/stays/${id}/receipt` : `/stays/${id}/receipt?paper=${p}`}
+              replace
+              scroll={false}
+              aria-current={p === paper ? "true" : undefined}
+              className={cn(
+                "num inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-semibold",
+                p === paper ? "bg-primary text-primary-foreground" : "text-foreground",
+              )}
+            >
+              {p} mm
+            </Link>
+          ))}
+        </span>
+      </nav>
       <ReceiptPreview
+        paper={paper}
         tenantName={tenant.name}
         title={folio.title}
         dateLabel={folio.dateLabel}

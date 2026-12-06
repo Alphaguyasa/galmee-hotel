@@ -201,7 +201,8 @@
     "photoViewNone": "No ID photo is stored for this stay.",
     "photoViewFailed": "The photo could not be opened. Check the connection and try again.",
     "ratePlan": "Rate",
-    "usualRate": "Usual rate for the room"
+    "usualRate": "Usual rate for the room",
+    "paperWidth": "Paper width"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
