@@ -95,7 +95,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("ht_night_audits", "id, business_date, closed_at, closed_by", "business_date"),
         readAll("ht_rooms", "id, number, floor, room_type_id, housekeeping, in_service, notes, created_at", "created_at"),
         readAll("ht_room_types", "id, name, description, capacity, sort_order, created_at", "created_at"),
-        readAll("ht_rate_plans", "id, name, room_type_id, nightly_rate, is_default, active, created_at", "created_at"),
+        readAll("ht_rate_plans", "id, name, room_type_id, nightly_rate, is_default, active, season_from, season_to, created_at", "created_at"),
         readAll("customers", "id, name, phone, credit_limit, notes, created_at", "created_at"),
         readAll("customer_balances", "customer_id, balance, oldest_debt_at", "customer_id"),
         readAll("payments", "id, created_at, customer_id, amount, method, reference, ref_table, ref_id, user_id", "created_at"),

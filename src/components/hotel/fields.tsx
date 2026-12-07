@@ -11,13 +11,28 @@ export const selectClass =
   "h-12 w-full rounded-md border border-input bg-card px-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 /** Native date input with the Ethiopian date under it; the value stored is Gregorian. */
-export function DateField({ name, label, defaultValue, min }: { name: string; label: string; defaultValue: string; min?: string }) {
+export function DateField({
+  name,
+  label,
+  defaultValue,
+  min,
+  id = name,
+  required = true,
+}: {
+  name: string;
+  label: string;
+  defaultValue: string;
+  min?: string;
+  /** Needed when the same field name appears in several forms on one screen. */
+  id?: string;
+  required?: boolean;
+}) {
   const locale = useLocale() as Locale;
   const [value, setValue] = useState(defaultValue);
   return (
     <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <Input id={name} name={name} type="date" min={min} value={value} onChange={(e) => setValue(e.target.value)} required />
+      <Label htmlFor={id}>{label}</Label>
+      <Input id={id} name={name} type="date" min={min} value={value} onChange={(e) => setValue(e.target.value)} required={required} />
       <p className="num text-sm text-muted-foreground" aria-live="polite">
         {/^\d{4}-\d{2}-\d{2}$/.test(value) ? formatEthiopianDate(value, locale) : ""}
       </p>

@@ -331,20 +331,49 @@ export const listRatePlans = cache(async (): Promise<RoomTypeRatesDTO[]> => {
   const supabase = await createClient();
   const [{ data: types, error: e1 }, { data: plans, error: e2 }] = await Promise.all([
     supabase.from("ht_room_types").select("id, name").order("sort_order").order("name"),
-    supabase.from("ht_rate_plans").select("id, room_type_id, name, nightly_rate, is_default, active"),
+    supabase.from("ht_rate_plans").select("id, room_type_id, name, nightly_rate, is_default, active, season_from, season_to"),
   ]);
   if (e1 || e2) throw new Error("rates_unavailable");
   return groupRatePlans(types ?? [], plans ?? []);
 });
 
-/** A named extra rate ("Holiday season", "Company") next to the room type's usual one. */
-export async function addRatePlan(input: { roomType: string; name: string; rate: number }): Promise<MutationResult> {
+/**
+ * A named extra rate ("Holiday season", "Company") next to the room type's usual one. With season
+ * dates it is used by itself for stays arriving on those nights (checked again by the table).
+ */
+export async function addRatePlan(input: {
+  roomType: string;
+  name: string;
+  rate: number;
+  seasonFrom: string | null;
+  seasonTo: string | null;
+}): Promise<MutationResult> {
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("ht_rate_plans")
-    .insert({ room_type_id: input.roomType, name: input.name, nightly_rate: input.rate, is_default: false });
+  const { error } = await supabase.from("ht_rate_plans").insert({
+    room_type_id: input.roomType,
+    name: input.name,
+    nightly_rate: input.rate,
+    is_default: false,
+    season_from: input.seasonFrom,
+    season_to: input.seasonTo,
+  });
   if (error?.code === "23505") return { ok: false, error: "plan_exists" };
+  if (error?.code === "23514") return { ok: false, error: "bad_dates" };
   return error ? fail(error.message) : { ok: true, data: undefined };
+}
+
+/** Sets or clears the season dates of an extra rate. The usual rate never has dates. */
+export async function setRatePlanSeason(plan: string, from: string | null, to: string | null): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_rate_plans")
+    .update({ season_from: from, season_to: to })
+    .eq("id", plan)
+    .eq("is_default", false)
+    .select("id");
+  if (error?.code === "23514") return { ok: false, error: "bad_dates" };
+  if (error) return fail(error.message);
+  return data?.length ? { ok: true, data: undefined } : { ok: false, error: "seasonal_not_usual" };
 }
 
 export async function setRatePlanPrice(plan: string, rate: number): Promise<MutationResult> {
@@ -376,12 +405,13 @@ export async function makeRatePlanDefault(plan: string): Promise<MutationResult>
   const supabase = await createClient();
   const { data: target, error } = await supabase
     .from("ht_rate_plans")
-    .select("id, room_type_id, is_default")
+    .select("id, room_type_id, is_default, season_from")
     .eq("id", plan)
     .maybeSingle();
   if (error) return fail(error.message);
   if (!target) return { ok: false, error: "rate_not_found" };
   if (target.is_default) return { ok: true, data: undefined };
+  if (target.season_from) return { ok: false, error: "seasonal_not_usual" };
   const { data: previous, error: clearError } = await supabase
     .from("ht_rate_plans")
     .update({ is_default: false })

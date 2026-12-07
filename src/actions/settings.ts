@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { ActionState } from "@/actions/stays";
+import { checkSeason } from "@/lib/rate-plans";
 import * as hotel from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
-import { formToObject, ratePlanPriceSchema, ratePlanSchema, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
+import { formToObject, ratePlanPriceSchema, ratePlanSchema, ratePlanSeasonSchema, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
 
 // RLS already limits these writes to owners and managers; this returns a clear message first.
 async function requireManager(): Promise<boolean> {
@@ -41,9 +42,12 @@ export async function setRateAction(_prev: ActionState, formData: FormData): Pro
 
 export async function addRatePlanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (!(await requireManager())) return { error: "not_allowed" };
-  const parsed = ratePlanSchema.safeParse(formToObject(formData, ["roomType", "name", "rate"]));
+  const parsed = ratePlanSchema.safeParse(formToObject(formData, ["roomType", "name", "rate", "seasonFrom", "seasonTo"]));
   if (!parsed.success) return { error: "form" };
-  const result = await hotel.addRatePlan(parsed.data);
+  const season = checkSeason(parsed.data.seasonFrom, parsed.data.seasonTo);
+  if (!season.ok) return { error: season.error };
+  const { roomType, name, rate } = parsed.data;
+  const result = await hotel.addRatePlan({ roomType, name, rate, seasonFrom: season.from, seasonTo: season.to });
   if (!result.ok) return { error: result.error };
   refresh();
   return { done: true };
@@ -54,6 +58,20 @@ export async function setRatePlanPriceAction(_prev: ActionState, formData: FormD
   const parsed = ratePlanPriceSchema.safeParse(formToObject(formData, ["plan", "rate"]));
   if (!parsed.success) return { error: "form" };
   const result = await hotel.setRatePlanPrice(parsed.data.plan, parsed.data.rate);
+  if (!result.ok) return { error: result.error };
+  refresh();
+  return { done: true };
+}
+
+export async function setRatePlanSeasonAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = ratePlanSeasonSchema.safeParse(formToObject(formData, ["plan", "seasonFrom", "seasonTo"]));
+  if (!parsed.success) return { error: "form" };
+  // "Clear dates" sends the same form with both dates emptied.
+  const clear = formData.get("clear") === "1";
+  const season = clear ? ({ ok: true, from: null, to: null } as const) : checkSeason(parsed.data.seasonFrom, parsed.data.seasonTo);
+  if (!season.ok) return { error: season.error };
+  const result = await hotel.setRatePlanSeason(parsed.data.plan, season.from, season.to);
   if (!result.ok) return { error: result.error };
   refresh();
   return { done: true };

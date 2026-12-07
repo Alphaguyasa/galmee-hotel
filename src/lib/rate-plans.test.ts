@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extraRateOptions, groupRatePlans } from "./rate-plans";
+import { checkSeason, extraRateOptions, groupRatePlans, seasonState } from "./rate-plans";
 
 const types = [
   { id: "t1", name: "Single" },
@@ -16,7 +16,7 @@ describe("groupRatePlans", () => {
   it("puts the usual rate first, then rates in use, then switched-off ones", () => {
     const groups = groupRatePlans(types, plans);
     expect(groups[0].plans.map((p) => p.id)).toEqual(["p1", "p2", "p3"]);
-    expect(groups[0].plans[1]).toEqual({ id: "p2", name: "Holiday season", rate: 900, isDefault: false, active: true });
+    expect(groups[0].plans[1]).toEqual({ id: "p2", name: "Holiday season", rate: 900, isDefault: false, active: true, seasonFrom: null, seasonTo: null });
   });
   it("keeps a room type with no usual rate, and one with no rates", () => {
     const groups = groupRatePlans([...types, { id: "t3", name: "Suite" }], plans);
@@ -32,5 +32,37 @@ describe("extraRateOptions", () => {
       { value: "p2", label: "Single · Holiday season · 900 Br" },
       { value: "p4", label: "Double · Company · 1000 Br" },
     ]);
+  });
+});
+
+describe("checkSeason", () => {
+  it("accepts no dates, or a first and last night up to a year apart", () => {
+    expect(checkSeason("", " ")).toEqual({ ok: true, from: null, to: null });
+    expect(checkSeason("2027-01-07", "2027-01-20")).toEqual({ ok: true, from: "2027-01-07", to: "2027-01-20" });
+    expect(checkSeason("2027-01-07", "2027-01-07")).toEqual({ ok: true, from: "2027-01-07", to: "2027-01-07" });
+    expect(checkSeason("2027-01-01", "2028-01-02")).toEqual({ ok: true, from: "2027-01-01", to: "2028-01-02" });
+  });
+  it("refuses one date alone, dates the wrong way round, more than a year, or junk", () => {
+    expect(checkSeason("2027-01-07", "")).toEqual({ ok: false, error: "season_half" });
+    expect(checkSeason("", "2027-01-07")).toEqual({ ok: false, error: "season_half" });
+    expect(checkSeason("2027-01-20", "2027-01-07")).toEqual({ ok: false, error: "bad_dates" });
+    expect(checkSeason("2027-01-01", "2028-01-03")).toEqual({ ok: false, error: "bad_dates" });
+    expect(checkSeason("07/01/2027", "2027-01-20")).toEqual({ ok: false, error: "bad_dates" });
+  });
+});
+
+describe("seasonState", () => {
+  const plan = { seasonFrom: "2027-01-07", seasonTo: "2027-01-20" };
+  it("tells whether the season is running, to come or over, counting both end nights", () => {
+    expect(seasonState(plan, "2027-01-06")).toBe("upcoming");
+    expect(seasonState(plan, "2027-01-07")).toBe("now");
+    expect(seasonState(plan, "2027-01-20")).toBe("now");
+    expect(seasonState(plan, "2027-01-21")).toBe("past");
+    expect(seasonState({ seasonFrom: null, seasonTo: null }, "2027-01-10")).toBeNull();
+  });
+  it("carries the dates through grouping", () => {
+    const [group] = groupRatePlans(types, [{ ...plans[1], season_from: "2027-01-07", season_to: "2027-01-20" }]);
+    expect(group.plans[0]).toMatchObject({ seasonFrom: "2027-01-07", seasonTo: "2027-01-20" });
+    expect(groupRatePlans(types, plans)[0].plans[0]).toMatchObject({ seasonFrom: null, seasonTo: null });
   });
 });

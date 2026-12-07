@@ -201,7 +201,7 @@
     "photoViewNone": "Turtii kanaaf suuraan eenyummaa kuufame hin jiru.",
     "photoViewFailed": "Suuraan banamuu hin dandeenye. Walqunnamtii mirkaneessaa irra deebi'aa yaalaa.",
     "ratePlan": "Gatii",
-    "usualRate": "Gatii idilee kutaa sanaa",
+    "usualRate": "Gatii idilee, ykn gatii yeroo guyyaa sanaaf",
     "paperWidth": "Bal'ina waraqaa"
   },
   "errors": {
@@ -237,7 +237,9 @@
     "too_late": "Turtiin kun guyyaa tokkoo ol dura xumurameera. Odeeffannoon galmee isaa hin jijjiiramu.",
     "invalid_photo_path": "Suuraan eenyummaa kan turtii kanaa miti. Irra deebi'ii kaasi.",
     "plan_exists": "Gosa kutaa kanaaf gatiin maqaa kanaan duraan jira.",
-    "default_inactive": "Gatiin idilee hin dhaamu. Dura gatii biraa idilee godhaa."
+    "default_inactive": "Gatiin idilee hin dhaamu. Dura gatii biraa idilee godhaa.",
+    "season_half": "Guyyaa yeroo lamaanuu guutaa, ykn lamaanuu duwwaa dhiisaa.",
+    "seasonal_not_usual": "Gatiin guyyaa yeroo qabu gatii idilee ta'uu hin danda'u. Dura guyyaa isaa haqaa."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -543,7 +545,7 @@
   },
   "rates": {
     "title": "Gatii",
-    "intro": "Gosni kutaa hundi gatii idilee qaba; galmee hundaaf fi weebsaayitii keessan irratti fayyada. Gatii biroo kan akka Yeroo ayyaanaa ykn Dhaabbata dabalaa, achiis yeroo tokkoof isa tokko gatii idilee godhaa booda deebisaa. Simattoonnis yeroo galmeessan gatii filachuu danda'u.",
+    "intro": "Gosni kutaa hundi gatii idilee qaba; galmee hundaaf fi weebsaayitii keessan irratti fayyada. Gatii biroo kan akka Yeroo ayyaanaa ykn Dhaabbata dabalaa. Gatii tokkoof guyyaa yeroo yoo kennitan, keessummoota halkan sana galaniif ofumaan fayyada; simattoonnis yeroo galmeessan gatii filachuu danda'u.",
     "usual": "Gatii idilee",
     "off": "Dhaamseera",
     "makeUsual": "Gatii idilee godhi",
@@ -558,6 +560,23 @@
     "add": "Gatii dabali",
     "added": "Gatiin dabalameera.",
     "noRates": "Ammaaf gatiin hin jiru.",
-    "back": "Gara Qindaa'inaatti deebi'i"
+    "back": "Gara Qindaa'inaatti deebi'i",
+    "seasonNow": "Amma yeroo isaa",
+    "season": {
+      "none": "Guyyaa yeroo hin qabu: yeroo simattoonni filatan qofa fayyada.",
+      "now": "Keessummoota {from} hanga {to} galaniif ofumaan fayyada.",
+      "upcoming": "Keessummoota {from} hanga {to} galaniif ofumaan fayyada.",
+      "past": "Yeroon isaa darbeera ({from} hanga {to}). Waggaa itti aanuuf guyyaa haaraa galchaa."
+    },
+    "seasonAdd": "Guyyaa yeroo dabali",
+    "seasonEdit": "Guyyaa yeroo jijjiiri",
+    "seasonOptional": "Guyyaa yeroo (dirqama miti)",
+    "seasonHint": "Keessummoonni halkan jalqabaa fi dhumaa gidduutti galan, simattoonni kan biraa yoo hin filatin gatii kana argatu. Yoo baay'ate waggaa tokko.",
+    "seasonFrom": "Halkan seensa jalqabaa",
+    "seasonTo": "Halkan seensa dhumaa",
+    "seasonSave": "Guyyaa olkaa'i",
+    "seasonSaved": "Guyyaan yeroo olkaa'ameera.",
+    "seasonClear": "Guyyaa haqi",
+    "seasonCleared": "Guyyaan yeroo haqameera."
   }
 }

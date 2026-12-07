@@ -97,10 +97,20 @@ export const rateSchema = z.object({
   rate: z.coerce.number().min(0).max(10_000_000),
 });
 
+const optionalDay = z.union([day, z.literal("")]);
+
 export const ratePlanSchema = z.object({
   roomType: uuid,
   name: z.string().trim().min(1).max(80),
   rate: z.coerce.number().min(0).max(10_000_000),
+  seasonFrom: optionalDay,
+  seasonTo: optionalDay,
+});
+
+export const ratePlanSeasonSchema = z.object({
+  plan: uuid,
+  seasonFrom: optionalDay,
+  seasonTo: optionalDay,
 });
 
 export const ratePlanPriceSchema = z.object({

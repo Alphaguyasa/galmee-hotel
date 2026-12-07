@@ -363,6 +363,8 @@ export type Database = {
           name: string
           nightly_rate: number
           room_type_id: string
+          season_from: string | null
+          season_to: string | null
           tenant_id: string
         }
         Insert: {
@@ -373,6 +375,8 @@ export type Database = {
           name: string
           nightly_rate: number
           room_type_id: string
+          season_from?: string | null
+          season_to?: string | null
           tenant_id?: string
         }
         Update: {
@@ -383,6 +387,8 @@ export type Database = {
           name?: string
           nightly_rate?: number
           room_type_id?: string
+          season_from?: string | null
+          season_to?: string | null
           tenant_id?: string
         }
         Relationships: [

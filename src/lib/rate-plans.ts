@@ -5,9 +5,20 @@ export type RatePlanRow = {
   nightly_rate: number | string;
   is_default: boolean;
   active: boolean;
+  season_from?: string | null;
+  season_to?: string | null;
 };
 
-export type RatePlanDTO = { id: string; name: string; rate: number; isDefault: boolean; active: boolean };
+export type RatePlanDTO = {
+  id: string;
+  name: string;
+  rate: number;
+  isDefault: boolean;
+  active: boolean;
+  /** First and last arrival night the rate applies by itself (Gregorian yyyy-mm-dd), or null for no dates. */
+  seasonFrom: string | null;
+  seasonTo: string | null;
+};
 export type RoomTypeRatesDTO = { typeId: string; typeName: string; plans: RatePlanDTO[] };
 
 /**
@@ -21,7 +32,15 @@ export function groupRatePlans(types: { id: string; name: string }[], plans: Rat
     typeName: type.name,
     plans: plans
       .filter((p) => p.room_type_id === type.id)
-      .map((p) => ({ id: p.id, name: p.name, rate: Number(p.nightly_rate), isDefault: p.is_default, active: p.active }))
+      .map((p) => ({
+        id: p.id,
+        name: p.name,
+        rate: Number(p.nightly_rate),
+        isDefault: p.is_default,
+        active: p.active,
+        seasonFrom: p.season_from ?? null,
+        seasonTo: p.season_to ?? null,
+      }))
       .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)),
   }));
 }
@@ -37,3 +56,34 @@ export function extraRateOptions(groups: RoomTypeRatesDTO[], formatRate: (n: num
       .map((p) => ({ value: p.id, label: `${g.typeName} · ${p.name} · ${formatRate(p.rate)}` })),
   );
 }
+
+export const MAX_SEASON_DAYS = 366;
+
+export type SeasonCheck = { ok: true; from: string | null; to: string | null } | { ok: false; error: "season_half" | "bad_dates" };
+
+/**
+ * Checks the two season dates from the rates form the same way the database does: both or neither,
+ * the last night not before the first, and at most a year apart. Empty strings mean "no dates".
+ */
+export function checkSeason(from: string, to: string): SeasonCheck {
+  const f = from.trim();
+  const t = to.trim();
+  if (!f && !t) return { ok: true, from: null, to: null };
+  if (!f || !t) return { ok: false, error: "season_half" };
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  if (!day.test(f) || !day.test(t)) return { ok: false, error: "bad_dates" };
+  const a = Date.parse(`${f}T00:00:00Z`);
+  const b = Date.parse(`${t}T00:00:00Z`);
+  if (Number.isNaN(a) || Number.isNaN(b) || b < a) return { ok: false, error: "bad_dates" };
+  if ((b - a) / 86_400_000 > MAX_SEASON_DAYS) return { ok: false, error: "bad_dates" };
+  return { ok: true, from: f, to: t };
+}
+
+/** Where today falls against a rate's season: running now, still to come, over, or no dates at all. */
+export function seasonState(plan: Pick<RatePlanDTO, "seasonFrom" | "seasonTo">, today: string): "now" | "upcoming" | "past" | null {
+  if (!plan.seasonFrom || !plan.seasonTo) return null;
+  if (today < plan.seasonFrom) return "upcoming";
+  if (today > plan.seasonTo) return "past";
+  return "now";
+}
+

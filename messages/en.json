@@ -201,7 +201,7 @@
     "photoViewNone": "No ID photo is stored for this stay.",
     "photoViewFailed": "The photo could not be opened. Check the connection and try again.",
     "ratePlan": "Rate",
-    "usualRate": "Usual rate for the room",
+    "usualRate": "Usual rate, or the season rate for those dates",
     "paperWidth": "Paper width"
   },
   "errors": {
@@ -237,7 +237,9 @@
     "too_late": "This stay was checked out more than a day ago. Its register details can no longer change.",
     "invalid_photo_path": "The ID photo does not belong to this stay. Take it again.",
     "plan_exists": "A rate with that name already exists for this room type.",
-    "default_inactive": "The usual rate stays on. Make another rate the usual one first."
+    "default_inactive": "The usual rate stays on. Make another rate the usual one first.",
+    "season_half": "Fill in both season dates, or leave both empty.",
+    "seasonal_not_usual": "A rate with season dates cannot be the usual rate. Remove its dates first."
   },
   "guests": {
     "title": "Guest register",
@@ -543,7 +545,7 @@
   },
   "rates": {
     "title": "Rates",
-    "intro": "Each room type has a usual rate, used for every booking and on your website. Add other rates, like Holiday season or Company, then make one the usual rate for a season and switch back after. Reception can also pick a rate when booking.",
+    "intro": "Each room type has a usual rate, used for every booking and on your website. Add other rates, like Holiday season or Company. Give a rate season dates and it is used by itself for guests arriving on those nights; reception can also pick a rate when booking.",
     "usual": "Usual rate",
     "off": "Switched off",
     "makeUsual": "Make usual rate",
@@ -558,6 +560,23 @@
     "add": "Add rate",
     "added": "Rate added.",
     "noRates": "No rates yet.",
-    "back": "Back to Setup"
+    "back": "Back to Setup",
+    "seasonNow": "In season now",
+    "season": {
+      "none": "No season dates: used only when reception picks it.",
+      "now": "Used by itself for arrivals {from} to {to}.",
+      "upcoming": "Used by itself for arrivals {from} to {to}.",
+      "past": "Season over ({from} to {to}). Set new dates for next year."
+    },
+    "seasonAdd": "Add season dates",
+    "seasonEdit": "Change season dates",
+    "seasonOptional": "Season dates (optional)",
+    "seasonHint": "Guests arriving between the first and last night get this rate unless reception picks another. At most one year.",
+    "seasonFrom": "First arrival night",
+    "seasonTo": "Last arrival night",
+    "seasonSave": "Save dates",
+    "seasonSaved": "Season dates saved.",
+    "seasonClear": "Remove dates",
+    "seasonCleared": "Season dates removed."
   }
 }
