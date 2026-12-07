@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createAnonClient } from "@/lib/supabase/anon";
+import { siteSlug } from "@/server/validation";
 
 export type PublicSiteDTO = {
   tenantId: string;
@@ -14,6 +15,8 @@ export type PublicSiteDTO = {
 };
 
 export const getPublicSite = cache(async (slug: string): Promise<PublicSiteDTO | null> => {
+  // The address comes straight from the URL: anything that cannot be a hotel's address is a 404 without a query.
+  if (!siteSlug.safeParse(slug).success) return null;
   const supabase = createAnonClient();
   const { data: site, error } = await supabase
     .from("ht_sites")

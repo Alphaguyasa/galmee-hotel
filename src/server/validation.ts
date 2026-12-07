@@ -29,6 +29,9 @@ export function formToObject(formData: FormData, keys: readonly string[]) {
 }
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+/** A hotel website address: lowercase letters, digits and dashes, 3 to 40 long, no dash at either end. */
+export const siteSlug = z.string().regex(/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/);
 const uuid = z.string().uuid();
 const optionalText = (max: number) =>
   z
@@ -121,7 +124,7 @@ export const bookingRequestSchema = z
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
 export const siteSchema = z.object({
-  slug: z.string().trim().toLowerCase().regex(/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/),
+  slug: z.string().trim().toLowerCase().pipe(siteSlug),
   displayName: z.string().trim().min(2).max(120),
   headline: optionalText(160),
   about: optionalText(1200),
