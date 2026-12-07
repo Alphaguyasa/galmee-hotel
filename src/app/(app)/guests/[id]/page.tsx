@@ -102,6 +102,11 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
               ))}
             </tbody>
           </table>
+          <div className="border-t p-3">
+            <Link href={`/guests/${guest.id}/statement`} className="inline-flex min-h-12 items-center font-semibold text-primary underline underline-offset-4">
+              {t("statementPrint")}
+            </Link>
+          </div>
         </details>
       ) : null}
       <h2 className="text-lg font-semibold">{t("stays")}</h2>

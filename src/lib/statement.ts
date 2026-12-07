@@ -28,3 +28,35 @@ export function statementLines(rows: LedgerRow[]): { lines: StatementLineDTO[]; 
   }
   return { lines, balance };
 }
+
+export type StatementPeriod = {
+  /** What was owed before the first night of the period (0 when the period starts at the beginning). */
+  opening: number;
+  lines: StatementLineDTO[];
+  charged: number;
+  paid: number;
+  closing: number;
+};
+
+/**
+ * Cuts the statement to the days `from`..`to` (Addis dates, both counted; either may be empty for
+ * "from the start" / "up to today") for the printed A4 statement a company gets at month end.
+ */
+export function statementPeriod(lines: StatementLineDTO[], from: string, to: string, day: (at: string) => string): StatementPeriod {
+  let opening = 0;
+  const inRange: StatementLineDTO[] = [];
+  for (const l of lines) {
+    const d = day(l.at);
+    if (from && d < from) {
+      opening = l.balanceAfter;
+      continue;
+    }
+    if (to && d > to) break;
+    inRange.push(l);
+  }
+  const sum = (type: StatementLineDTO["type"]) =>
+    Math.round(inRange.filter((l) => l.type === type).reduce((s, l) => s + l.amount, 0) * 100) / 100;
+  const charged = sum("debt");
+  const paid = sum("repayment");
+  return { opening, lines: inRange, charged, paid, closing: Math.round((opening + charged - paid) * 100) / 100 };
+}

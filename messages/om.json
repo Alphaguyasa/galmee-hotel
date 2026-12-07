@@ -260,7 +260,8 @@
     "statementBalance": "Hambaa",
     "lineDebt": "Yeroo ba'umsaa liqiin hafe",
     "lineRepayment": "Kaffalame",
-    "openStay": "Turtii bani"
+    "openStay": "Turtii bani",
+    "statementPrint": "Ibsa maxxansi (A4)"
   },
   "requests": {
     "title": "Gaaffilee qabiinsaa",
@@ -580,5 +581,38 @@
     "seasonSaved": "Guyyaan yeroo olkaa'ameera.",
     "seasonClear": "Guyyaa haqi",
     "seasonCleared": "Guyyaan yeroo haqameera."
+  },
+  "statement": {
+    "title": "Ibsa herregaa",
+    "printTitle": "Ibsa herregaa",
+    "hint": "Yeroo filadhaa, achiis dhaabbataaf ykn keessummaaf A4 irratti maxxansaa. Haftee herregaa idiin guyyaa jalqabaa dura ture irraa jalqaba.",
+    "back": "Gara {name} deebi'i",
+    "choose": "Yeroo",
+    "thisMonth": "Ji'a kana",
+    "lastMonth": "Ji'a darbe",
+    "allTime": "Hunda",
+    "from": "Irraa",
+    "to": "Hanga",
+    "show": "Agarsiisi",
+    "print": "Ibsa maxxansi",
+    "period": "{from} hanga {to}",
+    "start": "jalqaba",
+    "printedOn": "Kan maxxanfame {date}",
+    "date": "Guyyaa",
+    "details": "Bal'ina",
+    "charged": "Kan gaafatame",
+    "paid": "Kan kaffalame",
+    "balance": "Haftee",
+    "opening": "Idaa yeroo kanaan dura ture",
+    "empty": "Yeroo kana keessa homtuu hin jiru.",
+    "payment": "Kaffaltii fudhanne",
+    "stayLine": "Kutaa {room}, {from} hanga {to}",
+    "credit": "Liqiin kan hafe",
+    "totals": "Waliigala",
+    "due": "Haftee kaffalamu: {amount}",
+    "settled": "Yeroo kanaaf idaan hin jiru.",
+    "nowOwes": "Kan booda galmeeffaman dabalatee har'a idaa: {amount}",
+    "signHotel": "Hoteelaaf",
+    "signGuest": "Kan fudhate"
   }
 }

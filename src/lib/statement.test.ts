@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { statementLines } from "./statement";
+import { addisToday } from "./room-board";
+import { statementLines, statementPeriod } from "./statement";
 
 describe("statementLines", () => {
   it("keeps a running balance and ignores unknown row types", () => {
@@ -19,4 +20,26 @@ describe("statementLines", () => {
   });
 
   it("is zero with no rows", () => expect(statementLines([])).toEqual({ lines: [], balance: 0 }));
+});
+
+describe("statementPeriod", () => {
+  const day = (at: string) => addisToday(new Date(at));
+  // 2026-11-30 22:30 UTC is already 1 December in Addis.
+  const { lines } = statementLines([
+    { type: "debt", amount: 3000, created_at: "2026-11-10T08:00:00Z" },
+    { type: "repayment", amount: 1000, created_at: "2026-11-20T08:00:00Z" },
+    { type: "debt", amount: 4500, created_at: "2026-11-30T22:30:00Z" },
+    { type: "repayment", amount: "2000", created_at: "2026-12-15T08:00:00Z" },
+    { type: "debt", amount: 900, created_at: "2027-01-02T08:00:00Z" },
+  ]);
+  it("starts from what was owed before the period and totals what was charged and paid in it", () => {
+    const p = statementPeriod(lines, "2026-12-01", "2026-12-31", day);
+    expect(p.opening).toBe(2000);
+    expect(p.lines.map((l) => l.amount)).toEqual([4500, 2000]);
+    expect(p).toMatchObject({ charged: 4500, paid: 2000, closing: 4500 });
+  });
+  it("takes everything when no dates are given, and an open end", () => {
+    expect(statementPeriod(lines, "", "", day)).toMatchObject({ opening: 0, charged: 8400, paid: 3000, closing: 5400 });
+    expect(statementPeriod(lines, "2026-12-01", "", day)).toMatchObject({ opening: 2000, charged: 5400, paid: 2000, closing: 5400 });
+  });
 });

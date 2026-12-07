@@ -260,7 +260,8 @@
     "statementBalance": "ቀሪ",
     "lineDebt": "በመውጫ ጊዜ በዱቤ የቀረ",
     "lineRepayment": "የተከፈለ",
-    "openStay": "ቆይታውን ክፈት"
+    "openStay": "ቆይታውን ክፈት",
+    "statementPrint": "መግለጫ አትም (A4)"
   },
   "requests": {
     "title": "የቦታ ማስያዣ ጥያቄዎች",
@@ -580,5 +581,38 @@
     "seasonSaved": "የወቅት ቀኖች ተቀምጠዋል።",
     "seasonClear": "ቀኖችን አስወግድ",
     "seasonCleared": "የወቅት ቀኖች ተወግደዋል።"
+  },
+  "statement": {
+    "title": "የሂሳብ መግለጫ",
+    "printTitle": "የሂሳብ መግለጫ",
+    "hint": "ጊዜውን ይምረጡ፣ ከዚያ ለድርጅቱ ወይም ለእንግዳው በA4 ያትሙ። ቀሪ ሂሳቡ ከመጀመሪያው ቀን በፊት ከነበረው ዕዳ ይጀምራል።",
+    "back": "ወደ {name} ተመለስ",
+    "choose": "ጊዜ",
+    "thisMonth": "ይህ ወር",
+    "lastMonth": "ያለፈው ወር",
+    "allTime": "ሁሉም",
+    "from": "ከ",
+    "to": "እስከ",
+    "show": "አሳይ",
+    "print": "መግለጫውን አትም",
+    "period": "ከ{from} እስከ {to}",
+    "start": "መጀመሪያው",
+    "printedOn": "የታተመው {date}",
+    "date": "ቀን",
+    "details": "ዝርዝር",
+    "charged": "የተጠየቀ",
+    "paid": "የተከፈለ",
+    "balance": "ቀሪ",
+    "opening": "ከዚህ ጊዜ በፊት የነበረ ዕዳ",
+    "empty": "በዚህ ጊዜ ውስጥ ምንም የለም።",
+    "payment": "ክፍያ ተቀብለናል",
+    "stayLine": "ክፍል {room}፣ ከ{from} እስከ {to}",
+    "credit": "በዱቤ የቀረ",
+    "totals": "ድምር",
+    "due": "የሚከፈል ቀሪ: {amount}",
+    "settled": "ለዚህ ጊዜ ዕዳ የለም።",
+    "nowOwes": "ከዚያ በኋላ ያሉትን ጨምሮ ዛሬ ያለ ዕዳ: {amount}",
+    "signHotel": "ለሆቴሉ",
+    "signGuest": "የተቀበለው"
   }
 }

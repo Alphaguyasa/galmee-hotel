@@ -260,7 +260,8 @@
     "statementBalance": "Balance",
     "lineDebt": "Left on credit at check-out",
     "lineRepayment": "Paid",
-    "openStay": "Open the stay"
+    "openStay": "Open the stay",
+    "statementPrint": "Print statement (A4)"
   },
   "requests": {
     "title": "Booking requests",
@@ -580,5 +581,38 @@
     "seasonSaved": "Season dates saved.",
     "seasonClear": "Remove dates",
     "seasonCleared": "Season dates removed."
+  },
+  "statement": {
+    "title": "Statement of account",
+    "printTitle": "Statement of account",
+    "hint": "Choose the period, then print on A4 for the company or guest. The balance runs from what was owed before the first day.",
+    "back": "Back to {name}",
+    "choose": "Period",
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "allTime": "Everything",
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "print": "Print statement",
+    "period": "{from} to {to}",
+    "start": "the start",
+    "printedOn": "Printed {date}",
+    "date": "Date",
+    "details": "Details",
+    "charged": "Charged",
+    "paid": "Paid",
+    "balance": "Balance",
+    "opening": "Owed before this period",
+    "empty": "Nothing in this period.",
+    "payment": "Payment received",
+    "stayLine": "Room {room}, {from} to {to}",
+    "credit": "Left on credit",
+    "totals": "Totals",
+    "due": "Balance due: {amount}",
+    "settled": "Nothing is owed for this period.",
+    "nowOwes": "Owed today, including later entries: {amount}",
+    "signHotel": "For the hotel",
+    "signGuest": "Received by"
   }
 }
