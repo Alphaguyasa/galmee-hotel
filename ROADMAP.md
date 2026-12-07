@@ -15,7 +15,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Owners see payments and charges still waiting on reception phones, and entries the server refused (home screen)
 - [ ] Offline check-in
 - [x] Rate plan management screen: extra named rates per room type (holiday season, company, long stay), chosen at booking or made the usual rate for a season
-- [ ] Season dates on a rate, so it applies by itself between two dates
+- [x] Season dates on a rate, so it applies by itself between two dates
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
 - [x] Company/credit statements on the shared credit ledger
 - [x] Staff invite and role gates
