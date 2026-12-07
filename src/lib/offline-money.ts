@@ -1,8 +1,14 @@
 import { z } from "zod";
+import { isIdPhotoPathFor } from "@/lib/id-photo";
 
-/** Money RPCs that may wait on this phone for the network; each is idempotent on `p_client_ref`. */
-export const QUEUEABLE_RPCS = ["ht_pay_stay", "ht_add_charge"] as const;
+/**
+ * Calls that may wait on this phone for the network. Payments and charges are idempotent on
+ * `p_client_ref`; check-in accepts it and is safe to repeat (same details written again, a stay
+ * already in the house is left as it is).
+ */
+export const QUEUEABLE_RPCS = ["ht_pay_stay", "ht_add_charge", "ht_set_guest_id"] as const;
 export type QueueableRpc = (typeof QUEUEABLE_RPCS)[number];
+export type MoneyRpc = Exclude<QueueableRpc, "ht_set_guest_id">;
 
 const uuid = z.string().uuid();
 const money = z.coerce.number().positive().max(100_000_000);
@@ -35,7 +41,7 @@ const charge = z.object({
  * form's `client_ref`, so a payment that reached the server but lost its answer
  * is not written twice when its queued copy replays. Null when the form is invalid.
  */
-export function moneyRpcArgs(rpc: QueueableRpc, form: Record<string, unknown>): Record<string, unknown> | null {
+export function moneyRpcArgs(rpc: MoneyRpc, form: Record<string, unknown>): Record<string, unknown> | null {
   if (rpc === "ht_pay_stay") {
     const p = payment.safeParse(form);
     if (!p.success) return null;
@@ -50,4 +56,44 @@ export function moneyRpcArgs(rpc: QueueableRpc, form: Record<string, unknown>): 
 export function queuedAmount(args: Record<string, unknown>): number {
   const n = Number(args.p_amount);
   return Number.isFinite(n) ? n : 0;
+}
+
+const checkIn = z
+  .object({
+    stay: uuid,
+    idType: z.enum(["kebele", "national", "passport", "driving", "other"]),
+    idNumber: z.string().trim().min(2).max(40),
+    nationality: text(60),
+    comingFrom: text(80),
+    goingTo: text(80),
+    purpose: text(80),
+    photoPath: text(200),
+    clientRef: uuid,
+  })
+  .refine((v) => v.photoPath === undefined || isIdPhotoPathFor(v.photoPath, v.stay));
+
+/**
+ * Turns the stay page's check-in form into `ht_set_guest_id` arguments (register details and
+ * check-in in one call), so it can wait in the queue like a payment. Null when the form is invalid.
+ */
+export function checkInRpcArgs(form: Record<string, unknown>): Record<string, unknown> | null {
+  const c = checkIn.safeParse(form);
+  if (!c.success) return null;
+  return {
+    p_stay: c.data.stay,
+    p_id_type: c.data.idType,
+    p_id_number: c.data.idNumber,
+    p_nationality: c.data.nationality,
+    p_coming_from: c.data.comingFrom,
+    p_going_to: c.data.goingTo,
+    p_purpose: c.data.purpose,
+    p_photo_path: c.data.photoPath,
+    p_check_in: true,
+    p_client_ref: c.data.clientRef,
+  };
+}
+
+/** What a waiting entry is, for its line in the list on this phone. */
+export function queuedKind(rpc: string): "payment" | "charge" | "checkIn" {
+  return rpc === "ht_add_charge" ? "charge" : rpc === "ht_set_guest_id" ? "checkIn" : "payment";
 }

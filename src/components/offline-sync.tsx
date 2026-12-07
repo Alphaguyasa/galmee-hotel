@@ -11,7 +11,7 @@ import { useQueueEntries, useSyncState } from "@/lib/galmee/use-sync-state";
 import { hotelErrorKey } from "@/lib/hotel-errors";
 import { formatBirr } from "@/lib/money";
 import { getOffline } from "@/lib/offline";
-import { queuedAmount } from "@/lib/offline-money";
+import { queuedAmount, queuedKind } from "@/lib/offline-money";
 import type { Locale } from "@/i18n/config";
 
 /**
@@ -46,8 +46,10 @@ export function OfflineSync({ role, className, replays = true }: { role: string;
   }, []);
 
   const summarize = (e: QueueEntry) => {
+    const kind = queuedKind(e.rpc);
+    if (kind === "checkIn") return t("queuedCheckIn", { id: String(e.args.p_id_number ?? "") });
     const amount = formatBirr(queuedAmount(e.args), locale);
-    return e.rpc === "ht_add_charge" ? t("queuedCharge", { amount }) : t("queuedPayment", { amount });
+    return kind === "charge" ? t("queuedCharge", { amount }) : t("queuedPayment", { amount });
   };
   const describeError = (message: string) => {
     const key = hotelErrorKey(message);

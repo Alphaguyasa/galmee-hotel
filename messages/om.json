@@ -202,7 +202,8 @@
     "photoViewFailed": "Suuraan banamuu hin dandeenye. Walqunnamtii mirkaneessaa irra deebi'aa yaalaa.",
     "ratePlan": "Gatii",
     "usualRate": "Gatii idilee, ykn gatii yeroo guyyaa sanaaf",
-    "paperWidth": "Bal'ina waraqaa"
+    "paperWidth": "Bal'ina waraqaa",
+    "checkInQueued": "Seensi bilbila kana irratti galmeeffameera. Yeroo neetworkiin deebi'u ni ergama; boordiin kutaalee yeroo sana haaromfama. Yeroo toora irra jirtan suuraa eenyummeessaa fuula kana irraa dabalaa."
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -400,7 +401,8 @@
     "queued": "Bilbila kana irratti olkaa'ameera. Yeroo neetworkiin deebi'u ni ergama.",
     "queuedPayment": "Kaffaltii · {amount}",
     "queuedCharge": "Kaffaltii dabalataa · {amount}",
-    "queueRefused": "Sarvarichi galmee kana hin fudhanne."
+    "queueRefused": "Sarvarichi galmee kana hin fudhanne.",
+    "queuedCheckIn": "Seensa · Eenyummeessaa {id}"
   },
   "export": {
     "title": "Garagalcha waan hundaa kuusi",

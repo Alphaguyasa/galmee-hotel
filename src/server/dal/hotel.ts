@@ -198,32 +198,6 @@ export async function createStay(input: {
   return { ok: true, data };
 }
 
-export async function checkInStay(input: {
-  stay: string;
-  idType: string;
-  idNumber: string;
-  nationality?: string;
-  comingFrom?: string;
-  goingTo?: string;
-  purpose?: string;
-  photoPath?: string;
-}): Promise<MutationResult> {
-  const supabase = await createClient();
-  // One call saves the guest register details and checks the stay in.
-  const { error } = await supabase.rpc("ht_set_guest_id", {
-    p_stay: input.stay,
-    p_id_type: input.idType,
-    p_id_number: input.idNumber,
-    p_nationality: input.nationality,
-    p_coming_from: input.comingFrom,
-    p_going_to: input.goingTo,
-    p_purpose: input.purpose,
-    p_photo_path: input.photoPath,
-    p_check_in: true,
-  });
-  return error ? fail(error.message) : { ok: true, data: undefined };
-}
-
 /** Recent values typed at check-in, so the desk can pick a town or purpose instead of typing it. */
 export const getRegisterSuggestions = cache(async (): Promise<RegisterSuggestionsDTO> => {
   const supabase = await createClient();

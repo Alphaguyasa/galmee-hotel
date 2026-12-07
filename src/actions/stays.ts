@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import * as hotel from "@/server/dal/hotel";
 import { getUserId } from "@/server/dal/session";
 import {
-  checkInSchema,
   checkOutSchema,
   formToObject,
   newStaySchema,
@@ -38,16 +37,6 @@ export async function createStayAction(_prev: ActionState, formData: FormData): 
   revalidatePath("/");
   revalidatePath("/requests");
   redirect(`/stays/${result.data}`);
-}
-
-export async function checkInAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const parsed = checkInSchema.safeParse(formToObject(formData, ["stay", "idType", "idNumber", "nationality", "comingFrom", "goingTo", "purpose", "photoPath"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await hotel.checkInStay(parsed.data);
-  if (!result.ok) return { error: result.error };
-  refresh(parsed.data.stay);
-  return { done: true };
 }
 
 export async function reverseChargeAction(stay: string, charge: string): Promise<void> {

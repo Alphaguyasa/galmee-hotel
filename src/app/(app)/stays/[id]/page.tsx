@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   cancelStayAction,
-  checkInAction,
   checkOutAction,
   reverseChargeAction,
 } from "@/actions/stays";
@@ -11,6 +10,7 @@ import { ActionForm } from "@/components/hotel/action-form";
 import { SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
+import { CheckInForm } from "@/components/hotel/check-in-form";
 import { MoneyForm } from "@/components/hotel/money-form";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -94,7 +94,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       {canCheckIn && suggestions ? (
         <section className="grid gap-2" aria-labelledby="checkin">
           <h2 id="checkin" className="text-lg font-semibold">{t("checkInTitle")}</h2>
-          <ActionForm action={checkInAction} submitLabel={t("checkInAction")}>
+          <CheckInForm submitLabel={t("checkInAction")}>
             <input type="hidden" name="stay" value={stay.id} />
             <SelectField name="idType" label={t("idType")} defaultValue="kebele" options={ID_TYPES.map((v) => ({ value: v, label: t(`idTypes.${v}`) }))} />
             <div className="grid gap-2">
@@ -113,7 +113,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
               <SuggestInput name="purpose" label={t("purpose")} options={suggestions.purpose} />
             </fieldset>
             <IdPhotoField tenant={tenant.id} stay={stay.id} />
-          </ActionForm>
+          </CheckInForm>
         </section>
       ) : null}
 

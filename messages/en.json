@@ -202,7 +202,8 @@
     "photoViewFailed": "The photo could not be opened. Check the connection and try again.",
     "ratePlan": "Rate",
     "usualRate": "Usual rate, or the season rate for those dates",
-    "paperWidth": "Paper width"
+    "paperWidth": "Paper width",
+    "checkInQueued": "Checked in on this phone. It will be sent when the network is back; the room board updates then. Add the ID photo from this page once you are online."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -400,7 +401,8 @@
     "queued": "Saved on this phone. It will be sent when the network is back.",
     "queuedPayment": "Payment · {amount}",
     "queuedCharge": "Extra charge · {amount}",
-    "queueRefused": "The server refused this entry."
+    "queueRefused": "The server refused this entry.",
+    "queuedCheckIn": "Check-in · ID {id}"
   },
   "export": {
     "title": "Keep a copy of everything",

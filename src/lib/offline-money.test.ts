@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { createOfflineQueue } from "./galmee/offline-queue";
 import { createSyncEngine, type RpcResult } from "./galmee/offline-sync";
-import { moneyRpcArgs, QUEUEABLE_RPCS, queuedAmount } from "./offline-money";
+import { checkInRpcArgs, moneyRpcArgs, QUEUEABLE_RPCS, queuedAmount, queuedKind } from "./offline-money";
 
 const STAY = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 const REF = "11111111-2222-4333-8444-555555555555";
@@ -58,5 +58,33 @@ describe("hotel payments offline", () => {
     await engine.replayNow();
     expect(sent).toEqual([`ht_pay_stay:${REF}`]);
     expect((await queue.counts()).pending).toBe(0);
+  });
+});
+
+describe("checkInRpcArgs", () => {
+  const form = { stay: STAY, idType: "kebele", idNumber: " AB 123 ", nationality: "Ethiopian", comingFrom: "Hawassa", goingTo: "", purpose: "Work", photoPath: "", clientRef: REF };
+  it("maps the check-in form to ht_set_guest_id with check-in on and its client_ref", () => {
+    expect(checkInRpcArgs(form)).toEqual({
+      p_stay: STAY,
+      p_id_type: "kebele",
+      p_id_number: "AB 123",
+      p_nationality: "Ethiopian",
+      p_coming_from: "Hawassa",
+      p_going_to: undefined,
+      p_purpose: "Work",
+      p_photo_path: undefined,
+      p_check_in: true,
+      p_client_ref: REF,
+    });
+  });
+  it("refuses a missing ID number, an unknown ID type, or a photo from another stay", () => {
+    expect(checkInRpcArgs({ ...form, idNumber: "A" })).toBeNull();
+    expect(checkInRpcArgs({ ...form, idType: "library" })).toBeNull();
+    expect(checkInRpcArgs({ ...form, photoPath: "t/other/photo.jpg" })).toBeNull();
+  });
+  it("names each waiting entry", () => {
+    expect(queuedKind("ht_set_guest_id")).toBe("checkIn");
+    expect(queuedKind("ht_add_charge")).toBe("charge");
+    expect(queuedKind("ht_pay_stay")).toBe("payment");
   });
 });

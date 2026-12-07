@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { hotelErrorKey } from "@/lib/hotel-errors";
 import { getOffline } from "@/lib/offline";
-import { moneyRpcArgs, type QueueableRpc } from "@/lib/offline-money";
+import { moneyRpcArgs, type MoneyRpc } from "@/lib/offline-money";
 
 type Note = { kind: "error"; key: string } | { kind: "done" } | { kind: "queued" } | null;
 
@@ -21,7 +21,7 @@ export function MoneyForm({
   doneLabel,
   children,
 }: {
-  rpc: QueueableRpc;
+  rpc: MoneyRpc;
   submitLabel: string;
   doneLabel: string;
   children: React.ReactNode;

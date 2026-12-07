@@ -1424,6 +1424,7 @@ export type Database = {
       ht_set_guest_id: {
         Args: {
           p_check_in?: boolean
+          p_client_ref?: string
           p_coming_from?: string
           p_going_to?: string
           p_id_number?: string

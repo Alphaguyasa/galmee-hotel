@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { isIdPhotoPathFor } from "@/lib/id-photo";
 
 export const MIN_PASSWORD = 10;
 
@@ -61,22 +60,6 @@ export const newStaySchema = z
 
 /** A night for the police register: a real calendar day. */
 export const registerDaySchema = day.refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)));
-
-export const checkInSchema = z.object({
-  stay: uuid,
-  idType: z.enum(["kebele", "national", "passport", "driving", "other"]),
-  idNumber: z.string().trim().min(2).max(40),
-  nationality: optionalText(60),
-  comingFrom: optionalText(80),
-  goingTo: optionalText(80),
-  purpose: optionalText(80),
-  photoPath: z
-    .string()
-    .trim()
-    .max(200)
-    .optional()
-    .transform((v) => (v ? v : undefined)),
-}).refine((v) => v.photoPath === undefined || isIdPhotoPathFor(v.photoPath, v.stay), { path: ["photoPath"] });
 
 export const checkOutSchema = z.object({
   stay: uuid,
