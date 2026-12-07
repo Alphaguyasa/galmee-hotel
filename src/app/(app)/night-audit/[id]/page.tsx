@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview, type ReceiptLine } from "@/components/galmee/receipt-preview";
+import { PaperSwitch, paperFromParam } from "@/components/hotel/paper-switch";
 import { PrintButton } from "@/components/hotel/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -13,14 +14,22 @@ import { getNightAudit } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
-/** The night report on the 58 mm receipt layout, kept with the closed day. */
-export default async function NightReportPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+/** The night report on the 58 or 80 mm receipt layout, kept with the closed day. */
+export default async function NightReportPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ paper?: string }>;
+}) {
+  const [{ id }, { paper: paperParam }] = await Promise.all([params, searchParams]);
+  const paper = paperFromParam(paperParam);
   if (!uuidParam.safeParse(id).success) notFound();
-  const [audit, { tenant }, t, locale] = await Promise.all([
+  const [audit, { tenant }, t, tStay, locale] = await Promise.all([
     getNightAudit(id),
     getSession(),
     getTranslations("night"),
+    getTranslations("stay"),
     getLocale() as Promise<Locale>,
   ]);
   if (!audit) notFound();
@@ -52,8 +61,10 @@ export default async function NightReportPage({ params }: { params: Promise<{ id
   ];
 
   return (
-    <div className="grid max-w-sm gap-4">
+    <div className={cn("grid gap-4", paper === 80 ? "max-w-md" : "max-w-sm")}>
+      <PaperSwitch href={`/night-audit/${id}`} paper={paper} label={tStay("paperWidth")} />
       <ReceiptPreview
+        paper={paper}
         tenantName={tenant.name}
         title={t("report")}
         dateLabel={formatEthiopianDate(r.businessDate, locale)}

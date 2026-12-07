@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview } from "@/components/galmee/receipt-preview";
+import { PaperSwitch, paperFromParam } from "@/components/hotel/paper-switch";
 import { PrintButton } from "@/components/hotel/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -13,7 +13,6 @@ import { getStay } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
-const PAPERS = [58, 80] as const;
 
 export default async function ReceiptPage({
   params,
@@ -23,7 +22,7 @@ export default async function ReceiptPage({
   searchParams: Promise<{ paper?: string }>;
 }) {
   const [{ id }, { paper: paperParam }] = await Promise.all([params, searchParams]);
-  const paper = paperParam === "80" ? 80 : 58;
+  const paper = paperFromParam(paperParam);
   if (!uuidParam.safeParse(id).success) notFound();
   const [stay, { tenant }, t, locale] = await Promise.all([
     getStay(id),
@@ -60,26 +59,7 @@ export default async function ReceiptPage({
   return (
     <div className={cn("grid gap-4", paper === 80 ? "max-w-md" : "max-w-sm")}>
       <p className="text-sm text-muted-foreground print:hidden">{t("receiptHint")}</p>
-      <nav aria-label={t("paperWidth")} className="flex items-center gap-2 print:hidden">
-        <span className="text-sm text-muted-foreground">{t("paperWidth")}</span>
-        <span className="inline-flex rounded-md border bg-card p-0.5">
-          {PAPERS.map((p) => (
-            <Link
-              key={p}
-              href={p === 58 ? `/stays/${id}/receipt` : `/stays/${id}/receipt?paper=${p}`}
-              replace
-              scroll={false}
-              aria-current={p === paper ? "true" : undefined}
-              className={cn(
-                "num inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-semibold",
-                p === paper ? "bg-primary text-primary-foreground" : "text-foreground",
-              )}
-            >
-              {p} mm
-            </Link>
-          ))}
-        </span>
-      </nav>
+      <PaperSwitch href={`/stays/${id}/receipt`} paper={paper} label={t("paperWidth")} />
       <ReceiptPreview
         paper={paper}
         tenantName={tenant.name}
