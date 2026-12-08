@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { createStayAction } from "@/actions/stays";
 import { ActionForm } from "@/components/hotel/action-form";
 import { DateField, SelectField } from "@/components/hotel/fields";
+import { StayRatePreview } from "@/components/hotel/stay-rate-preview";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
@@ -95,6 +96,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
         ) : (
           <input type="hidden" name="nightlyRate" value="" />
         )}
+        <StayRatePreview rooms={rates.map((r) => ({ roomId: r.roomId, typeId: r.typeId }))} groups={ratePlans} />
         <label className="flex min-h-12 items-center gap-3">
           <input type="checkbox" name="checkInNow" className="size-5 accent-[var(--night)]" />
           <span>{t("checkInNow")}</span>

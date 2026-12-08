@@ -203,7 +203,14 @@
     "ratePlan": "ዋጋ",
     "usualRate": "የተለመደ ዋጋ፣ ወይም ለእነዚያ ቀኖች የወቅቱ ዋጋ",
     "paperWidth": "የወረቀት ስፋት",
-    "checkInQueued": "መግቢያው በዚህ ስልክ ተመዝግቧል። ኔትወርክ ሲመለስ ይላካል፤ የክፍሎች ሰሌዳው ያኔ ይዘመናል። ኦንላይን ሲሆኑ የመታወቂያ ፎቶውን ከዚህ ገጽ ያክሉ።"
+    "checkInQueued": "መግቢያው በዚህ ስልክ ተመዝግቧል። ኔትወርክ ሲመለስ ይላካል፤ የክፍሎች ሰሌዳው ያኔ ይዘመናል። ኦንላይን ሲሆኑ የመታወቂያ ፎቶውን ከዚህ ገጽ ያክሉ።",
+    "previewRate": "በአዳር {rate}",
+    "previewUsual": "የዚህ ክፍል የተለመደ ዋጋ።",
+    "previewSeason": "{name}፡ የመግቢያው ምሽት በቀኖቹ ውስጥ ነው (እስከ {until})።",
+    "previewChosen": "የመረጡት ዋጋ፡ {name}።",
+    "previewOverride": "የጻፉት ዋጋ።",
+    "previewTotal": "{nights, plural, other {# አዳር}}፡ {total}",
+    "previewNone": "ይህ ዋጋ ለዚህ ክፍል ዓይነት አይደለም። ሌላ ዋጋ ወይም ክፍል ይምረጡ።"
   },
   "errors": {
     "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",

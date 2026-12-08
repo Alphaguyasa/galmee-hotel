@@ -203,7 +203,14 @@
     "ratePlan": "Gatii",
     "usualRate": "Gatii idilee, ykn gatii yeroo guyyaa sanaaf",
     "paperWidth": "Bal'ina waraqaa",
-    "checkInQueued": "Seensi bilbila kana irratti galmeeffameera. Yeroo neetworkiin deebi'u ni ergama; boordiin kutaalee yeroo sana haaromfama. Yeroo toora irra jirtan suuraa eenyummeessaa fuula kana irraa dabalaa."
+    "checkInQueued": "Seensi bilbila kana irratti galmeeffameera. Yeroo neetworkiin deebi'u ni ergama; boordiin kutaalee yeroo sana haaromfama. Yeroo toora irra jirtan suuraa eenyummeessaa fuula kana irraa dabalaa.",
+    "previewRate": "Halkan tokkoof {rate}",
+    "previewUsual": "Gatii idilee kutaa kanaa.",
+    "previewSeason": "{name}: halkan seenaa guyyoota isaa keessa jira (hanga {until}).",
+    "previewChosen": "Gatii ati filatte: {name}.",
+    "previewOverride": "Gatii ati barreessite.",
+    "previewTotal": "{nights, plural, one {Halkan #} other {Halkan #}}: {total}",
+    "previewNone": "Gatiin kun gosa kutaa kanaaf miti. Gatii ykn kutaa biraa filadhu."
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",

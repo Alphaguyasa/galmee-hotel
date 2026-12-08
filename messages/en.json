@@ -203,7 +203,14 @@
     "ratePlan": "Rate",
     "usualRate": "Usual rate, or the season rate for those dates",
     "paperWidth": "Paper width",
-    "checkInQueued": "Checked in on this phone. It will be sent when the network is back; the room board updates then. Add the ID photo from this page once you are online."
+    "checkInQueued": "Checked in on this phone. It will be sent when the network is back; the room board updates then. Add the ID photo from this page once you are online.",
+    "previewRate": "{rate} a night",
+    "previewUsual": "The usual rate for this room.",
+    "previewSeason": "{name}: the arrival night is in its dates (until {until}).",
+    "previewChosen": "The rate you chose: {name}.",
+    "previewOverride": "The rate you typed.",
+    "previewTotal": "{nights, plural, one {# night} other {# nights}}: {total}",
+    "previewNone": "This rate is not for this room's type. Choose another rate or room."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
