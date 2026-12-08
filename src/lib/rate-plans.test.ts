@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkSeason, extraRateOptions, groupRatePlans, seasonState } from "./rate-plans";
+import { checkSeason, extraRateOptions, groupRatePlans, seasonState, stayRate, type RatePlanDTO } from "./rate-plans";
 
 const types = [
   { id: "t1", name: "Single" },
@@ -64,5 +64,47 @@ describe("seasonState", () => {
     const [group] = groupRatePlans(types, [{ ...plans[1], season_from: "2027-01-07", season_to: "2027-01-20" }]);
     expect(group.plans[0]).toMatchObject({ seasonFrom: "2027-01-07", seasonTo: "2027-01-20" });
     expect(groupRatePlans(types, plans)[0].plans[0]).toMatchObject({ seasonFrom: null, seasonTo: null });
+  });
+});
+
+describe("stayRate", () => {
+  const plan = (id: string, name: string, rate: number, extra: Partial<RatePlanDTO> = {}): RatePlanDTO => ({
+    id, name, rate, isDefault: false, active: true, seasonFrom: null, seasonTo: null, ...extra,
+  });
+  const groups = [
+    {
+      typeId: "double",
+      typeName: "Double",
+      plans: [
+        plan("usual", "Usual", 1500, { isDefault: true }),
+        plan("holiday", "Holiday season", 2200, { seasonFrom: "2026-12-20", seasonTo: "2027-01-31" }),
+        plan("timket", "Timket week", 2600, { seasonFrom: "2027-01-17", seasonTo: "2027-01-22" }),
+        plan("company", "Company", 1300),
+        plan("old", "Old", 900, { active: false }),
+      ],
+    },
+    { typeId: "single", typeName: "Single", plans: [plan("s-usual", "Usual", 900, { isDefault: true })] },
+  ];
+  const base = { groups, typeId: "double", checkIn: "2026-12-10", chosenPlanId: "", override: "" };
+
+  it("uses the usual rate outside any season", () => {
+    expect(stayRate(base)).toMatchObject({ kind: "usual", rate: 1500 });
+  });
+  it("uses a season covering the arrival night, the narrowest first", () => {
+    expect(stayRate({ ...base, checkIn: "2026-12-20" })).toMatchObject({ kind: "season", rate: 2200, planName: "Holiday season" });
+    expect(stayRate({ ...base, checkIn: "2027-01-19" })).toMatchObject({ kind: "season", rate: 2600, planName: "Timket week" });
+    expect(stayRate({ ...base, checkIn: "2027-02-01" })).toMatchObject({ kind: "usual" });
+  });
+  it("a chosen rate wins over the season; a switched-off or other-type rate gives none", () => {
+    expect(stayRate({ ...base, checkIn: "2026-12-25", chosenPlanId: "company" })).toMatchObject({ kind: "chosen", rate: 1300 });
+    expect(stayRate({ ...base, chosenPlanId: "old" })).toEqual({ kind: "none" });
+    expect(stayRate({ ...base, chosenPlanId: "s-usual" })).toEqual({ kind: "none" });
+  });
+  it("a typed rate wins over everything; junk is ignored", () => {
+    expect(stayRate({ ...base, override: "1,800" })).toEqual({ kind: "override", rate: 1800 });
+    expect(stayRate({ ...base, override: "abc" })).toMatchObject({ kind: "usual" });
+  });
+  it("gives none for an unknown room type", () => {
+    expect(stayRate({ ...base, typeId: undefined })).toEqual({ kind: "none" });
   });
 });

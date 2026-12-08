@@ -68,7 +68,7 @@ export async function listBoardStays(from: string, days: number, today: string):
   }));
 }
 
-export type NewStayRateDTO = { roomId: string; rate: number | null };
+export type NewStayRateDTO = { roomId: string; typeId: string; rate: number | null };
 
 /** Default nightly rate for each room, shown on the new-stay form. */
 export async function listRoomRates(): Promise<NewStayRateDTO[]> {
@@ -79,7 +79,7 @@ export async function listRoomRates(): Promise<NewStayRateDTO[]> {
   ]);
   if (e1 || e2) throw new Error("rates_unavailable");
   const byType = new Map((plans ?? []).map((p) => [p.room_type_id, Number(p.nightly_rate)]));
-  return (rooms ?? []).map((r) => ({ roomId: r.id, rate: byType.get(r.room_type_id) ?? null }));
+  return (rooms ?? []).map((r) => ({ roomId: r.id, typeId: r.room_type_id, rate: byType.get(r.room_type_id) ?? null }));
 }
 
 export type StayDetailDTO = {

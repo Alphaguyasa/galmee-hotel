@@ -87,3 +87,36 @@ export function seasonState(plan: Pick<RatePlanDTO, "seasonFrom" | "seasonTo">, 
   return "now";
 }
 
+
+export type StayRate =
+  | { kind: "override"; rate: number }
+  | { kind: "chosen" | "season" | "usual"; rate: number; planName: string; seasonTo: string | null }
+  | { kind: "none" };
+
+/**
+ * The nightly rate a new stay will get, worked out the way the database does when it saves the stay:
+ * a typed rate (owner/manager) over a chosen rate, a chosen rate over a season covering the arrival night
+ * (narrowest season first), a season over the usual rate. A chosen rate of another room type gives none.
+ */
+export function stayRate(x: {
+  groups: RoomTypeRatesDTO[];
+  typeId: string | undefined;
+  checkIn: string;
+  chosenPlanId: string;
+  override: string;
+}): StayRate {
+  const typed = x.override.trim().replace(/,/g, "");
+  if (typed !== "" && /^\d+(\.\d{1,2})?$/.test(typed)) return { kind: "override", rate: Number(typed) };
+  const plans = x.groups.find((g) => g.typeId === x.typeId)?.plans ?? [];
+  if (x.chosenPlanId) {
+    const p = plans.find((q) => q.id === x.chosenPlanId && q.active);
+    return p ? { kind: "chosen", rate: p.rate, planName: p.name, seasonTo: p.seasonTo } : { kind: "none" };
+  }
+  const span = (p: RatePlanDTO) => Date.parse(`${p.seasonTo}T00:00:00Z`) - Date.parse(`${p.seasonFrom}T00:00:00Z`);
+  const season = plans
+    .filter((p) => p.active && !p.isDefault && p.seasonFrom && p.seasonTo && x.checkIn >= p.seasonFrom && x.checkIn <= p.seasonTo)
+    .sort((a, b) => span(a) - span(b))[0];
+  if (season) return { kind: "season", rate: season.rate, planName: season.name, seasonTo: season.seasonTo };
+  const usual = plans.find((p) => p.isDefault && p.active);
+  return usual ? { kind: "usual", rate: usual.rate, planName: usual.name, seasonTo: null } : { kind: "none" };
+}
