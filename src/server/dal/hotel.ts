@@ -6,6 +6,7 @@ import type { BoardStatus } from "@/lib/room-board";
 import { addDays } from "@/lib/room-board";
 import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
+import { breakfastList, type BreakfastList } from "@/lib/breakfast";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
@@ -648,6 +649,38 @@ export const getRegisterRows = cache(async (day: string): Promise<RegisterRowDTO
     checkedInAt: r.checked_in_at,
     expectedDeparture: r.expected_departure,
   }));
+});
+
+/**
+ * Breakfast list for the kitchen on the morning of `morning` (Addis date): who slept in
+ * the hotel the night before. The query is wide (in the house, or left since the evening
+ * before); `breakfastList` decides exactly.
+ */
+export const getBreakfastList = cache(async (morning: string): Promise<BreakfastList> => {
+  const supabase = await createClient();
+  // Midnight in Addis is 21:00 UTC the day before; take one more day of margin.
+  const leftSince = `${addDays(morning, -2)}T21:00:00Z`;
+  const { data, error } = await supabase
+    .from("ht_stays")
+    .select("check_in, check_out, status, adults, children, checked_out_at, customers(name), ht_rooms(number)")
+    .in("status", ["in_house", "checked_out"])
+    .lt("check_in", morning)
+    .or(`status.eq.in_house,checked_out_at.gte.${leftSince}`)
+    .limit(1000);
+  if (error) throw new Error("stays_unavailable");
+  return breakfastList(
+    (data ?? []).map((s) => ({
+      room: s.ht_rooms?.number ?? "",
+      guest: s.customers?.name ?? "",
+      adults: s.adults,
+      children: s.children,
+      status: s.status,
+      checkIn: s.check_in,
+      checkOut: s.check_out,
+      checkedOutAt: s.checked_out_at,
+    })),
+    morning,
+  );
 });
 
 export async function logRegisterPrint(day: string): Promise<MutationResult> {
