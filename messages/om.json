@@ -297,7 +297,8 @@
     "period": "{from} hanga {to}",
     "previousMonth": "Ji'a darbe: {month}",
     "nextMonth": "Ji'a itti aanu: {month}",
-    "forecast": "Torban 12 itti aanan"
+    "forecast": "Torban 12 itti aanan",
+    "seasons": "Kaalaandara yeroo"
   },
   "settings": {
     "title": "Qindeessi",
@@ -662,6 +663,36 @@
     "busyHint": "Tarii 85% ykn isaa ol ni guuta: gatii ol kaasi ykn gatii yeroo fayyadami, hir'ina keessummoota tasaa dhaabi.",
     "quietHint": "Tarii 35% ykn isaa gadi ni guuta: liinkii qabannaa qoodi, gatii turtii dheeraa ykn dhaabbataa dhiyeessi.",
     "rates": "Gatiiwwan",
-    "back": "Gara gabaasaa deebi'i"
+    "back": "Gara gabaasaa deebi'i",
+    "seasons": "Kaalaandara yeroo"
+  },
+  "seasons": {
+    "title": "Kaalaandara yeroo {year}",
+    "hint": "Halkan hunda bara Itoophiyaa fi torban ayyaanota irra jiru keessa hoteelichi hammam akka guutee ture. Torbanoonni guutan osoo hin deebi'in gatii yeroo baasuuf itti fayyadami.",
+    "yearNav": "Bara",
+    "year": "{year}",
+    "average": "Barri hanga ammaatti: {percent}% guute",
+    "empty": "Bara kanaaf halkan agarsiifamu hin jiru.",
+    "holidaysTitle": "Ayyaanota irra (halkan 3 dura hanga halkan 3 booda)",
+    "holidaysLater": "Ayyaanonni kun bara kana ammallee hin geenye.",
+    "around": "{percent}% guute",
+    "holidays": {
+      "enkutatash": "Bara Haaraa",
+      "meskel": "Masqala",
+      "genna": "Qillee",
+      "timket": "Cuuphaa",
+      "adwa": "Adwaa"
+    },
+    "gridTitle": "Halkan halkaniin",
+    "gridLabel": "Guutinsa halkan hunda {year}, ji'a Itoophiyaa tokkoof tarree tokko",
+    "legend": "Guutinsa",
+    "levelNone": "Duwwaa",
+    "levelLow": "40% gadi",
+    "levelMid": "40–59%",
+    "levelHigh": "60–79%",
+    "levelFull": "80% fi isaa ol",
+    "monthsTitle": "Ji'a ji'aan",
+    "forecast": "Torban 12 itti aanan",
+    "rates": "Gatiiwwan"
   }
 }

@@ -92,6 +92,9 @@ export default async function ForecastPage() {
       )}
 
       <div className="flex flex-wrap gap-2">
+        <Link href="/reports/seasons" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card")}>
+          {t("seasons")}
+        </Link>
         <Link href="/settings/rates" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card")}>
           {t("rates")}
         </Link>

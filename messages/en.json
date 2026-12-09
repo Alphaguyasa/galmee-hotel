@@ -297,7 +297,8 @@
     "period": "{from} to {to}",
     "previousMonth": "Previous month: {month}",
     "nextMonth": "Next month: {month}",
-    "forecast": "Next 12 weeks"
+    "forecast": "Next 12 weeks",
+    "seasons": "Season calendar"
   },
   "settings": {
     "title": "Setup",
@@ -662,6 +663,36 @@
     "busyHint": "Likely 85% full or more: raise the rate or use a season rate, and stop walk-in discounts.",
     "quietHint": "Likely 35% full or less: share the booking link and offer a long-stay or company rate.",
     "rates": "Rates",
-    "back": "Back to reports"
+    "back": "Back to reports",
+    "seasons": "Last year's seasons"
+  },
+  "seasons": {
+    "title": "Season calendar {year}",
+    "hint": "How full the hotel was every night of the Ethiopian year, and in the week around each holiday. Use it to set season rates before the busy weeks come back.",
+    "yearNav": "Year",
+    "year": "{year}",
+    "average": "Whole year so far: {percent}% full",
+    "empty": "No nights to show for this year yet.",
+    "holidaysTitle": "Around the holidays (3 nights before to 3 after)",
+    "holidaysLater": "These holidays have not come yet this year.",
+    "around": "{percent}% full",
+    "holidays": {
+      "enkutatash": "New Year",
+      "meskel": "Meskel",
+      "genna": "Genna",
+      "timket": "Timket",
+      "adwa": "Adwa"
+    },
+    "gridTitle": "Night by night",
+    "gridLabel": "Occupancy for every night of {year}, one row per Ethiopian month",
+    "legend": "How full",
+    "levelNone": "Empty",
+    "levelLow": "Under 40%",
+    "levelMid": "40–59%",
+    "levelHigh": "60–79%",
+    "levelFull": "80% or more",
+    "monthsTitle": "Month by month",
+    "forecast": "Next 12 weeks",
+    "rates": "Rates"
   }
 }

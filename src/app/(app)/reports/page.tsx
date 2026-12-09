@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarRange, ChevronLeft, ChevronRight, Download } from "lucide-react";
+import {
+  CalendarRange,
+  ChevronLeft,
+  Flame,
+  ChevronRight,
+  Download,
+} from "lucide-react";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -67,11 +73,25 @@ export default async function ReportsPage({
   return (
     <div className="grid max-w-3xl gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-        <Link href="/reports/forecast" className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
-          <CalendarRange aria-hidden />
-          {t("forecast")}
-        </Link>
+        <h1 className="text-[1.5625rem] leading-tight font-bold">
+          {t("title")}
+        </h1>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/reports/forecast"
+            className={cn(buttonVariants({ variant: "outline" }), "bg-card")}
+          >
+            <CalendarRange aria-hidden />
+            {t("forecast")}
+          </Link>
+          <Link
+            href="/reports/seasons"
+            className={cn(buttonVariants({ variant: "outline" }), "bg-card")}
+          >
+            <Flame aria-hidden />
+            {t("seasons")}
+          </Link>
+        </div>
       </div>
       <nav className="flex flex-wrap gap-2" aria-label={t("range")}>
         {REPORT_RANGES.map((r) => {

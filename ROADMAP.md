@@ -19,6 +19,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] The website shows season rates next to the usual rate: running and coming seasons under each room (name, price a night, Ethiopian dates), past ones hidden
 - [x] Season dates on a rate, so it applies by itself between two dates
 - [x] Next 12 weeks: rooms booked, the same Ethiopian week last year and a forecast per week; busy weeks (85%+) and quiet weeks (35% or less) flagged with what to do
+- [x] Season calendar: every night of an Ethiopian year shaded by how full it was, the week around New Year, Meskel, Genna, Timket and Adwa, and month averages
 - [x] Monthly occupancy and revenue report, CSV (any past Ethiopian month, CSV carries Ethiopian dates)
 - [x] Company/credit statements on the shared credit ledger
 - [x] Printed A4 statement of account per company or guest, for this month, last month, any dates or everything
