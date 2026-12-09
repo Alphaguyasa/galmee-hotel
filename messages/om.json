@@ -296,7 +296,8 @@
     "thisMonth": "Ji'a kana",
     "period": "{from} hanga {to}",
     "previousMonth": "Ji'a darbe: {month}",
-    "nextMonth": "Ji'a itti aanu: {month}"
+    "nextMonth": "Ji'a itti aanu: {month}",
+    "forecast": "Torban 12 itti aanan"
   },
   "settings": {
     "title": "Qindeessi",
@@ -642,5 +643,25 @@
     "print": "Tarree maxxansi",
     "back": "Gara kutaalee deebi'i",
     "total": "Ciree waliigalaa"
+  },
+  "forecast": {
+    "title": "Torban 12 itti aanan",
+    "hint": "Torban tokkoon tokkoon edda har'aa jalqabee: kutaalee duraan qabaman, torban Itoophiyaa kana bara darbe hammam guutee ture, fi tilmaama (kan lamaan keessaa guddaa; lakkoofsi bara darbee jijjiirama torban 8 darbaniin sirreeffame).",
+    "trendUp": "Torban 8n darban torban walfakkaatoo bara darbee caalaa {percent}% hojii qabu turan.",
+    "trendDown": "Torban 8n darban torban walfakkaatoo bara darbee irra {percent}% hojii xiqqaa qabu turan.",
+    "trendSame": "Torban 8n darban akkuma torban walfakkaatoo bara darbee hojii qabu turan.",
+    "noHistory": "Hanga ammaatti odeeffannoo keessummootaa ji'a 6 gadi jira: tilmaamni kutaalee qabaman qofa agarsiisa. Odeeffannoon gahaan yoo jiraate torbanoonni bara darbee ni fayyadamu.",
+    "legend": "Dukkanaa'aa: qabame. Ifaa: tilmaama. Sararoota 35% fi 85% irratti.",
+    "noRooms": "Tilmaama arguuf Qindeessii keessatti kutaalee galchi.",
+    "range": "{from} – {to}",
+    "busy": "Torban guutu",
+    "quiet": "Torban salphaa",
+    "booked": "Qabame {percent}% (halkan kutaa {nights})",
+    "lastYear": "bara darbe {percent}%",
+    "forecastShort": "tilmaama {percent}%",
+    "busyHint": "Tarii 85% ykn isaa ol ni guuta: gatii ol kaasi ykn gatii yeroo fayyadami, hir'ina keessummoota tasaa dhaabi.",
+    "quietHint": "Tarii 35% ykn isaa gadi ni guuta: liinkii qabannaa qoodi, gatii turtii dheeraa ykn dhaabbataa dhiyeessi.",
+    "rates": "Gatiiwwan",
+    "back": "Gara gabaasaa deebi'i"
   }
 }

@@ -296,7 +296,8 @@
     "thisMonth": "This month",
     "period": "{from} to {to}",
     "previousMonth": "Previous month: {month}",
-    "nextMonth": "Next month: {month}"
+    "nextMonth": "Next month: {month}",
+    "forecast": "Next 12 weeks"
   },
   "settings": {
     "title": "Setup",
@@ -642,5 +643,25 @@
     "print": "Print list",
     "back": "Back to rooms",
     "total": "Breakfasts"
+  },
+  "forecast": {
+    "title": "Next 12 weeks",
+    "hint": "For each week from tonight: rooms already booked, how full the same Ethiopian week was last year, and the forecast (the higher of the two, with last year adjusted by how the last 8 weeks compare with a year ago).",
+    "trendUp": "The last 8 weeks were {percent}% busier than the same weeks last year.",
+    "trendDown": "The last 8 weeks were {percent}% quieter than the same weeks last year.",
+    "trendSame": "The last 8 weeks were as busy as the same weeks last year.",
+    "noHistory": "Less than 6 months of stays so far: the forecast shows rooms already booked only. Last year's weeks are used once there is enough history.",
+    "legend": "Dark: booked. Light: forecast. Lines at 35% and 85%.",
+    "noRooms": "Add rooms in Setup to see a forecast.",
+    "range": "{from} – {to}",
+    "busy": "Busy week",
+    "quiet": "Quiet week",
+    "booked": "Booked {percent}% ({nights} room-nights)",
+    "lastYear": "last year {percent}%",
+    "forecastShort": "forecast {percent}%",
+    "busyHint": "Likely 85% full or more: raise the rate or use a season rate, and stop walk-in discounts.",
+    "quietHint": "Likely 35% full or less: share the booking link and offer a long-stay or company rate.",
+    "rates": "Rates",
+    "back": "Back to reports"
   }
 }
