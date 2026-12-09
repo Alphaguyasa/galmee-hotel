@@ -7,6 +7,7 @@ import { addDays } from "@/lib/room-board";
 import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
 import { breakfastList, type BreakfastList } from "@/lib/breakfast";
+import { occupancyForecast, yearAgo, type ForecastStay, type OccupancyForecast } from "@/lib/occupancy-forecast";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
@@ -682,6 +683,33 @@ export const getBreakfastList = cache(async (morning: string): Promise<Breakfast
     morning,
   );
 });
+
+/**
+ * Occupancy forecast for the next `weeks` weeks: stays from the same weeks a year
+ * ago up to the end of the forecast, read in pages (the API returns at most 1000 rows).
+ */
+export async function getOccupancyForecast(today: string, weeks = 12): Promise<OccupancyForecast> {
+  const supabase = await createClient();
+  const from = yearAgo(addDays(today, -60));
+  const to = addDays(today, 7 * weeks);
+  const PAGE = 1000;
+  const stays: ForecastStay[] = [];
+  for (let page = 0; page < 20; page++) {
+    const { data, error } = await supabase
+      .from("ht_stays")
+      .select("id, check_in, check_out, status")
+      .in("status", ["reserved", "in_house", "checked_out"])
+      .lt("check_in", to)
+      .gt("check_out", from)
+      .order("id")
+      .range(page * PAGE, page * PAGE + PAGE - 1);
+    if (error) throw new Error("stays_unavailable");
+    for (const s of data ?? []) stays.push({ checkIn: s.check_in, checkOut: s.check_out, status: s.status });
+    if ((data ?? []).length < PAGE) break;
+  }
+  const rooms = (await listRooms()).filter((r) => r.inService).length;
+  return occupancyForecast({ stays, rooms, today, weeks });
+}
 
 export async function logRegisterPrint(day: string): Promise<MutationResult> {
   const supabase = await createClient();
