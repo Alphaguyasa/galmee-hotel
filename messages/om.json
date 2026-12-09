@@ -90,7 +90,8 @@
     "syncWaiting": "{count, plural, =1 {Kaffaltiin ykn kaffaltiin dabalataa 1} other {Kaffaltiiwwan ykn kaffaltiiwwan dabalataa #}} ammallee {phones, plural, =1 {bilbila simannaa tokko} other {bilbilota simannaa #}} irra jiru, hin ergamne",
     "syncOldest": "Kan durii: {hours, plural, =0 {sa'aatii tokkoo gadi} =1 {sa'aatii 1 dura} other {sa'aatii # dura}}",
     "syncRefused": "Sarvarichi {count, plural, =1 {galmee 1} other {galmeewwan #}} hin fudhanne",
-    "syncHint": "{phones, plural, =1 {Bilbila sana} other {Bilbilota sana}} irratti interneetii banii Galmee banaa. Galmeewwan hin fudhatamne achitti qabduu walsimsiisuu gubbaa jala jiru."
+    "syncHint": "{phones, plural, =1 {Bilbila sana} other {Bilbilota sana}} irratti interneetii banii Galmee banaa. Galmeewwan hin fudhatamne achitti qabduu walsimsiisuu gubbaa jala jiru.",
+    "breakfast": "Tarree ciree"
   },
   "stay": {
     "newTitle": "Turtii haaraa",
@@ -624,5 +625,22 @@
     "nowOwes": "Kan booda galmeeffaman dabalatee har'a idaa: {amount}",
     "signHotel": "Hoteelaaf",
     "signGuest": "Kan fudhate"
+  },
+  "breakfast": {
+    "title": "Tarree ciree",
+    "hint": "Warra edda kana bulan, kutaa kutaan, kushiinaaf. Ganama ganama maxxansi; ganama darbes irra deebi'anii maxxansuun ni danda'ama.",
+    "morning": "Ganama",
+    "previous": "Ganama darbe",
+    "next": "Ganama itti aanu",
+    "printTitle": "Ciree",
+    "columns": "Kutaa, keessummaa, nama (ga'eessa+daa'ima)",
+    "leaves": "har'a ba'a",
+    "rooms": "Kutaalee",
+    "adults": "Ga'eessota",
+    "children": "Daa'imman",
+    "empty": "Edda kana namni bule hin jiru.",
+    "print": "Tarree maxxansi",
+    "back": "Gara kutaalee deebi'i",
+    "total": "Ciree waliigalaa"
   }
 }

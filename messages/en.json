@@ -90,7 +90,8 @@
     "syncWaiting": "{count, plural, =1 {1 payment or charge is} other {# payments or charges are}} still on {phones, plural, =1 {a reception phone} other {# reception phones}}, not yet sent",
     "syncOldest": "Oldest: {hours, plural, =0 {under an hour ago} =1 {1 hour ago} other {# hours ago}}",
     "syncRefused": "{count, plural, =1 {1 entry was} other {# entries were}} refused by the server",
-    "syncHint": "Open Galmee on {phones, plural, =1 {that phone} other {those phones}} with the internet on. Refused entries are under the sync button at the top of the screen there."
+    "syncHint": "Open Galmee on {phones, plural, =1 {that phone} other {those phones}} with the internet on. Refused entries are under the sync button at the top of the screen there.",
+    "breakfast": "Breakfast list"
   },
   "stay": {
     "newTitle": "New stay",
@@ -624,5 +625,22 @@
     "nowOwes": "Owed today, including later entries: {amount}",
     "signHotel": "For the hotel",
     "signGuest": "Received by"
+  },
+  "breakfast": {
+    "title": "Breakfast list",
+    "hint": "Who slept here last night, room by room, for the kitchen. Print it each morning; any past morning can be printed again.",
+    "morning": "Morning",
+    "previous": "Previous morning",
+    "next": "Next morning",
+    "printTitle": "Breakfast",
+    "columns": "Room, guest, people (adults+children)",
+    "leaves": "leaves today",
+    "rooms": "Rooms",
+    "adults": "Adults",
+    "children": "Children",
+    "empty": "Nobody stayed last night.",
+    "print": "Print list",
+    "back": "Back to rooms",
+    "total": "Breakfasts"
   }
 }

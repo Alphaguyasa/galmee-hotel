@@ -18,7 +18,7 @@ export function PaperSwitch({ href, paper, label }: { href: string; paper: Paper
         {PAPERS.map((p) => (
           <Link
             key={p}
-            href={p === 58 ? href : `${href}?paper=${p}`}
+            href={p === 58 ? href : `${href}${href.includes("?") ? "&" : "?"}paper=${p}`}
             replace
             scroll={false}
             aria-current={p === paper ? "true" : undefined}

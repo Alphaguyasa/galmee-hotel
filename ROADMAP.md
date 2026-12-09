@@ -32,6 +32,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] ID photo at check-in (private, owner/manager view only, logged)
 - [x] Masked ID numbers in the guest book for reception
 - [x] ID photos deleted a year after checkout
+- [x] Breakfast list for the kitchen: who slept here last night, room by room, adults and children, who leaves today; any past morning; 58 or 80 mm print
+- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
