@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { createAnonClient } from "@/lib/supabase/anon";
+import { publicSeasons, type PublicSeason } from "@/lib/rate-plans";
+import { addisToday } from "@/lib/room-board";
 import { siteSlug } from "@/server/validation";
 
 export type PublicSiteDTO = {
@@ -11,7 +13,7 @@ export type PublicSiteDTO = {
   about: string | null;
   address: string | null;
   phone: string | null;
-  roomTypes: { id: string; name: string; description: string | null; capacity: number; rate: number | null }[];
+  roomTypes: { id: string; name: string; description: string | null; capacity: number; rate: number | null; seasons: PublicSeason[] }[];
 };
 
 export const getPublicSite = cache(async (slug: string): Promise<PublicSiteDTO | null> => {
@@ -31,6 +33,16 @@ export const getPublicSite = cache(async (slug: string): Promise<PublicSiteDTO |
     supabase.from("ht_rate_plans").select("room_type_id, nightly_rate").eq("tenant_id", site.tenant_id).eq("is_default", true).eq("active", true),
   ]);
   if (e1 || e2) throw new Error("site_unavailable");
+  const today = addisToday();
+  // Season rates (named, with dates). If they cannot be read the page still shows the usual rates.
+  const { data: seasonPlans } = await supabase
+    .from("ht_rate_plans")
+    .select("room_type_id, name, nightly_rate, season_from, season_to")
+    .eq("tenant_id", site.tenant_id)
+    .eq("is_default", false)
+    .eq("active", true)
+    .not("season_from", "is", null)
+    .gte("season_to", today);
   const rates = new Map((plans ?? []).map((p) => [p.room_type_id, Number(p.nightly_rate)]));
   return {
     tenantId: site.tenant_id,
@@ -40,7 +52,7 @@ export const getPublicSite = cache(async (slug: string): Promise<PublicSiteDTO |
     about: site.about,
     address: site.address,
     phone: site.phone,
-    roomTypes: (types ?? []).map((t) => ({ id: t.id, name: t.name, description: t.description, capacity: t.capacity, rate: rates.get(t.id) ?? null })),
+    roomTypes: (types ?? []).map((t) => ({ id: t.id, name: t.name, description: t.description, capacity: t.capacity, rate: rates.get(t.id) ?? null, seasons: publicSeasons(seasonPlans ?? [], t.id, today) })),
   };
 });
 

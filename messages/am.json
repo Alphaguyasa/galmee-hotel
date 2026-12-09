@@ -350,7 +350,10 @@
     "roomType": "ክፍል",
     "anyRoom": "ማንኛውም ክፍል",
     "guests": "እንግዶች",
-    "message": "መልዕክት (ካለ)"
+    "message": "መልዕክት (ካለ)",
+    "seasonNow": "አሁን",
+    "seasonLine": "በአዳር {rate}፣ ከ{from} – {to}",
+    "seasonsLabel": "የ{room} የወቅት ዋጋዎች"
   },
   "night": {
     "title": "የምሽት ኦዲት",

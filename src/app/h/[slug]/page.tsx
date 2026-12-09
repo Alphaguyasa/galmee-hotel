@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { addDays, addisToday } from "@/lib/room-board";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { getPublicSite } from "@/server/dal/public-site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,6 +53,23 @@ export default async function PublicHotelPage({ params }: Props) {
                     <div className="font-medium">{type.name}</div>
                     {type.description ? <div className="text-sm text-muted-foreground">{type.description}</div> : null}
                     <div className="text-sm text-muted-foreground">{t("sleeps", { count: type.capacity })}</div>
+                    {type.seasons.length > 0 ? (
+                      <ul className="mt-1 grid gap-0.5 text-sm" aria-label={t("seasonsLabel", { room: type.name })}>
+                        {type.seasons.map((s) => (
+                          <li key={`${s.name}-${s.from}`}>
+                            {s.now ? <span className="font-semibold text-primary">{t("seasonNow")} · </span> : null}
+                            <span className="font-medium">{s.name}</span>{" "}
+                            <span className="num">
+                              {t("seasonLine", {
+                                rate: formatBirr(s.rate, locale),
+                                from: formatEthiopianDate(s.from, locale, { withEra: false }),
+                                to: formatEthiopianDate(s.to, locale, { withEra: false }),
+                              })}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                   {type.rate != null ? (
                     <div className="num shrink-0 text-right font-semibold">

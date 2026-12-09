@@ -120,3 +120,22 @@ export function stayRate(x: {
   const usual = plans.find((p) => p.isDefault && p.active);
   return usual ? { kind: "usual", rate: usual.rate, planName: usual.name, seasonTo: null } : { kind: "none" };
 }
+
+export type PublicSeason = { name: string; rate: number; from: string; to: string; now: boolean };
+
+/**
+ * The season rates a guest sees under a room type on the website: running now or still to come
+ * (never past ones), soonest first, at most `limit`.
+ */
+export function publicSeasons(
+  plans: { room_type_id: string; name: string; nightly_rate: number | string; season_from: string | null; season_to: string | null }[],
+  typeId: string,
+  today: string,
+  limit = 3,
+): PublicSeason[] {
+  return plans
+    .filter((p) => p.room_type_id === typeId && p.season_from && p.season_to && p.season_to >= today)
+    .map((p) => ({ name: p.name, rate: Number(p.nightly_rate), from: p.season_from!, to: p.season_to!, now: p.season_from! <= today }))
+    .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : a.name.localeCompare(b.name)))
+    .slice(0, limit);
+}

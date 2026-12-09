@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkSeason, extraRateOptions, groupRatePlans, seasonState, stayRate, type RatePlanDTO } from "./rate-plans";
+import { checkSeason, extraRateOptions, groupRatePlans, publicSeasons, seasonState, stayRate, type RatePlanDTO } from "./rate-plans";
 
 const types = [
   { id: "t1", name: "Single" },
@@ -106,5 +106,37 @@ describe("stayRate", () => {
   });
   it("gives none for an unknown room type", () => {
     expect(stayRate({ ...base, typeId: undefined })).toEqual({ kind: "none" });
+  });
+});
+
+describe("publicSeasons", () => {
+  const plan = (o: Partial<{ room_type_id: string; name: string; nightly_rate: number; season_from: string | null; season_to: string | null }>) => ({
+    room_type_id: "t1",
+    name: "Season",
+    nightly_rate: 1500,
+    season_from: "2026-12-20",
+    season_to: "2027-01-10",
+    ...o,
+  });
+  it("lists running and upcoming seasons of the type, soonest first", () => {
+    const list = publicSeasons(
+      [
+        plan({ name: "Timket", season_from: "2027-01-15", season_to: "2027-01-22", nightly_rate: 1800 }),
+        plan({ name: "Genna" }),
+        plan({ name: "Other type", room_type_id: "t2" }),
+        plan({ name: "Past", season_from: "2026-09-01", season_to: "2026-09-30" }),
+        plan({ name: "No dates", season_from: null, season_to: null }),
+      ],
+      "t1",
+      "2026-12-25",
+    );
+    expect(list.map((s) => `${s.name}:${s.now}`)).toEqual(["Genna:true", "Timket:false"]);
+    expect(list[1].rate).toBe(1800);
+  });
+  it("shows a season on its last day and caps the list", () => {
+    expect(publicSeasons([plan({})], "t1", "2027-01-10")).toHaveLength(1);
+    expect(publicSeasons([plan({})], "t1", "2027-01-11")).toHaveLength(0);
+    const many = [1, 2, 3, 4].map((i) => plan({ name: `S${i}`, season_from: `2027-0${i}-01`, season_to: `2027-0${i}-05` }));
+    expect(publicSeasons(many, "t1", "2026-12-01")).toHaveLength(3);
   });
 });

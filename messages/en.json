@@ -350,7 +350,10 @@
     "roomType": "Room",
     "anyRoom": "Any room",
     "guests": "Guests",
-    "message": "Message (optional)"
+    "message": "Message (optional)",
+    "seasonNow": "Now",
+    "seasonLine": "{rate} per night, {from} – {to}",
+    "seasonsLabel": "Season rates for {room}"
   },
   "night": {
     "title": "Night audit",

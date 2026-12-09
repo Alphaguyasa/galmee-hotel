@@ -350,7 +350,10 @@
     "roomType": "Kutaa",
     "anyRoom": "Kutaa kamiyyuu",
     "guests": "Keessummoota",
-    "message": "Ergaa (yoo jiraate)"
+    "message": "Ergaa (yoo jiraate)",
+    "seasonNow": "Amma",
+    "seasonLine": "Halkan tokkoof {rate}, {from} – {to}",
+    "seasonsLabel": "Gatii yeroo {room}"
   },
   "night": {
     "title": "Odiitii halkanii",
