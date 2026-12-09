@@ -8,6 +8,7 @@ import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
 import { breakfastList, type BreakfastList } from "@/lib/breakfast";
 import { occupancyForecast, yearAgo, type ForecastStay, type OccupancyForecast } from "@/lib/occupancy-forecast";
+import { ethiopianYearRange, heatYear, type HeatYear } from "@/lib/heat-calendar";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
@@ -684,14 +685,9 @@ export const getBreakfastList = cache(async (morning: string): Promise<Breakfast
   );
 });
 
-/**
- * Occupancy forecast for the next `weeks` weeks: stays from the same weeks a year
- * ago up to the end of the forecast, read in pages (the API returns at most 1000 rows).
- */
-export async function getOccupancyForecast(today: string, weeks = 12): Promise<OccupancyForecast> {
+/** Stays (not cancelled or no-show) with a night in [from, to), read in pages: the API returns at most 1000 rows. */
+async function listStaysBetween(from: string, to: string): Promise<ForecastStay[]> {
   const supabase = await createClient();
-  const from = yearAgo(addDays(today, -60));
-  const to = addDays(today, 7 * weeks);
   const PAGE = 1000;
   const stays: ForecastStay[] = [];
   for (let page = 0; page < 20; page++) {
@@ -707,8 +703,23 @@ export async function getOccupancyForecast(today: string, weeks = 12): Promise<O
     for (const s of data ?? []) stays.push({ checkIn: s.check_in, checkOut: s.check_out, status: s.status });
     if ((data ?? []).length < PAGE) break;
   }
-  const rooms = (await listRooms()).filter((r) => r.inService).length;
-  return occupancyForecast({ stays, rooms, today, weeks });
+  return stays;
+}
+
+/** Occupancy forecast for the next `weeks` weeks, from the same weeks a year ago up to the end of the forecast. */
+export async function getOccupancyForecast(today: string, weeks = 12): Promise<OccupancyForecast> {
+  const [stays, rooms] = await Promise.all([
+    listStaysBetween(yearAgo(addDays(today, -60)), addDays(today, 7 * weeks)),
+    listRooms(),
+  ]);
+  return occupancyForecast({ stays, rooms: rooms.filter((r) => r.inService).length, today, weeks });
+}
+
+/** Night-by-night occupancy of one Ethiopian year (rooms in service today). */
+export async function getHeatYear(year: number, today: string): Promise<HeatYear> {
+  const { from, to } = ethiopianYearRange(year);
+  const [stays, rooms] = await Promise.all([listStaysBetween(from, to), listRooms()]);
+  return heatYear({ stays, rooms: rooms.filter((r) => r.inService).length, year, today });
 }
 
 export async function logRegisterPrint(day: string): Promise<MutationResult> {
