@@ -16,6 +16,8 @@ Part of **Galmee**, business systems for Ethiopian businesses, by Alpha. Mobile-
 - A public one-page hotel website at `/h/<web-address>` with a booking request form
 - Amharic, Afaan Oromo and English, Ethiopian calendar dates
 
+Showing it to a hotel: [the five-minute demo](docs/DEMO.md), ending with a payment taken in airplane mode.
+
 ## Run it locally
 
 ```sh
