@@ -416,7 +416,11 @@
     "queuedPayment": "Payment · {amount}",
     "queuedCharge": "Extra charge · {amount}",
     "queueRefused": "The server refused this entry.",
-    "queuedCheckIn": "Check-in · ID {id}"
+    "queuedCheckIn": "Check-in · ID {id}",
+    "stayWaitingTitle": "Waiting on this phone",
+    "stayWaitingCheckIn": "Check-in",
+    "stayWaitingBalance": "Balance once sent: {amount}",
+    "stayWaitingHint": "Already taken: do not take it again. It is sent by itself when the network is back."
   },
   "export": {
     "title": "Keep a copy of everything",

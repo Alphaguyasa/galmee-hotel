@@ -12,6 +12,7 @@ import { IdPhotoField } from "@/components/hotel/id-photo-field";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { CheckInForm } from "@/components/hotel/check-in-form";
 import { MoneyForm } from "@/components/hotel/money-form";
+import { StayWaitingBox } from "@/components/hotel/stay-waiting";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -82,6 +83,8 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           </dl>
         </CardContent>
       </Card>
+
+      <StayWaitingBox stayId={stay.id} balance={totals.balance} />
 
       {stay.status === "in_house" || stay.status === "checked_out" ? (
         <Link href={`/stays/${stay.id}/receipt`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>

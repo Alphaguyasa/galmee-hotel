@@ -97,3 +97,32 @@ export function checkInRpcArgs(form: Record<string, unknown>): Record<string, un
 export function queuedKind(rpc: string): "payment" | "charge" | "checkIn" {
   return rpc === "ht_add_charge" ? "charge" : rpc === "ht_set_guest_id" ? "checkIn" : "payment";
 }
+
+export type StayWaiting = {
+  payments: number;
+  charges: number;
+  checkIn: boolean;
+  /** One line per waiting entry, oldest first. */
+  lines: { kind: "payment" | "charge" | "checkIn"; amount: number }[];
+};
+
+/**
+ * What still waits on this phone for one stay. The stay page is drawn from the server (or its
+ * saved copy offline), so without this a payment taken offline is invisible there and could be
+ * taken a second time.
+ */
+export function waitingForStay(entries: readonly { rpc: string; args: Record<string, unknown>; state: string }[], stayId: string): StayWaiting {
+  const out: StayWaiting = { payments: 0, charges: 0, checkIn: false, lines: [] };
+  for (const e of entries) {
+    if (e.state !== "pending" || e.args.p_stay !== stayId) continue;
+    const kind = queuedKind(e.rpc);
+    const amount = kind === "checkIn" ? 0 : queuedAmount(e.args);
+    if (kind === "payment") out.payments += amount;
+    else if (kind === "charge") out.charges += amount;
+    else out.checkIn = true;
+    out.lines.push({ kind, amount });
+  }
+  out.payments = Math.round(out.payments * 100) / 100;
+  out.charges = Math.round(out.charges * 100) / 100;
+  return out;
+}

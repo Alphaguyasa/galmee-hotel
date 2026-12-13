@@ -416,7 +416,11 @@
     "queuedPayment": "Kaffaltii · {amount}",
     "queuedCharge": "Kaffaltii dabalataa · {amount}",
     "queueRefused": "Sarvarichi galmee kana hin fudhanne.",
-    "queuedCheckIn": "Seensa · Eenyummeessaa {id}"
+    "queuedCheckIn": "Seensa · Eenyummeessaa {id}",
+    "stayWaitingTitle": "Bilbila kana irratti kan eegu",
+    "stayWaitingCheckIn": "Galmee seensaa",
+    "stayWaitingBalance": "Erga ergamee booda kan hafu: {amount}",
+    "stayWaitingHint": "Duraan fudhatameera; irra deebitee hin fudhatin. Yeroo networkiin deebi'u ofumaan ergama."
   },
   "export": {
     "title": "Garagalcha waan hundaa kuusi",

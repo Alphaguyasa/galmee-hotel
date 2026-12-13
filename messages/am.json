@@ -416,7 +416,11 @@
     "queuedPayment": "ክፍያ · {amount}",
     "queuedCharge": "ተጨማሪ ክፍያ · {amount}",
     "queueRefused": "አገልጋዩ ይህን ግቤት አልተቀበለውም።",
-    "queuedCheckIn": "መግቢያ · መታወቂያ {id}"
+    "queuedCheckIn": "መግቢያ · መታወቂያ {id}",
+    "stayWaitingTitle": "በዚህ ስልክ ላይ የሚጠብቅ",
+    "stayWaitingCheckIn": "መግቢያ",
+    "stayWaitingBalance": "ከተላከ በኋላ የሚቀረው፡ {amount}",
+    "stayWaitingHint": "አስቀድሞ ተወስዷል፤ እንደገና አይውሰዱ። ኔትወርክ ሲመለስ በራሱ ይላካል።"
   },
   "export": {
     "title": "የሁሉንም ነገር ቅጂ ያስቀምጡ",

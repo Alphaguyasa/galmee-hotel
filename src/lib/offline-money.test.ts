@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { createOfflineQueue } from "./galmee/offline-queue";
 import { createSyncEngine, type RpcResult } from "./galmee/offline-sync";
-import { checkInRpcArgs, moneyRpcArgs, QUEUEABLE_RPCS, queuedAmount, queuedKind } from "./offline-money";
+import { checkInRpcArgs, moneyRpcArgs, QUEUEABLE_RPCS, queuedAmount, queuedKind, waitingForStay } from "./offline-money";
 
 const STAY = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 const REF = "11111111-2222-4333-8444-555555555555";
@@ -86,5 +86,22 @@ describe("checkInRpcArgs", () => {
     expect(queuedKind("ht_set_guest_id")).toBe("checkIn");
     expect(queuedKind("ht_add_charge")).toBe("charge");
     expect(queuedKind("ht_pay_stay")).toBe("payment");
+  });
+});
+
+describe("waitingForStay", () => {
+  const e = (rpc: string, stay: string, amount?: number, state = "pending") => ({ rpc, state, args: { p_stay: stay, p_amount: amount } });
+  it("adds up this stay's waiting payments and charges and notes a waiting check-in", () => {
+    const w = waitingForStay(
+      [e("ht_pay_stay", "s1", 500), e("ht_add_charge", "s1", 80.5), e("ht_pay_stay", "s1", 100.1), e("ht_set_guest_id", "s1"), e("ht_pay_stay", "s2", 999), e("ht_pay_stay", "s1", 50, "dead")],
+      "s1",
+    );
+    expect(w.payments).toBe(600.1);
+    expect(w.charges).toBe(80.5);
+    expect(w.checkIn).toBe(true);
+    expect(w.lines.map((l) => l.kind)).toEqual(["payment", "charge", "payment", "checkIn"]);
+  });
+  it("is empty when nothing waits for the stay", () => {
+    expect(waitingForStay([e("ht_pay_stay", "s2", 10)], "s1")).toEqual({ payments: 0, charges: 0, checkIn: false, lines: [] });
   });
 });
