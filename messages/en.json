@@ -91,7 +91,8 @@
     "syncOldest": "Oldest: {hours, plural, =0 {under an hour ago} =1 {1 hour ago} other {# hours ago}}",
     "syncRefused": "{count, plural, =1 {1 entry was} other {# entries were}} refused by the server",
     "syncHint": "Open Galmee on {phones, plural, =1 {that phone} other {those phones}} with the internet on. Refused entries are under the sync button at the top of the screen there.",
-    "breakfast": "Breakfast list"
+    "breakfast": "Breakfast list",
+    "housekeeping": "Housekeeping sheet"
   },
   "stay": {
     "newTitle": "New stay",
@@ -698,5 +699,30 @@
     "monthsTitle": "Month by month",
     "forecast": "Next 12 weeks",
     "rates": "Rates"
+  },
+  "housekeeping": {
+    "title": "Housekeeping sheet",
+    "hint": "Today's rooms for the cleaners, most urgent first: rooms needed for today's arrivals, then rooms guests leave today, dirty rooms, and rooms of guests staying on. No guest names are printed.",
+    "printTitle": "Housekeeping",
+    "columns": "Room, * = marked dirty, what to do",
+    "dirtyMark": "*",
+    "task": {
+      "readyForArrival": "ready for arrival",
+      "afterDeparture": "clean (left)",
+      "clean": "clean",
+      "stayover": "tidy"
+    },
+    "afterDepartureWaiting": "clean after checkout",
+    "totals": {
+      "readyForArrival": "For arrivals",
+      "afterDeparture": "Departures",
+      "clean": "Dirty",
+      "stayover": "Stay-overs",
+      "all": "Rooms to do"
+    },
+    "empty": "No rooms need cleaning today.",
+    "print": "Print sheet",
+    "back": "Back to rooms",
+    "link": "Housekeeping sheet"
   }
 }

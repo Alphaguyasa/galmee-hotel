@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AlertTriangle, BedDouble, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, MoonStar, Plus } from "lucide-react";
+import { AlertTriangle, BedDouble, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, MoonStar, Plus, SprayCan } from "lucide-react";
 import { loadDemoDataAction, markRoomCleanAction } from "@/actions/stays";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -143,6 +143,10 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
         <Link href="/breakfast" className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
           <Coffee aria-hidden />
           {t("breakfast")}
+        </Link>
+        <Link href="/housekeeping" className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
+          <SprayCan aria-hidden />
+          {t("housekeeping")}
         </Link>
       </div>
 

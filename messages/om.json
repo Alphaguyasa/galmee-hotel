@@ -91,7 +91,8 @@
     "syncOldest": "Kan durii: {hours, plural, =0 {sa'aatii tokkoo gadi} =1 {sa'aatii 1 dura} other {sa'aatii # dura}}",
     "syncRefused": "Sarvarichi {count, plural, =1 {galmee 1} other {galmeewwan #}} hin fudhanne",
     "syncHint": "{phones, plural, =1 {Bilbila sana} other {Bilbilota sana}} irratti interneetii banii Galmee banaa. Galmeewwan hin fudhatamne achitti qabduu walsimsiisuu gubbaa jala jiru.",
-    "breakfast": "Tarree ciree"
+    "breakfast": "Tarree ciree",
+    "housekeeping": "Tarree qulqullinaa"
   },
   "stay": {
     "newTitle": "Turtii haaraa",
@@ -698,5 +699,30 @@
     "monthsTitle": "Ji'a ji'aan",
     "forecast": "Torban 12 itti aanan",
     "rates": "Gatiiwwan"
+  },
+  "housekeeping": {
+    "title": "Tarree qulqullinaa",
+    "hint": "Kutaalee har'a qulqulleessitootaaf, kan ariifachiisu jalqaba: kutaalee keessummoota har'aaf barbaachisan, achiis kutaalee keessummoonni har'a gadhiisan, kan xuraa'an, fi kan keessummoonni itti fufan. Maqaan keessummaa hin maxxanfamu.",
+    "printTitle": "Qulqullina",
+    "columns": "Kutaa, * = xuraa'aa jedhamee galmaa'e, kan hojjetamu",
+    "dirtyMark": "*",
+    "task": {
+      "readyForArrival": "keessummaaf qopheessi",
+      "afterDeparture": "qulqulleessi (ba'e)",
+      "clean": "qulqulleessi",
+      "stayover": "sirreessi"
+    },
+    "afterDepartureWaiting": "erga ba'ee booda qulqulleessi",
+    "totals": {
+      "readyForArrival": "Kan dhufaniif",
+      "afterDeparture": "Kan ba'an",
+      "clean": "Xuraa'aa",
+      "stayover": "Kan itti fufan",
+      "all": "Kutaalee hojjetaman"
+    },
+    "empty": "Har'a kutaan qulqullina barbaadu hin jiru.",
+    "print": "Tarree maxxansi",
+    "back": "Gara kutaaleetti deebi'i",
+    "link": "Tarree qulqullinaa"
   }
 }

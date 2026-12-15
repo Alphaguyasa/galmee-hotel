@@ -91,7 +91,8 @@
     "syncOldest": "የቆየው፦ {hours, plural, =0 {ከአንድ ሰዓት በታች} =1 {ከ1 ሰዓት በፊት} other {ከ# ሰዓት በፊት}}",
     "syncRefused": "አገልጋዩ {count, plural, =1 {1 ግቤት} other {# ግቤቶች}} አልተቀበለም",
     "syncHint": "በ{phones, plural, =1 {ዚያ ስልክ} other {እነዚያ ስልኮች}} ላይ ኢንተርኔት አብርተው Galmee ይክፈቱ። ያልተቀበሉ ግቤቶች እዚያ ማያ ላይ ከላይ ባለው የማመሳሰል ቁልፍ ስር ይገኛሉ።",
-    "breakfast": "የቁርስ ዝርዝር"
+    "breakfast": "የቁርስ ዝርዝር",
+    "housekeeping": "የጽዳት ዝርዝር"
   },
   "stay": {
     "newTitle": "አዲስ ቆይታ",
@@ -698,5 +699,30 @@
     "monthsTitle": "ወር በወር",
     "forecast": "የሚቀጥሉት 12 ሳምንታት",
     "rates": "ዋጋዎች"
+  },
+  "housekeeping": {
+    "title": "የጽዳት ዝርዝር",
+    "hint": "የዛሬ ለጽዳት ሠራተኞች የሚሰጡ ክፍሎች፣ አስቸኳዩ መጀመሪያ፦ ለዛሬ እንግዶች የሚያስፈልጉ ክፍሎች፣ ከዚያ ዛሬ እንግዶች የሚለቁባቸው፣ የቆሸሹ፣ እና እንግዶች የሚቀጥሉባቸው ክፍሎች። የእንግዳ ስም አይታተምም።",
+    "printTitle": "ጽዳት",
+    "columns": "ክፍል፣ * = ቆሻሻ ተብሎ የተመዘገበ፣ የሚሠራው",
+    "dirtyMark": "*",
+    "task": {
+      "readyForArrival": "ለእንግዳ አዘጋጅ",
+      "afterDeparture": "አጽዳ (ለቋል)",
+      "clean": "አጽዳ",
+      "stayover": "አስተካክል"
+    },
+    "afterDepartureWaiting": "ከወጣ በኋላ አጽዳ",
+    "totals": {
+      "readyForArrival": "ለሚመጡ",
+      "afterDeparture": "የሚለቁ",
+      "clean": "የቆሸሹ",
+      "stayover": "የሚቀጥሉ",
+      "all": "የሚጸዱ ክፍሎች"
+    },
+    "empty": "ዛሬ ጽዳት የሚያስፈልገው ክፍል የለም።",
+    "print": "ዝርዝሩን አትም",
+    "back": "ወደ ክፍሎች ተመለስ",
+    "link": "የጽዳት ዝርዝር"
   }
 }
