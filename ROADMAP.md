@@ -109,3 +109,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (guest ID photos deleted a year after the stay), payments that cannot be edited, payments and check-ins without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
+- [ ] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days (screen built on the room board's links; switches on with the database part)

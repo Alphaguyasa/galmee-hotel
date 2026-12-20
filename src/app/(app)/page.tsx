@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AlertTriangle, BedDouble, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, MoonStar, Plus, SprayCan } from "lucide-react";
+import { AlertTriangle, BedDouble, Briefcase, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, MoonStar, Plus, SprayCan } from "lucide-react";
 import { loadDemoDataAction, markRoomCleanAction } from "@/actions/stays";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -22,11 +22,12 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
   const today = addisToday();
   const from = dayParam.safeParse(fromParam).success ? fromParam! : today;
 
-  const [{ profile, tenant }, rooms, stays, t, locale, pendingSync] = await Promise.all([
+  const [{ profile, tenant }, rooms, stays, t, tLost, locale, pendingSync] = await Promise.all([
     getSession(),
     listRooms(),
     listBoardStays(from, BOARD_DAYS, today),
     getTranslations("board"),
+    getTranslations("lostFound"),
     getLocale() as Promise<Locale>,
     getSession().then((s) => getPendingSync(s.profile.role)),
   ]);
@@ -147,6 +148,10 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
         <Link href="/housekeeping" className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
           <SprayCan aria-hidden />
           {t("housekeeping")}
+        </Link>
+        <Link href="/lost-found" className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
+          <Briefcase aria-hidden />
+          {tLost("link")}
         </Link>
       </div>
 

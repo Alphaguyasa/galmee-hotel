@@ -446,6 +446,27 @@ export type Database = {
           },
         ]
       }
+      ht_lost_found: {
+        Row: {
+          close_note: string | null
+          closed_at: string | null
+          closed_by: string | null
+          created_at: string
+          description: string
+          found_by: string
+          found_on: string
+          id: string
+          notification_id: string | null
+          notified_at: string | null
+          place: string | null
+          status: string
+          stay_id: string | null
+          tenant_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       ht_rooms: {
         Row: {
           created_at: string
@@ -1435,6 +1456,18 @@ export type Database = {
           p_stay: string
         }
         Returns: undefined
+      }
+      ht_lost_found_add: {
+        Args: { p_description: string; p_place: string | null; p_stay: string | null }
+        Returns: string
+      }
+      ht_lost_found_close: {
+        Args: { p_id: string; p_note: string | null; p_outcome: string }
+        Returns: boolean
+      }
+      ht_lost_found_notify: {
+        Args: { p_body: string; p_id: string }
+        Returns: string
       }
       ht_check_out: {
         Args: {
