@@ -1,10 +1,9 @@
 import Link from "next/link";
+import { EthDayField } from "@/components/galmee/eth-day-field";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PrintButton } from "@/components/hotel/print-button";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
@@ -93,16 +92,10 @@ export default async function StatementPage({
             {t("allTime")}
           </Link>
         </nav>
-        <form className="flex flex-wrap items-end gap-2" action={`/guests/${id}/statement`}>
-          <div className="grid gap-2">
-            <Label htmlFor="from">{t("from")}</Label>
-            <Input id="from" name="from" type="date" defaultValue={from} max={today} className="w-44" />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="to">{t("to")}</Label>
-            <Input id="to" name="to" type="date" defaultValue={to} max={today} className="w-44" />
-          </div>
-          <Button type="submit" variant="outline" className="bg-card">
+        <form className="grid max-w-md gap-3" action={`/guests/${id}/statement`}>
+          <EthDayField name="from" label={t("from")} lang={locale} defaultValue={from} max={today} today={today} required={false} />
+          <EthDayField name="to" label={t("to")} lang={locale} defaultValue={to} max={today} today={today} required={false} />
+          <Button type="submit" variant="outline" className="justify-self-start bg-card">
             {t("show")}
           </Button>
         </form>

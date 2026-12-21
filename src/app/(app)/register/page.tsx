@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { EthDayField } from "@/components/galmee/eth-day-field";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RegisterPrintButton } from "@/components/hotel/register-print-button";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { addDays, addisToday } from "@/lib/room-board";
@@ -44,12 +43,9 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       <div className="grid gap-3 print:hidden">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("hint")}</p>
-        <form className="flex flex-wrap items-end gap-2" action="/register">
-          <div className="grid gap-2">
-            <Label htmlFor="date">{t("night")}</Label>
-            <Input id="date" name="date" type="date" defaultValue={day} max={today} className="w-44" />
-          </div>
-          <Button type="submit" variant="outline" className="bg-card">
+        <form className="grid max-w-md gap-2" action="/register">
+          <EthDayField name="date" label={t("night")} lang={locale} defaultValue={day} max={today} today={today} />
+          <Button type="submit" variant="outline" className="justify-self-start bg-card">
             {t("show")}
           </Button>
         </form>

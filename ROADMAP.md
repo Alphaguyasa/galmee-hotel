@@ -43,6 +43,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 ## M-polish: everyday details
 
 - [x] Every check-in, check-out and rate-season day is picked in the Ethiopian calendar (day, month, year), on the front desk and the public booking page; a day before the allowed first day is flagged; optional season days start empty and can be cleared
+- [x] Guest register night and guest statement from/to days are picked in the Ethiopian calendar too (statement days stay optional)
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
