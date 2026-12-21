@@ -17,7 +17,10 @@
     "offlineBody": "Galmee will reconnect automatically. Charges you add offline will sync when the internet is back.",
     "retry": "Try again",
     "today": "Today",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "pickDay": "Pick a day",
+    "clearDay": "No day",
+    "dayFrom": "Pick {date} or later."
   },
   "auth": {
     "loginTitle": "Log in",

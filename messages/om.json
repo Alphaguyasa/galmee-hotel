@@ -17,7 +17,10 @@
     "offlineBody": "Galmeen ofumaan deebi'ee wal qunnama. Kaffaltiiwwan interneetii malee galmeessite yeroo interneetiin deebi'u ni ergamu.",
     "retry": "Irra deebi'ii yaali",
     "today": "Har'a",
-    "skipToContent": "Gara qabiyyeetti darbi"
+    "skipToContent": "Gara qabiyyeetti darbi",
+    "pickDay": "Guyyaa filadhu",
+    "clearDay": "Guyyaa malee",
+    "dayFrom": "{date} ykn sana booda filadhu."
   },
   "auth": {
     "loginTitle": "Seeni",

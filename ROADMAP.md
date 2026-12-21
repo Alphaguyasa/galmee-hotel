@@ -40,6 +40,10 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
+## M-polish: everyday details
+
+- [x] Every check-in, check-out and rate-season day is picked in the Ethiopian calendar (day, month, year), on the front desk and the public booking page; a day before the allowed first day is flagged; optional season days start empty and can be cleared
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes
