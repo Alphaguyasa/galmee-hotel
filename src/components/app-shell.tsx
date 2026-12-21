@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { OfflineSync } from "@/components/offline-sync";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 type ShellProps = {
   tenantName: string;
@@ -56,6 +57,7 @@ export async function AppShell({ tenantName, logoUrl, userName, role, roleLabel,
           </div>
           <OfflineSync role={role} replays={false} />
           <LanguageSwitcher />
+          <ThemeSetting />
           <form action={logout}>
             <Button variant="outline" size="sm" className="w-full">
               <LogOut aria-hidden />

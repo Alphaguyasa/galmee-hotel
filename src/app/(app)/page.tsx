@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { getPendingSync, listBoardStays, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { dayParam } from "@/server/validation";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const DEMO_TENANT = "Galmee Hotel Demo";
 
@@ -180,6 +181,8 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
         <Plus aria-hidden />
         {t("newStay")}
       </Link>
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeSetting className="md:hidden" />
     </div>
   );
 }
