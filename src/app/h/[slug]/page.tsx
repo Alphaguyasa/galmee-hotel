@@ -101,7 +101,7 @@ export default async function PublicHotelPage({ params }: Props) {
               <Label htmlFor="phone">{t("phone")}</Label>
               <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <DateField name="checkIn" label={t("checkIn")} defaultValue={today} min={today} />
               <DateField name="checkOut" label={t("checkOut")} defaultValue={addDays(today, 1)} min={today} />
             </div>

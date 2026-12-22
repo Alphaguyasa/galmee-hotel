@@ -60,7 +60,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
           <Label htmlFor="guestPhone">{t("guestPhone")}</Label>
           <Input id="guestPhone" name="guestPhone" type="tel" inputMode="tel" defaultValue={request?.phone} autoComplete="off" />
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <DateField name="checkIn" label={t("checkIn")} defaultValue={checkIn} min={today} />
           <DateField name="checkOut" label={t("checkOut")} defaultValue={checkOut} min={today} />
         </div>

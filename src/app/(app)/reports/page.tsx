@@ -193,7 +193,8 @@ export default async function ReportsPage({
             download
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "justify-self-start bg-card",
+              // Long labels (Afaan Oromo) wrap instead of pushing the page past 360 px.
+              "h-auto min-h-12 justify-self-start bg-card py-2 whitespace-normal",
             )}
           >
             <Download aria-hidden />

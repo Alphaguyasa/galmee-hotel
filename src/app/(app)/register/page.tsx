@@ -74,7 +74,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
             {t("nightOf")}: <span className="font-medium">{formatEthiopianDate(day, locale)}</span> ({gregorian(day)})
           </p>
         </header>
-        <div className="overflow-x-auto print:overflow-visible">
+        <div className="overflow-x-auto print:overflow-visible" role="region" aria-labelledby="register-title" tabIndex={0}>
           <table className="w-full min-w-[56rem] border-collapse text-sm print:min-w-0 print:text-[9pt]">
             <thead>
               <tr className="border-b-2 border-foreground text-left align-bottom">
