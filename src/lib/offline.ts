@@ -3,8 +3,14 @@
 import { createOfflineQueue, type OfflineQueue } from "@/lib/galmee/offline-queue";
 import { createSyncEngine, type BeaconReport, type RpcCall, type SyncEngine } from "@/lib/galmee/offline-sync";
 import { createClient } from "@/lib/supabase/client";
-import { QUEUEABLE_RPCS } from "@/lib/offline-money";
+import { QUEUEABLE_RPCS, toRpcArgs } from "@/lib/offline-money";
 import { shouldSendBeacon, type SentBeacon } from "@/lib/sync-beacon";
+
+/** Says whether the hotel is read-only (unpaid after the grace days, or closed). Set by the signed-in frame. */
+let writeLocked: () => boolean = () => false;
+export function setWriteLock(check: (() => boolean) | null): void {
+  writeLocked = check ?? (() => false);
+}
 
 let instance: { queue: OfflineQueue; engine: SyncEngine } | null = null;
 
@@ -14,7 +20,7 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
   const supabase = createClient();
   const call: RpcCall = async (rpc, args) => {
     // The list in offline-money.ts is the only way in; the queue refuses any other name.
-    const { data, error, status } = await supabase.rpc(rpc as (typeof QUEUEABLE_RPCS)[number], args as never);
+    const { data, error, status } = await supabase.rpc(rpc as (typeof QUEUEABLE_RPCS)[number], toRpcArgs(rpc, args) as never);
     return { data, error, status };
   };
   const queue = createOfflineQueue({ dbName: "galmee-hotel-queue", rpcs: QUEUEABLE_RPCS });
@@ -31,6 +37,6 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
     });
     if (!error) lastSent = { pending: b.pending, dead: b.dead, at: now };
   };
-  instance = { queue, engine: createSyncEngine({ queue, call, beacon }) };
+  instance = { queue, engine: createSyncEngine({ queue, call, beacon, isClosed: () => writeLocked() }) };
   return instance;
 }

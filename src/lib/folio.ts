@@ -15,7 +15,7 @@ export type FolioStay = {
   nightlyRate: number;
   totals: { nights: number; room: number; charges: number; paid: number; balance: number };
   charges: { kind: string; description: string | null; amount: number }[];
-  payments: { amount: number; createdAt: string }[];
+  payments: { amount: number; createdAt: string; undone?: unknown }[];
 };
 
 export type FolioLabels = {
@@ -68,9 +68,11 @@ export function buildFolio(stay: FolioStay, labels: FolioLabels, fmt: FolioForma
       amount: fmt.birr(c.amount),
     })),
   ];
+  // A payment recorded by mistake and taken back is not the guest's business.
+  const kept = stay.payments.filter((p) => !p.undone);
   const paidRows =
-    stay.payments.length > 0
-      ? stay.payments.map((p) => ({ label: labels.paidOn(short(p.createdAt)), amount: fmt.birr(p.amount) }))
+    kept.length > 0
+      ? kept.map((p) => ({ label: labels.paidOn(short(p.createdAt)), amount: fmt.birr(p.amount) }))
       : [{ label: labels.paid, amount: fmt.birr(totals.paid) }];
   return {
     title: labels.title,

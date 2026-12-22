@@ -15,6 +15,7 @@ import { CheckInForm } from "@/components/hotel/check-in-form";
 import { MethodFields } from "@/components/hotel/method-fields";
 import { DepositPanel } from "@/components/hotel/deposit-panel";
 import { MoneyForm } from "@/components/hotel/money-form";
+import { UndoPayment } from "@/components/hotel/undo-payment";
 import { StayWaitingBox } from "@/components/hotel/stay-waiting";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +29,7 @@ import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { listStayChanges } from "@/server/dal/stay-changes";
-import { getRegisterSuggestions, getStay, listRooms } from "@/server/dal/hotel";
+import { getRegisterSuggestions, getStay, listRooms, listSiblingStays } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -57,6 +58,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const open = stay.status === "reserved" || stay.status === "in_house";
   const rooms = await listRooms();
   const changes = await listStayChanges(id, rooms);
+  const siblings = open ? await listSiblingStays(stay) : [];
   const suggestions = canCheckIn ? await getRegisterSuggestions() : null;
 
   return (
@@ -95,6 +97,34 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       </Card>
 
       <StayWaitingBox stayId={stay.id} balance={totals.balance} />
+
+      {siblings.length > 0 ? (
+        <section className="grid gap-2" aria-labelledby="siblings">
+          <h2 id="siblings" className="text-lg font-semibold">{t("siblingsTitle")}</h2>
+          <ul className="divide-y rounded-md border bg-card">
+            {siblings.map((s) => (
+              <li key={s.id}>
+                <Link href={`/stays/${s.id}`} prefetch={false} className="flex min-h-14 items-center justify-between gap-3 px-3 py-2 hover:bg-accent">
+                  <span className="grid min-w-0">
+                    <span className="font-semibold">{t("siblingRoom", { number: s.roomNumber })}</span>
+                    <span className="num text-sm text-muted-foreground">{day(s.checkIn)} → {day(s.checkOut)}</span>
+                  </span>
+                  <span className={cn("num shrink-0 font-semibold", s.balance > 0 && "text-destructive")}>{birr(s.balance)}</span>
+                </Link>
+              </li>
+            ))}
+            <li className="num flex items-center justify-between gap-3 p-3 font-bold">
+              <span>{t("siblingsTotal", { count: siblings.length + 1 })}</span>
+              <span>{birr(siblings.reduce((n, s) => n + Math.round(s.balance * 100), Math.round(totals.balance * 100)) / 100)}</span>
+            </li>
+          </ul>
+        </section>
+      ) : null}
+      {open ? (
+        <Link href={`/stays/new?with=${stay.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+          {t("anotherRoom")}
+        </Link>
+      ) : null}
 
       {changes.enabled && open ? (
         <details className="rounded-md border bg-card">
@@ -230,6 +260,25 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
               <MethodFields id="pay" />
             </div>
           </MoneyForm>
+        </section>
+      ) : null}
+
+      {stay.payments.length > 0 ? (
+        <section className="grid gap-2" aria-labelledby="payments">
+          <h2 id="payments" className="text-lg font-semibold">{t("paymentsTitle")}</h2>
+          <ul className="divide-y rounded-md border bg-card">
+            {stay.payments.map((p) => (
+              <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-2 p-3">
+                <span className="grid min-w-0">
+                  <span className="font-medium">{p.method ? (t.has(`methods.${p.method}`) ? t(`methods.${p.method}`) : p.method) : t("paid")}{p.reference ? <span className="num text-sm font-normal text-muted-foreground"> {p.reference}</span> : null}</span>
+                  <span className="num text-sm text-muted-foreground">{day(p.createdAt)} {formatClock(p.createdAt)}</span>
+                  {p.undone ? <span className="text-sm break-words text-destructive">{t("undone", { reason: p.undone.reason, date: day(p.undone.at) })}</span> : null}
+                </span>
+                <span className={cn("num", p.undone && "line-through")}>{birr(p.amount)}</span>
+                {canManage && open && stay.canUndoPayments && !p.undone ? <UndoPayment stay={stay.id} payment={p.id} label={birr(p.amount)} /> : null}
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

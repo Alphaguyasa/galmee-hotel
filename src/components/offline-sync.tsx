@@ -48,6 +48,7 @@ export function OfflineSync({ role, className, replays = true }: { role: string;
   const summarize = (e: QueueEntry) => {
     const kind = queuedKind(e.rpc);
     if (kind === "checkIn") return t("queuedCheckIn", { id: String(e.args.p_id_number ?? "") });
+    if (kind === "clean") return t("queuedClean", { room: String(e.args.p_label ?? "") });
     const amount = formatBirr(queuedAmount(e.args), locale);
     return kind === "charge" ? t("queuedCharge", { amount }) : t("queuedPayment", { amount });
   };

@@ -4,11 +4,22 @@ import { isIdPhotoPathFor } from "@/lib/id-photo";
 /**
  * Calls that may wait on this phone for the network. Payments and charges are idempotent on
  * `p_client_ref`; check-in accepts it and is safe to repeat (same details written again, a stay
- * already in the house is left as it is).
+ * already in the house is left as it is). A room marked clean is clean however often it is said, so that call takes no
+ * reference.
  */
-export const QUEUEABLE_RPCS = ["ht_pay_stay", "ht_add_charge", "ht_set_guest_id"] as const;
+export const QUEUEABLE_RPCS = ["ht_pay_stay", "ht_add_charge", "ht_set_guest_id", "ht_set_housekeeping"] as const;
 export type QueueableRpc = (typeof QUEUEABLE_RPCS)[number];
-export type MoneyRpc = Exclude<QueueableRpc, "ht_set_guest_id">;
+export type MoneyRpc = Exclude<QueueableRpc, "ht_set_guest_id" | "ht_set_housekeeping">;
+
+/** The queue gives every entry a `p_client_ref`; the housekeeping call has no such argument. */
+export function toRpcArgs(rpc: string, args: Record<string, unknown>): Record<string, unknown> {
+  return rpc === "ht_set_housekeeping" ? { p_room: args.p_room, p_state: args.p_state } : args;
+}
+
+/** Rooms marked clean on this phone and not sent yet. */
+export function waitingClean(entries: readonly { rpc: string; args: Record<string, unknown>; state: string }[]): Set<string> {
+  return new Set(entries.filter((e) => e.state === "pending" && e.rpc === "ht_set_housekeeping" && e.args.p_state === "clean").map((e) => String(e.args.p_room)));
+}
 
 const uuid = z.string().uuid();
 const money = z.coerce.number().positive().max(100_000_000);
@@ -94,7 +105,8 @@ export function checkInRpcArgs(form: Record<string, unknown>): Record<string, un
 }
 
 /** What a waiting entry is, for its line in the list on this phone. */
-export function queuedKind(rpc: string): "payment" | "charge" | "checkIn" {
+export function queuedKind(rpc: string): "payment" | "charge" | "checkIn" | "clean" {
+  if (rpc === "ht_set_housekeeping") return "clean";
   return rpc === "ht_add_charge" ? "charge" : rpc === "ht_set_guest_id" ? "checkIn" : "payment";
 }
 
@@ -116,6 +128,7 @@ export function waitingForStay(entries: readonly { rpc: string; args: Record<str
   for (const e of entries) {
     if (e.state !== "pending" || e.args.p_stay !== stayId) continue;
     const kind = queuedKind(e.rpc);
+    if (kind === "clean") continue;
     const amount = kind === "checkIn" ? 0 : queuedAmount(e.args);
     if (kind === "payment") out.payments += amount;
     else if (kind === "charge") out.charges += amount;

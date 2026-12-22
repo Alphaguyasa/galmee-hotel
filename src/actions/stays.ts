@@ -9,7 +9,7 @@ import {
   changeStaySchema,
   checkOutSchema,
   formToObject,
-  newStaySchema,
+  newStaySchema, reversePaymentSchema,
   uuidParam,
 } from "@/server/validation";
 
@@ -29,7 +29,7 @@ function refresh(stay: string) {
 export async function createStayAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireLogin();
   const parsed = newStaySchema.safeParse({
-    ...formToObject(formData, ["room", "guestName", "guestPhone", "checkIn", "checkOut", "adults", "children", "nightlyRate", "ratePlan", "source", "clientRef", "request"]),
+    ...formToObject(formData, ["room", "guestName", "guestPhone", "checkIn", "checkOut", "adults", "children", "nightlyRate", "ratePlan", "source", "clientRef", "request", "customer"]),
     checkInNow: formData.get("checkInNow") ?? "off",
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "guestPhone" ? "phone" : "form" };
@@ -46,6 +46,16 @@ export async function reverseChargeAction(stay: string, charge: string): Promise
   if (!uuidParam.safeParse(stay).success || !uuidParam.safeParse(charge).success) return;
   await hotel.reverseCharge(charge);
   refresh(stay);
+}
+
+export async function reversePaymentAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const parsed = reversePaymentSchema.safeParse(formToObject(formData, ["stay", "payment", "reason"]));
+  if (!parsed.success) return { error: "reason_required" };
+  const result = await hotel.reversePayment(parsed.data.payment, parsed.data.reason);
+  if (!result.ok) return { error: result.error };
+  refresh(parsed.data.stay);
+  return { done: true };
 }
 
 export async function checkOutAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -88,13 +98,6 @@ export async function loadDemoDataAction(): Promise<ActionState> {
   if (!result.ok) return { error: result.error };
   revalidatePath("/");
   return { done: true };
-}
-
-export async function markRoomCleanAction(room: string): Promise<void> {
-  await requireLogin();
-  if (!uuidParam.safeParse(room).success) return;
-  await hotel.setHousekeeping(room, "clean");
-  revalidatePath("/");
 }
 
 export async function declineRequestAction(id: string): Promise<void> {

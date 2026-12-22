@@ -29,11 +29,13 @@ const KNOWN = [
   "deposit_not_found",
   "already_decided",
   "txn_ref_required",
+  "reason_required",
 ] as const;
 
-export type HotelErrorKey = (typeof KNOWN)[number] | "room_exists" | "slug_taken" | "plan_exists" | "default_inactive" | "site_first" | "season_half" | "seasonal_not_usual" | "generic";
+export type HotelErrorKey = (typeof KNOWN)[number] | "room_exists" | "slug_taken" | "plan_exists" | "default_inactive" | "site_first" | "season_half" | "seasonal_not_usual" | "locked" | "generic";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function hotelErrorKey(message: string | undefined): HotelErrorKey {
+  if (/^(locked|paused)$/.test(message?.trim() ?? "")) return "locked";
   return KNOWN.find((code) => message?.includes(code)) ?? "generic";
 }

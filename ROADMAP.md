@@ -130,3 +130,12 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-front: fewer mistakes at the desk
+
+- [x] Another room for the same guest in one tap: same name and days, a free room of the same kind; the stay page lists the guest's other rooms and what they owe together
+- [x] Payments of a stay are listed with day, time, method and transaction number
+- [x] Mark a room clean without network: it waits on the phone and leaves the list at once
+- [x] An unpaid hotel is read-only: payments, charges and check-in say why, and what waited offline is kept and sent once it is paid
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [ ] Take back a payment recorded by mistake, with a reason: the bill, daily cash and reports are right again. The screens are ready and appear once the change is in the database

@@ -11,16 +11,18 @@ import { formatBirr } from "@/lib/money";
 import { daysBetween } from "@/lib/ethiopian-date";
 import { addDays, addisToday, firstFreeRoom } from "@/lib/room-board";
 import { extraRateOptions } from "@/lib/rate-plans";
-import { getRequest, listBoardStays, listRatePlans, listRoomRates, listRooms } from "@/server/dal/hotel";
+import { getRequest, getStay, listBoardStays, listRatePlans, listRoomRates, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { dayParam, uuidParam } from "@/server/validation";
 
-export default async function NewStayPage({ searchParams }: { searchParams: Promise<{ room?: string; in?: string; request?: string }> }) {
+export default async function NewStayPage({ searchParams }: { searchParams: Promise<{ room?: string; in?: string; request?: string; with?: string }> }) {
   const params = await searchParams;
   const today = addisToday();
   const request = uuidParam.safeParse(params.request).success ? await getRequest(params.request!) : null;
-  const checkIn = request?.checkIn ?? (dayParam.safeParse(params.in).success && params.in! >= today ? params.in! : today);
-  const checkOut = request?.checkOut ?? addDays(checkIn, 1);
+  // One more room for a guest who already has one: same name, same days.
+  const companion = !request && uuidParam.safeParse(params.with).success ? await getStay(params.with!) : null;
+  const checkIn = request?.checkIn ?? (companion ? (companion.checkIn > today ? companion.checkIn : today) : null) ?? (dayParam.safeParse(params.in).success && params.in! >= today ? params.in! : today);
+  const checkOut = request?.checkOut ?? (companion && companion.checkOut > checkIn ? companion.checkOut : addDays(checkIn, 1));
   const [{ profile }, rooms, rates, ratePlans, t, locale] = await Promise.all([
     getSession(),
     listRooms(),
@@ -31,9 +33,9 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
   ]);
   const rateByRoom = new Map(rates.map((r) => [r.roomId, r.rate]));
   let preferred = uuidParam.safeParse(params.room).success ? params.room : undefined;
-  if (request) {
+  if (request || companion) {
     const stays = await listBoardStays(checkIn, Math.min(daysBetween(checkOut, checkIn), 60), today);
-    preferred = firstFreeRoom(rooms, stays, request.roomTypeName ?? undefined, checkIn, checkOut)?.id;
+    preferred = firstFreeRoom(rooms, stays, (request ? request.roomTypeName : companion?.roomTypeName) ?? undefined, checkIn, checkOut)?.id;
   }
   const canOverride = profile.role !== "staff";
   const options = rooms
@@ -47,19 +49,33 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="grid max-w-md gap-4">
-      <h1 className="text-[1.5625rem] leading-tight font-bold">{t("newTitle")}</h1>
+      <h1 className="text-[1.5625rem] leading-tight font-bold">{t(companion ? "anotherRoom" : "newTitle")}</h1>
       <ActionForm action={createStayAction} submitLabel={t("save")}>
         <input type="hidden" name="clientRef" value={randomUUID()} />
         <input type="hidden" name="request" value={request?.id ?? ""} />
+        <input type="hidden" name="customer" value={companion?.customerId ?? ""} />
         <SelectField name="room" label={t("room")} defaultValue={preferred} options={options} />
-        <div className="grid gap-2">
-          <Label htmlFor="guestName">{t("guestName")}</Label>
-          <Input id="guestName" name="guestName" defaultValue={request?.guestName} autoComplete="off" required minLength={2} maxLength={120} />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="guestPhone">{t("guestPhone")}</Label>
-          <Input id="guestPhone" name="guestPhone" type="tel" inputMode="tel" defaultValue={request?.phone} autoComplete="off" />
-        </div>
+        {companion ? (
+          <>
+            <input type="hidden" name="guestName" value={companion.guestName} />
+            <input type="hidden" name="guestPhone" value="" />
+            <p className="grid gap-0.5 rounded-md border bg-card p-3">
+              <span className="font-semibold break-words">{companion.guestName}</span>
+              <span className="text-sm text-muted-foreground">{t("anotherRoomHint", { number: companion.roomNumber })}</span>
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="grid gap-2">
+              <Label htmlFor="guestName">{t("guestName")}</Label>
+              <Input id="guestName" name="guestName" defaultValue={request?.guestName} autoComplete="off" required minLength={2} maxLength={120} />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="guestPhone">{t("guestPhone")}</Label>
+              <Input id="guestPhone" name="guestPhone" type="tel" inputMode="tel" defaultValue={request?.phone} autoComplete="off" />
+            </div>
+          </>
+        )}
         <div className="grid gap-3 sm:grid-cols-2">
           <DateField name="checkIn" label={t("checkIn")} defaultValue={checkIn} min={today} />
           <DateField name="checkOut" label={t("checkOut")} defaultValue={checkOut} min={today} />
@@ -77,7 +93,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
         <SelectField
           name="source"
           label={t("source")}
-          defaultValue={request ? "website" : "walk_in"}
+          defaultValue={request ? "website" : (companion?.source ?? "walk_in")}
           options={(["walk_in", "phone", "website", "other"] as const).map((s) => ({ value: s, label: t(`sources.${s}`) }))}
         />
         {extraRates.length > 0 ? (

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AlertTriangle, BedDouble, Briefcase, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, ConciergeBell, MoonStar, Plus, SprayCan } from "lucide-react";
-import { loadDemoDataAction, markRoomCleanAction } from "@/actions/stays";
+import { loadDemoDataAction } from "@/actions/stays";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { ActionForm } from "@/components/hotel/action-form";
+import { CleanRooms } from "@/components/hotel/clean-rooms";
 import { BOARD_DAYS, RoomBoard } from "@/components/hotel/room-board";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { addDays, addisToday, boardSummary, dayRange } from "@/lib/room-board";
@@ -160,22 +161,7 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
         </Link>
       </div>
 
-      {dirtyRooms.length > 0 ? (
-        <section className="grid gap-2" aria-labelledby="cleaning">
-          <h2 id="cleaning" className="font-semibold">{t("cleaningTitle")}</h2>
-          <ul className="flex flex-wrap gap-2">
-            {dirtyRooms.map((room) => (
-              <li key={room.id}>
-                <form action={markRoomCleanAction.bind(null, room.id)}>
-                  <Button type="submit" variant="outline" className="bg-card">
-                    {t("markClean", { room: room.number })}
-                  </Button>
-                </form>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      {dirtyRooms.length > 0 ? <CleanRooms rooms={dirtyRooms.map((r) => ({ id: r.id, number: r.number }))} /> : null}
 
       <Link
         href="/stays/new"

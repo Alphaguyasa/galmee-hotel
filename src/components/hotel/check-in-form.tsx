@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { hotelErrorKey } from "@/lib/hotel-errors";
+import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { getOffline } from "@/lib/offline";
 import { checkInRpcArgs } from "@/lib/offline-money";
 
@@ -20,6 +22,7 @@ export function CheckInForm({ submitLabel, children }: { submitLabel: string; ch
   const t = useTranslations("errors");
   const tStay = useTranslations("stay");
   const router = useRouter();
+  const { locked } = useBilling();
   const [note, setNote] = useState<Note>(null);
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [pending, startTransition] = useTransition();
@@ -39,8 +42,8 @@ export function CheckInForm({ submitLabel, children }: { submitLabel: string; ch
         }
         setNote(null);
         router.refresh();
-      } catch {
-        setNote({ kind: "error", key: "generic" });
+      } catch (e) {
+        setNote({ kind: "error", key: e instanceof QueueClosedError ? "locked" : "generic" });
       }
     });
   }
@@ -48,9 +51,9 @@ export function CheckInForm({ submitLabel, children }: { submitLabel: string; ch
   return (
     <form onSubmit={onSubmit} className="grid gap-3">
       {children}
-      {note?.kind === "error" ? (
+      {locked || note?.kind === "error" ? (
         <p role="alert" className="text-sm text-destructive">
-          {t(note.key)}
+          {t(locked || note?.kind !== "error" ? "locked" : note.key)}
         </p>
       ) : null}
       {note?.kind === "queued" ? (
@@ -58,7 +61,7 @@ export function CheckInForm({ submitLabel, children }: { submitLabel: string; ch
           {tStay("checkInQueued")}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending || note?.kind === "queued"} aria-busy={pending}>
+      <Button type="submit" size="lg" disabled={pending || locked || note?.kind === "queued"} aria-busy={pending}>
         {submitLabel}
       </Button>
     </form>

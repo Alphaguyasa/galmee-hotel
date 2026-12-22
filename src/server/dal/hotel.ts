@@ -1,4 +1,6 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { stayPayments, type StayPayment, type StayPaymentRow } from "@/lib/stay-payments";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { hotelErrorKey, type HotelErrorKey } from "@/lib/hotel-errors";
@@ -111,15 +113,67 @@ export type StayDetailDTO = {
   source: string;
   totals: { nights: number; room: number; charges: number; paid: number; balance: number };
   charges: { id: string; kind: string; description: string | null; amount: number; reversible: boolean; createdAt: string }[];
-  payments: { id: string; amount: number; createdAt: string }[];
+  payments: StayPayment[];
+  /** Whether a payment recorded by mistake can be taken back on this database. */
+  canUndoPayments: boolean;
+  customerId: string;
 };
+
+/** Payments of a stay with how they were paid. The columns for taking one back may not be on this database yet. */
+async function readStayPayments(stay: string): Promise<{ rows: StayPaymentRow[]; canUndo: boolean }> {
+  const db = (await createClient()) as unknown as SupabaseClient;
+  const read = (columns: string) => db.from("ht_stay_payments").select(`id, amount, created_at, ${columns}payments(method, reference)`).eq("stay_id", stay).order("created_at");
+  const full = await read("reverses_id, reason, ");
+  const canUndo = !full.error;
+  const { data, error } = full.error?.code === "42703" ? await read("") : full;
+  if (error) throw new Error("stay_unavailable");
+  type Row = { id: string; amount: number | string; created_at: string; reverses_id?: string | null; reason?: string | null; payments: { method: string; reference: string | null } | null };
+  return {
+    canUndo,
+    rows: (data as unknown as Row[]).map((p) => ({
+      id: p.id, amount: Number(p.amount), createdAt: p.created_at, method: p.payments?.method ?? null, reference: p.payments?.reference ?? null, reversesId: p.reverses_id ?? null, reason: p.reason ?? null,
+    })),
+  };
+}
+
+/** Owner and managers: takes back a payment recorded by mistake while the stay is open. */
+export async function reversePayment(payment: string, reason: string): Promise<MutationResult> {
+  const db = (await createClient()) as unknown as SupabaseClient;
+  const { error } = await db.rpc("ht_reverse_payment", { p_payment: payment, p_reason: reason });
+  return error ? fail(error.message) : { ok: true, data: undefined };
+}
+
+export type SiblingStayDTO = { id: string; roomNumber: string; checkIn: string; checkOut: string; status: string; balance: number };
+
+/** Other rooms the same guest has at the same time: a family or a group on one name. */
+export async function listSiblingStays(stay: Pick<StayDetailDTO, "id" | "customerId" | "checkIn" | "checkOut">): Promise<SiblingStayDTO[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_stays")
+    .select("id, check_in, check_out, status, ht_rooms(number)")
+    .eq("customer_id", stay.customerId)
+    .neq("id", stay.id)
+    .in("status", ["reserved", "in_house"])
+    .lt("check_in", stay.checkOut)
+    .gt("check_out", stay.checkIn)
+    .order("check_in")
+    .limit(30);
+  if (error) throw new Error("stay_unavailable");
+  return Promise.all(
+    data.map(async (s) => {
+      const { data: totals, error: failed } = await supabase.rpc("ht_stay_totals", { p_stay: s.id });
+      if (failed || !totals?.[0]) throw new Error("stay_unavailable");
+      return { id: s.id, roomNumber: s.ht_rooms?.number ?? "", checkIn: s.check_in, checkOut: s.check_out, status: s.status, balance: Number(totals[0].balance) };
+    }),
+  );
+}
 
 export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> => {
   const supabase = await createClient();
   const { data: s, error } = await supabase
     .from("ht_stays")
     .select(
-      "id, room_id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
+      "id, room_id, customer_id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
     )
     .eq("id", id)
     .maybeSingle();
@@ -129,9 +183,9 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
   const [totals, charges, payments] = await Promise.all([
     supabase.rpc("ht_stay_totals", { p_stay: id }),
     supabase.from("ht_stay_charges").select("id, kind, description, amount, reverses_id, created_at").eq("stay_id", id).order("created_at"),
-    supabase.from("ht_stay_payments").select("id, amount, created_at").eq("stay_id", id).order("created_at"),
+    readStayPayments(id),
   ]);
-  if (totals.error || charges.error || payments.error) throw new Error("stay_unavailable");
+  if (totals.error || charges.error) throw new Error("stay_unavailable");
   const t = totals.data?.[0];
   if (!t) return null;
 
@@ -169,7 +223,9 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
       reversible: Number(c.amount) > 0 && !c.reverses_id && !reversed.has(c.id),
       createdAt: c.created_at,
     })),
-    payments: (payments.data ?? []).map((p) => ({ id: p.id, amount: Number(p.amount), createdAt: p.created_at })),
+    payments: stayPayments(payments.rows),
+    canUndoPayments: payments.canUndo,
+    customerId: s.customer_id,
   };
 });
 
@@ -195,6 +251,8 @@ export async function createStay(input: {
   checkInNow: boolean;
   clientRef: string;
   request?: string;
+  /** Another room for a guest already in the book. */
+  customer?: string;
 }): Promise<MutationResult<string>> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("ht_create_stay", {
@@ -211,6 +269,7 @@ export async function createStay(input: {
     p_check_in_now: input.checkInNow,
     p_client_ref: input.clientRef,
     p_request: input.request,
+    p_customer: input.customer,
   });
   if (error || !data) return fail(error?.message);
   return { ok: true, data };
@@ -259,12 +318,6 @@ export async function cancelStay(stay: string, noShow: boolean): Promise<Mutatio
 export async function loadDemoData(): Promise<MutationResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("ht_load_demo_data");
-  return error ? fail(error.message) : { ok: true, data: undefined };
-}
-
-export async function setHousekeeping(room: string, state: "clean" | "dirty"): Promise<MutationResult> {
-  const supabase = await createClient();
-  const { error } = await supabase.rpc("ht_set_housekeeping", { p_room: room, p_state: state });
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 

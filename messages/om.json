@@ -99,7 +99,8 @@
     "syncHint": "{phones, plural, =1 {Bilbila sana} other {Bilbilota sana}} irratti interneetii banii Galmee banaa. Galmeewwan hin fudhatamne achitti qabduu walsimsiisuu gubbaa jala jiru.",
     "breakfast": "Tarree ciree",
     "housekeeping": "Tarree qulqullinaa",
-    "deskList": "Kan ba'anii fi galan"
+    "deskList": "Kan ba'anii fi galan",
+    "cleanWaiting": "{count, plural, one {Kutaan qulqulluun # bilbila kana irratti neetworkii eegaa jira.} other {Kutaaleen qulqulluun # bilbila kana irratti neetworkii eegaa jiru.}}"
   },
   "stay": {
     "newTitle": "Turtii haaraa",
@@ -227,7 +228,25 @@
     "changeRateShort": "Gatii halkan tokkoo",
     "changeHint": "Kutaan guyyoota haaraa irratti bilisa ta'uu qaba. Yoo hin jijjiirre gatiin akkuma walii galametti tura.",
     "changeHintIn": "Turtii dheeressuun yookaan kutaa jijjiiruun yeroo kutaan bilisa ta'e qofa danda'ama. Halkan duraan bulame kutaa duraa wajjin tura; herregnis gatii walii galame qabata.",
-    "changesTitle": "Jijjiirama turtii kana irratti godhame"
+    "changesTitle": "Jijjiirama turtii kana irratti godhame",
+    "paymentsTitle": "Kaffaltiiwwan",
+    "undone": "{date} deebi'eera: {reason}",
+    "undoHint": "Kaffaltiin mallattoo waliin ni hafa. Hafteen keessummaa irra deebi'ee dabala, maallaqni har'aa ni hir'ata.",
+    "undoSave": "Kaffaltii kana deebisi",
+    "undoWhy": "Maaliif?",
+    "undoKeep": "Haa turu",
+    "undoOther": "Sababa barreessi",
+    "undoReasons": {
+      "wrongRoom": "Kutaa ykn keessummaa dogoggoraa",
+      "wrongAmount": "Hanga dogoggoraa",
+      "twice": "Al lama galmaa'e",
+      "other": "Sababa biraa"
+    },
+    "siblingsTitle": "Kutaalee keessummaa kanaa kan biraa",
+    "siblingRoom": "Kutaa {number}",
+    "siblingsTotal": "Kutaalee {count} walitti",
+    "anotherRoom": "Kutaa dabalataa keessummaa kanaaf",
+    "anotherRoomHint": "Keessummaa kutaa {number} ti. Kutaan hundi herrega ofii qaba; fuulli turtii walitti ida'a."
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -272,7 +291,9 @@
     "deposit_not_found": "Qabdiin sun hin argamne.",
     "already_decided": "Qabdiin kun kana booda banaa miti. Haaromsiitii irra deebi'ii yaali.",
     "txn_ref_required": "Lakkoofsa daldala Telebirr galchi (qubee fi lakkoofsa 4 hanga 40).",
-    "site_first": "Dura unka marsariitii gubbaa olkaa'i; ummataaf mul'achuu hin qabu."
+    "site_first": "Dura unka marsariitii gubbaa olkaa'i; ummataaf mul'achuu hin qabu.",
+    "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "reason_required": "Sababa filadhu ykn barreessi."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -453,7 +474,8 @@
     "stayWaitingTitle": "Bilbila kana irratti kan eegu",
     "stayWaitingCheckIn": "Galmee seensaa",
     "stayWaitingBalance": "Erga ergamee booda kan hafu: {amount}",
-    "stayWaitingHint": "Duraan fudhatameera; irra deebitee hin fudhatin. Yeroo networkiin deebi'u ofumaan ergama."
+    "stayWaitingHint": "Duraan fudhatameera; irra deebitee hin fudhatin. Yeroo networkiin deebi'u ofumaan ergama.",
+    "queuedClean": "Kutaan {room} qulqulluu dha"
   },
   "export": {
     "title": "Garagalcha waan hundaa kuusi",

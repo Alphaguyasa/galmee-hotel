@@ -99,7 +99,8 @@
     "syncHint": "Open Galmee on {phones, plural, =1 {that phone} other {those phones}} with the internet on. Refused entries are under the sync button at the top of the screen there.",
     "breakfast": "Breakfast list",
     "housekeeping": "Housekeeping sheet",
-    "deskList": "Leaving and arriving"
+    "deskList": "Leaving and arriving",
+    "cleanWaiting": "{count, plural, one {# clean room is waiting on this phone for the network.} other {# clean rooms are waiting on this phone for the network.}}"
   },
   "stay": {
     "newTitle": "New stay",
@@ -227,7 +228,25 @@
     "changeRateShort": "Price per night",
     "changeHint": "The room must be free on the new days. The price stays as agreed unless you change it.",
     "changeHintIn": "A longer stay or a move works only when the room is free. Nights already slept stay with the old room; the bill keeps the agreed price.",
-    "changesTitle": "Changes to this stay"
+    "changesTitle": "Changes to this stay",
+    "paymentsTitle": "Payments",
+    "undone": "Taken back {date}: {reason}",
+    "undoHint": "The payment stays with a mark. The guest's balance goes up again and today's money goes down.",
+    "undoSave": "Take this payment back",
+    "undoWhy": "Why?",
+    "undoKeep": "Keep it",
+    "undoOther": "Write the reason",
+    "undoReasons": {
+      "wrongRoom": "Wrong room or guest",
+      "wrongAmount": "Wrong amount",
+      "twice": "Recorded twice",
+      "other": "Another reason"
+    },
+    "siblingsTitle": "Other rooms of this guest",
+    "siblingRoom": "Room {number}",
+    "siblingsTotal": "All {count} rooms together",
+    "anotherRoom": "Another room for this guest",
+    "anotherRoomHint": "Same guest as room {number}. Each room has its own bill; the stay page adds them up."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -272,7 +291,9 @@
     "deposit_not_found": "That deposit was not found.",
     "already_decided": "This deposit is no longer open. Refresh and try again.",
     "txn_ref_required": "Enter the Telebirr transaction number (4 to 40 letters and digits).",
-    "site_first": "Save the website form above first; it does not have to be public."
+    "site_first": "Save the website form above first; it does not have to be public.",
+    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "reason_required": "Choose or write a reason."
   },
   "guests": {
     "title": "Guest register",
@@ -453,7 +474,8 @@
     "stayWaitingTitle": "Waiting on this phone",
     "stayWaitingCheckIn": "Check-in",
     "stayWaitingBalance": "Balance once sent: {amount}",
-    "stayWaitingHint": "Already taken: do not take it again. It is sent by itself when the network is back."
+    "stayWaitingHint": "Already taken: do not take it again. It is sent by itself when the network is back.",
+    "queuedClean": "Room {room} is clean"
   },
   "export": {
     "title": "Keep a copy of everything",

@@ -58,8 +58,11 @@ export const newStaySchema = z
     checkInNow: z.string().transform((v) => v === "on"),
     clientRef: uuid,
     request: z.union([z.literal(""), uuid]).transform((v) => v || undefined),
+    customer: z.union([z.literal(""), uuid]).optional().transform((v) => v || undefined),
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
+
+export const reversePaymentSchema = z.object({ stay: uuid, payment: uuid, reason: z.string().trim().min(3).max(200) });
 
 export const changeStaySchema = z
   .object({
