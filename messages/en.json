@@ -98,7 +98,8 @@
     "syncRefused": "{count, plural, =1 {1 entry was} other {# entries were}} refused by the server",
     "syncHint": "Open Galmee on {phones, plural, =1 {that phone} other {those phones}} with the internet on. Refused entries are under the sync button at the top of the screen there.",
     "breakfast": "Breakfast list",
-    "housekeeping": "Housekeeping sheet"
+    "housekeeping": "Housekeeping sheet",
+    "deskList": "Leaving and arriving"
   },
   "stay": {
     "newTitle": "New stay",
@@ -824,5 +825,24 @@
     "settingsHint": "Leave the deposit empty to ask for the first night's price. You can change the amount for each reservation.",
     "settingsSave": "Save deposits",
     "settingsSaved": "Deposits saved."
+  },
+  "desk": {
+    "title": "Today at the desk",
+    "back": "Room board",
+    "room": "Room",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "untilDay": "until {day}",
+    "leaving": "Leaving today ({count})",
+    "arriving": "Arriving today ({count})",
+    "tomorrow": "Arriving tomorrow ({count})",
+    "noLeaving": "Nobody is due to leave today.",
+    "noArriving": "Nobody else is expected today.",
+    "overdue": "{days, plural, one {# day} other {# days}} past check-out",
+    "notCome": "Expected {days, plural, one {# day} other {# days}} ago, not here yet",
+    "roomDirty": "The room still needs cleaning",
+    "depositPaid": "Deposit paid: {amount}",
+    "owes": "Owes {amount}",
+    "allPaid": "All paid",
+    "call": "Call {name}"
   }
 }

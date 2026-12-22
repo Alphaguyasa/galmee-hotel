@@ -52,7 +52,8 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Correct a guest's name or phone (owner and managers)
 - [x] What was typed stays in every form when something is refused
 - [x] Room board, guest statement and the import's phone check read every row, however many there are
-- [ ] Longer or shorter stay, and move a guest to another room, without cancelling
+- [x] Today at the desk: who leaves and what they still owe, who arrives (deposit paid, room not clean yet, expected earlier and never came), who comes tomorrow, each with a call button
+- [ ] Longer or shorter stay, and move a guest to another room, without cancelling (screen and log built; switches on with the database part)
 
 ## M0: Foundation (shared pattern for all Galmee products)
 

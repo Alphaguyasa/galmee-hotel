@@ -98,7 +98,8 @@
     "syncRefused": "Sarvarichi {count, plural, =1 {galmee 1} other {galmeewwan #}} hin fudhanne",
     "syncHint": "{phones, plural, =1 {Bilbila sana} other {Bilbilota sana}} irratti interneetii banii Galmee banaa. Galmeewwan hin fudhatamne achitti qabduu walsimsiisuu gubbaa jala jiru.",
     "breakfast": "Tarree ciree",
-    "housekeeping": "Tarree qulqullinaa"
+    "housekeeping": "Tarree qulqullinaa",
+    "deskList": "Kan ba'anii fi galan"
   },
   "stay": {
     "newTitle": "Turtii haaraa",
@@ -824,5 +825,24 @@
     "settingsHint": "Gatii halkan jalqabaa gaafachuuf hanga duwwaa dhiisi. Qabannaa hundaaf hanga jijjiiruu dandeessa.",
     "settingsSave": "Qabdii olkaa'i",
     "settingsSaved": "Qabdiin olkaa'ameera."
+  },
+  "desk": {
+    "title": "Keessummoota har'aa",
+    "back": "Gabatee kutaalee",
+    "room": "Kutaa",
+    "people": "Nama {count}",
+    "untilDay": "hanga {day}",
+    "leaving": "Har'a kan ba'an ({count})",
+    "arriving": "Har'a kan galan ({count})",
+    "tomorrow": "Boru kan galan ({count})",
+    "noLeaving": "Har'a namni ba'u hin jiru.",
+    "noArriving": "Har'a keessummaan biraa eegamu hin jiru.",
+    "overdue": "Guyyaan ba'umsaa darbee guyyaa {days}",
+    "notCome": "Guyyaa {days} dura eegamaa ture; ammallee hin dhufne",
+    "roomDirty": "Kutaan ammallee qulqulleeffamuu qaba",
+    "depositPaid": "Qabdiin kaffalameera: {amount}",
+    "owes": "Haftee {amount}",
+    "allPaid": "Guutuun kaffalameera",
+    "call": "{name}f bilbili"
   }
 }

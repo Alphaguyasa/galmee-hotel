@@ -98,7 +98,8 @@
     "syncRefused": "አገልጋዩ {count, plural, =1 {1 ግቤት} other {# ግቤቶች}} አልተቀበለም",
     "syncHint": "በ{phones, plural, =1 {ዚያ ስልክ} other {እነዚያ ስልኮች}} ላይ ኢንተርኔት አብርተው Galmee ይክፈቱ። ያልተቀበሉ ግቤቶች እዚያ ማያ ላይ ከላይ ባለው የማመሳሰል ቁልፍ ስር ይገኛሉ።",
     "breakfast": "የቁርስ ዝርዝር",
-    "housekeeping": "የጽዳት ዝርዝር"
+    "housekeeping": "የጽዳት ዝርዝር",
+    "deskList": "የሚወጡና የሚገቡ"
   },
   "stay": {
     "newTitle": "አዲስ ቆይታ",
@@ -824,5 +825,24 @@
     "settingsHint": "የመጀመሪያውን ሌሊት ዋጋ ለመጠየቅ መጠኑን ባዶ ይተዉት። ለእያንዳንዱ ማስያዣ መጠኑን መቀየር ይችላሉ።",
     "settingsSave": "ቅድመ ክፍያን አስቀምጥ",
     "settingsSaved": "ቅድመ ክፍያ ተቀምጧል።"
+  },
+  "desk": {
+    "title": "የዛሬ እንግዶች",
+    "back": "የክፍል ሰሌዳ",
+    "room": "ክፍል",
+    "people": "{count} ሰው",
+    "untilDay": "እስከ {day}",
+    "leaving": "ዛሬ የሚወጡ ({count})",
+    "arriving": "ዛሬ የሚገቡ ({count})",
+    "tomorrow": "ነገ የሚገቡ ({count})",
+    "noLeaving": "ዛሬ የሚወጣ እንግዳ የለም።",
+    "noArriving": "ዛሬ የሚጠበቅ ሌላ እንግዳ የለም።",
+    "overdue": "የመውጫ ቀኑ ካለፈ {days} ቀን",
+    "notCome": "ከ{days} ቀን በፊት ይጠበቅ ነበር፤ እስካሁን አልመጣም",
+    "roomDirty": "ክፍሉ ገና መጽዳት አለበት",
+    "depositPaid": "ቅድመ ክፍያ ተከፍሏል፦ {amount}",
+    "owes": "ቀሪ {amount}",
+    "allPaid": "ሙሉ ተከፍሏል",
+    "call": "ለ{name} ደውል"
   }
 }
