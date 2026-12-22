@@ -3,31 +3,16 @@ import { redirect } from "next/navigation";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { StatusBadge } from "@/components/galmee/status-badge";
+import { ForecastBar } from "@/components/hotel/forecast-bar";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
-import { HIGH_AT, LOW_AT, type ForecastWeek } from "@/lib/occupancy-forecast";
 import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { getOccupancyForecast } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 
 const pct = (share: number) => Math.round(share * 100);
-
-/** Bar drawn as SVG attributes (no inline styles under the CSP), with the two flag lines. */
-function ForecastBar({ week, label }: { week: ForecastWeek; label: string }) {
-  const value = pct(week.forecast);
-  const booked = pct(week.booked);
-  return (
-    <svg viewBox="0 0 100 6" preserveAspectRatio="none" className="h-3 w-full" role="img" aria-label={label}>
-      <rect x="0" y="0" width="100" height="6" rx="1.5" className="fill-muted" />
-      <rect x="0" y="0" width={value} height="6" rx="1.5" className="fill-primary/35" />
-      <rect x="0" y="0" width={booked} height="6" rx="1.5" className="fill-primary" />
-      <line x1={pct(LOW_AT)} x2={pct(LOW_AT)} y1="0" y2="6" className="stroke-foreground/40" strokeWidth="0.5" />
-      <line x1={pct(HIGH_AT)} x2={pct(HIGH_AT)} y1="0" y2="6" className="stroke-foreground/40" strokeWidth="0.5" />
-    </svg>
-  );
-}
 
 /** Next 12 weeks: rooms already booked, last year's same Ethiopian week, and the forecast. */
 export default async function ForecastPage() {
@@ -77,7 +62,7 @@ export default async function ForecastPage() {
                     </StatusBadge>
                   ) : null}
                 </div>
-                <ForecastBar week={w} label={t("forecastShort", { percent: pct(w.forecast) })} />
+                <ForecastBar forecast={w.forecast} booked={w.booked} label={t("forecastShort", { percent: pct(w.forecast) })} />
                 <p className="num text-sm text-muted-foreground">
                   {t("booked", { percent: pct(w.booked), nights: w.bookedNights })}
                   {w.lastYear !== null ? ` · ${t("lastYear", { percent: pct(w.lastYear) })}` : ""}
