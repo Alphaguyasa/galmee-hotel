@@ -12,6 +12,9 @@
     "settings": "ማዋቀር"
   },
   "common": {
+    "notFoundTitle": "ገጹ አልተገኘም",
+    "notFoundBody": "ይህ ገጽ የለም ወይም የእርስዎ ሆቴል አካል አይደለም።",
+    "notFoundHome": "ወደ መነሻ ሂድ",
     "language": "ቋንቋ",
     "offline": "ከኢንተርኔት ውጭ ነዎት",
     "offlineBody": "ገልሜ በራሱ እንደገና ይገናኛል። ያለ ኢንተርኔት የሚጨምሯቸው ክፍያዎች ኢንተርኔት ሲመለስ ይላካሉ።",
