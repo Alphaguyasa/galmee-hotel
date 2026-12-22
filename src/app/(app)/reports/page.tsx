@@ -71,7 +71,7 @@ export default async function ReportsPage({
   const capacity = days.reduce((sum, d) => sum + d.rooms, 0);
   const occupancy = capacity ? Math.round((nights / capacity) * 100) : 0;
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="grid max-w-3xl grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-[1.5625rem] leading-tight font-bold">
           {t("title")}
