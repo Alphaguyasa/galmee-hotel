@@ -36,7 +36,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] ID photos deleted a year after checkout
 - [x] Breakfast list for the kitchen: who slept here last night, room by room, adults and children, who leaves today; any past morning; 58 or 80 mm print
 - [x] Housekeeping sheet for the cleaners (room board → Housekeeping sheet): today's rooms most urgent first (needed for an arrival, guest leaving today, dirty, stay-over to tidy), no guest names, 58 or 80 mm print
-- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night
+- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night (Setup has the kitchen chat and the list is queued each morning; it leaves once the Telegram sender is switched on)
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
@@ -44,6 +44,15 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [x] Every check-in, check-out and rate-season day is picked in the Ethiopian calendar (day, month, year), on the front desk and the public booking page; a day before the allowed first day is flagged; optional season days start empty and can be cleared
 - [x] Guest register night and guest statement from/to days are picked in the Ethiopian calendar too (statement days stay optional)
+
+## M-desk: The front desk every day
+
+- [x] Telebirr deposit to hold a reservation: ask from the stay (amount, code and deadline go to the guest by SMS once the sender is on), confirm with the transaction number (it becomes a payment on the stay), stop waiting; unpaid ones release the room by themselves; all open deposits listed under Requests; the hotel's Telebirr number, usual amount and hours in Setup
+- [x] Transaction number asked for when a guest pays by Telebirr, CBE Birr or bank
+- [x] Correct a guest's name or phone (owner and managers)
+- [x] What was typed stays in every form when something is refused
+- [x] Room board, guest statement and the import's phone check read every row, however many there are
+- [ ] Longer or shorter stay, and move a guest to another room, without cancelling
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -114,6 +123,6 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] `npm audit` clean, Dependabot active
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (guest ID photos deleted a year after the stay), payments that cannot be edited, payments and check-ins without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
-- [ ] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days (screen built on the room board's links; switches on with the database part)
+- [x] Lost and found: log what guests leave behind (what, where, whose stay), tell the guest once by Telegram or SMS ("we found your ..."), close as collected, or given away by the owner or a manager after 30 days
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)

@@ -11,6 +11,8 @@ import { SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { CheckInForm } from "@/components/hotel/check-in-form";
+import { MethodFields } from "@/components/hotel/method-fields";
+import { DepositPanel } from "@/components/hotel/deposit-panel";
 import { MoneyForm } from "@/components/hotel/money-form";
 import { StayWaitingBox } from "@/components/hotel/stay-waiting";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -22,11 +24,11 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
+import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { getRegisterSuggestions, getStay } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
-const METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 const ID_TYPES = ["kebele", "national", "passport", "driving", "other"] as const;
 const KINDS = ["food", "drink", "laundry", "other"] as const;
 
@@ -45,8 +47,8 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const today = addisToday();
   const canManage = profile.role !== "staff";
   const { totals } = stay;
-  const methods = METHODS.map((m) => ({ value: m, label: t(`methods.${m}`) }));
   const canCheckIn = stay.status === "reserved" && stay.checkIn <= today;
+  const [deposit, depositSettings] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings()]) : [null, null];
   const suggestions = canCheckIn ? await getRegisterSuggestions() : null;
 
   return (
@@ -85,6 +87,17 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       </Card>
 
       <StayWaitingBox stayId={stay.id} balance={totals.balance} />
+
+      {depositSettings ? (
+        <DepositPanel
+          stay={stay.id}
+          hasPhone={Boolean(stay.guestPhone)}
+          firstNight={stay.nightlyRate}
+          deposit={deposit}
+          settings={depositSettings}
+          canManage={canManage}
+        />
+      ) : null}
 
       {stay.status === "in_house" || stay.status === "checked_out" ? (
         <Link href={`/stays/${stay.id}/receipt`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
@@ -129,8 +142,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
               <Label htmlFor="coAmount">{t("amountNow")}</Label>
               <Input id="coAmount" name="amount" inputMode="decimal" defaultValue={Math.max(totals.balance, 0)} required />
             </div>
-            <SelectField name="method" label={t("method")} defaultValue="cash" options={methods} />
-            <input type="hidden" name="reference" value="" />
+            <MethodFields id="checkout" />
             {canManage ? (
               <label className="flex min-h-12 items-center gap-3">
                 <input type="checkbox" name="leaveBalance" className="size-5 accent-[var(--night)]" />
@@ -146,13 +158,12 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           <h2 id="pay" className="text-lg font-semibold">{t("payTitle")}</h2>
           <MoneyForm rpc="ht_pay_stay" submitLabel={t("payAction")} doneLabel={t("payDone")}>
             <input type="hidden" name="stay" value={stay.id} />
-            <input type="hidden" name="reference" value="" />
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-2">
                 <Label htmlFor="payAmount">{t("amount")}</Label>
                 <Input id="payAmount" name="amount" inputMode="decimal" required />
               </div>
-              <SelectField name="method" label={t("method")} defaultValue="cash" options={methods} />
+              <MethodFields id="pay" />
             </div>
           </MoneyForm>
         </section>

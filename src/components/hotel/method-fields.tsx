@@ -1,0 +1,37 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { selectClass } from "@/components/hotel/fields";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+const METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
+
+/** How the guest pays, and the transaction number when it is not cash (it is what the owner matches with the bank or Telebirr). */
+export function MethodFields({ id }: { id: string }) {
+  const t = useTranslations("stay");
+  const [method, setMethod] = useState<string>("cash");
+  return (
+    <>
+      <div className="grid gap-2">
+        <Label htmlFor={`${id}-method`}>{t("method")}</Label>
+        <select id={`${id}-method`} name="method" value={method} onChange={(e) => setMethod(e.target.value)} className={selectClass}>
+          {METHODS.map((m) => (
+            <option key={m} value={m}>
+              {t(`methods.${m}`)}
+            </option>
+          ))}
+        </select>
+      </div>
+      {method === "cash" ? (
+        <input type="hidden" name="reference" value="" />
+      ) : (
+        <div className="col-span-full grid gap-2">
+          <Label htmlFor={`${id}-reference`}>{t("reference")}</Label>
+          <Input id={`${id}-reference`} name="reference" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={80} className="num" />
+        </div>
+      )}
+    </>
+  );
+}

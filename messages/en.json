@@ -218,7 +218,8 @@
     "previewChosen": "The rate you chose: {name}.",
     "previewOverride": "The rate you typed.",
     "previewTotal": "{nights, plural, one {# night} other {# nights}}: {total}",
-    "previewNone": "This rate is not for this room's type. Choose another rate or room."
+    "previewNone": "This rate is not for this room's type. Choose another rate or room.",
+    "reference": "Transaction number (optional)"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -255,7 +256,15 @@
     "plan_exists": "A rate with that name already exists for this room type.",
     "default_inactive": "The usual rate stays on. Make another rate the usual one first.",
     "season_half": "Fill in both season dates, or leave both empty.",
-    "seasonal_not_usual": "A rate with season dates cannot be the usual rate. Remove its dates first."
+    "seasonal_not_usual": "A rate with season dates cannot be the usual rate. Remove its dates first.",
+    "no_telebirr": "Set the hotel's Telebirr number in Setup first.",
+    "no_phone": "This guest has no phone number.",
+    "deposit_open": "A deposit was already asked for. Refresh to see it.",
+    "deposit_paid": "The deposit for this stay is already paid.",
+    "deposit_not_found": "That deposit was not found.",
+    "already_decided": "This deposit is no longer open. Refresh and try again.",
+    "txn_ref_required": "Enter the Telebirr transaction number (4 to 40 letters and digits).",
+    "site_first": "Save the website form above first; it does not have to be public."
   },
   "guests": {
     "title": "Guest register",
@@ -276,7 +285,11 @@
     "lineDebt": "Left on credit at check-out",
     "lineRepayment": "Paid",
     "openStay": "Open the stay",
-    "statementPrint": "Print statement (A4)"
+    "statementPrint": "Print statement (A4)",
+    "editTitle": "Correct name or phone",
+    "editSave": "Save",
+    "editDone": "Saved.",
+    "editHint": "The new name also shows on this guest's earlier stays and receipts."
   },
   "requests": {
     "title": "Booking requests",
@@ -343,7 +356,12 @@
     "telegram": "Reception Telegram chat ID (optional)",
     "telegramHint": "Website requests are sent to this Telegram chat.",
     "staffLink": "Staff and invites",
-    "ratesLink": "Rates for seasons and companies"
+    "ratesLink": "Rates for seasons and companies",
+    "kitchen": "Breakfast list to the kitchen",
+    "kitchenIntro": "Each morning at 6:00, when anyone stayed the night, the breakfast list goes to this Telegram chat.",
+    "kitchenTelegram": "Kitchen Telegram chat ID (leave empty to stop)",
+    "kitchenSave": "Save kitchen chat",
+    "kitchenSaved": "Kitchen chat saved."
   },
   "site": {
     "rooms": "Rooms",
@@ -769,5 +787,35 @@
       "unavailable": "Lost and found is not switched on yet.",
       "generic": "Could not save. Try again."
     }
+  },
+  "deposit": {
+    "title": "Deposit by Telebirr",
+    "amount": "Deposit (birr)",
+    "ask": "Ask for the deposit",
+    "hint": "The guest gets an SMS with the amount, your Telebirr number and a code. If the deposit is not confirmed here within {hours} hours, the reservation is cancelled by itself and the room is free again.",
+    "noNumber": "Set the hotel's Telebirr number first.",
+    "openSetup": "Open Setup",
+    "noPhone": "This guest has no phone number, so a deposit cannot be asked for by SMS.",
+    "waiting": "Waiting for {amount}",
+    "code": "Code:",
+    "until": "Until {when}",
+    "txnRef": "Telebirr transaction number",
+    "txnHint": "From the Telebirr message on the hotel's phone. The deposit is then recorded as a payment and the guest is told the room is held.",
+    "confirm": "The deposit arrived",
+    "stop": "Stop waiting for the deposit (the reservation stays)",
+    "paid": "Deposit paid: {amount}",
+    "expired": "The deposit of {amount} did not arrive in time",
+    "listTitle": "Waiting for a deposit",
+    "listHint": "When a Telebirr message arrives, open the reservation with that code.",
+    "settingsTitle": "Deposits to hold a room",
+    "settingsIntro": "Ask guests who book from far away for a deposit by Telebirr, so rooms are not kept for people who never come.",
+    "telebirrNumber": "Telebirr number for deposits",
+    "telebirrName": "Name on that Telebirr account (optional)",
+    "telebirrNameHint": "Guests see it in the SMS and can check it before they send.",
+    "settingsAmount": "Usual deposit (birr)",
+    "settingsHours": "Hours to pay",
+    "settingsHint": "Leave the deposit empty to ask for the first night's price. You can change the amount for each reservation.",
+    "settingsSave": "Save deposits",
+    "settingsSaved": "Deposits saved."
   }
 }

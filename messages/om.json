@@ -218,7 +218,8 @@
     "previewChosen": "Gatii ati filatte: {name}.",
     "previewOverride": "Gatii ati barreessite.",
     "previewTotal": "{nights, plural, one {Halkan #} other {Halkan #}}: {total}",
-    "previewNone": "Gatiin kun gosa kutaa kanaaf miti. Gatii ykn kutaa biraa filadhu."
+    "previewNone": "Gatiin kun gosa kutaa kanaaf miti. Gatii ykn kutaa biraa filadhu.",
+    "reference": "Lakkoofsa daldalaa (filannoo)"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -255,7 +256,15 @@
     "plan_exists": "Gosa kutaa kanaaf gatiin maqaa kanaan duraan jira.",
     "default_inactive": "Gatiin idilee hin dhaamu. Dura gatii biraa idilee godhaa.",
     "season_half": "Guyyaa yeroo lamaanuu guutaa, ykn lamaanuu duwwaa dhiisaa.",
-    "seasonal_not_usual": "Gatiin guyyaa yeroo qabu gatii idilee ta'uu hin danda'u. Dura guyyaa isaa haqaa."
+    "seasonal_not_usual": "Gatiin guyyaa yeroo qabu gatii idilee ta'uu hin danda'u. Dura guyyaa isaa haqaa.",
+    "no_telebirr": "Dura Qindeessi keessatti lakkoofsa Telebirr hoteelichaa galchi.",
+    "no_phone": "Keessummaan kun lakkoofsa bilbilaa hin qabu.",
+    "deposit_open": "Qabdiin duraan gaafatameera. Arguuf fuula haaromsi.",
+    "deposit_paid": "Qabdiin turtii kanaa duraan kaffalameera.",
+    "deposit_not_found": "Qabdiin sun hin argamne.",
+    "already_decided": "Qabdiin kun kana booda banaa miti. Haaromsiitii irra deebi'ii yaali.",
+    "txn_ref_required": "Lakkoofsa daldala Telebirr galchi (qubee fi lakkoofsa 4 hanga 40).",
+    "site_first": "Dura unka marsariitii gubbaa olkaa'i; ummataaf mul'achuu hin qabu."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -276,7 +285,11 @@
     "lineDebt": "Yeroo ba'umsaa liqiin hafe",
     "lineRepayment": "Kaffalame",
     "openStay": "Turtii bani",
-    "statementPrint": "Ibsa maxxansi (A4)"
+    "statementPrint": "Ibsa maxxansi (A4)",
+    "editTitle": "Maqaa yookaan bilbila sirreessi",
+    "editSave": "Olkaa'i",
+    "editDone": "Olkaa'ameera.",
+    "editHint": "Maqaan haaraan turtii duraanii fi nagahee keessummaa kanaa irrattis ni mul'ata."
   },
   "requests": {
     "title": "Gaaffilee qabiinsaa",
@@ -343,7 +356,12 @@
     "telegram": "Lakkoofsa chaatii Telegram simataa (yoo jiraate)",
     "telegramHint": "Gaaffileen marsariitii chaatii Telegram kanatti ergamu.",
     "staffLink": "Hojjettootaa fi affeerraa",
-    "ratesLink": "Gatii yeroo fi dhaabbataa"
+    "ratesLink": "Gatii yeroo fi dhaabbataa",
+    "kitchen": "Tarree ciree kushiinaaf",
+    "kitchenIntro": "Ganama hunda sa'aatii 6:00 (ganama 12), yoo namni bule jiraate, tarreen ciree chaatii Telegram kanatti ergama.",
+    "kitchenTelegram": "ID chaatii Telegram kushiinaa (dhaabuuf duwwaa dhiisi)",
+    "kitchenSave": "Chaatii kushiinaa olkaa'i",
+    "kitchenSaved": "Chaatiin kushiinaa olkaa'ameera."
   },
   "site": {
     "rooms": "Kutaalee",
@@ -769,5 +787,35 @@
       "unavailable": "Meeshaaleen badan ammallee hin banamne.",
       "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
     }
+  },
+  "deposit": {
+    "title": "Qabdii Telebirriin",
+    "amount": "Qabdii (birrii)",
+    "ask": "Qabdii gaafadhu",
+    "hint": "Keessummaan SMS hanga maallaqaa, lakkoofsa Telebirr keessanii fi koodii qabu argata. Qabdiin sa'aatii {hours} keessatti yoo asitti hin mirkanoofne, qabannaan ofumaan haqama, kutaanis bilisa ta'a.",
+    "noNumber": "Dura lakkoofsa Telebirr hoteelichaa galchi.",
+    "openSetup": "Qindeessi bani",
+    "noPhone": "Keessummaan kun lakkoofsa bilbilaa hin qabu, kanaaf qabdii SMSn gaafachuun hin danda'amu.",
+    "waiting": "{amount} eegaa jira",
+    "code": "Koodii:",
+    "until": "Hanga {when}",
+    "txnRef": "Lakkoofsa daldala Telebirr",
+    "txnHint": "Ergaa Telebirr bilbila hoteelaa irratti dhufe irraa. Sana booda qabdiin akka kaffaltiitti galmaa'a, keessummaanis kutaan akka qabameef itti himama.",
+    "confirm": "Qabdiin dhufeera",
+    "stop": "Qabdii eeguu dhiisi (qabannaan ni tura)",
+    "paid": "Qabdiin kaffalameera: {amount}",
+    "expired": "Qabdiin {amount} yeroon hin dhufne",
+    "listTitle": "Qabdii eeggataa jiran",
+    "listHint": "Ergaan Telebirr yoo dhufe, qabannaa koodii sana qabu bani.",
+    "settingsTitle": "Kutaa qabachuuf qabdii",
+    "settingsIntro": "Keessummoota fagoo irraa qabatan qabdii Telebirriin gaafadhu; kutaan namoota hin dhufneef hin eegamu.",
+    "telebirrNumber": "Lakkoofsa Telebirr qabdiif",
+    "telebirrName": "Maqaa herrega Telebirr sanaa (filannoo)",
+    "telebirrNameHint": "Keessummoonni SMS keessatti argu; utuu hin ergin mirkaneeffachuu danda'u.",
+    "settingsAmount": "Qabdii baramaa (birrii)",
+    "settingsHours": "Sa'aatii kaffaltii",
+    "settingsHint": "Gatii halkan jalqabaa gaafachuuf hanga duwwaa dhiisi. Qabannaa hundaaf hanga jijjiiruu dandeessa.",
+    "settingsSave": "Qabdii olkaa'i",
+    "settingsSaved": "Qabdiin olkaa'ameera."
   }
 }

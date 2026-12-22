@@ -6,7 +6,7 @@ import type { ActionState } from "@/actions/stays";
 import * as hotel from "@/server/dal/hotel";
 import { MAX_IMPORT_CHARS, planImport } from "@/lib/guest-import";
 import { getSession, getUserId } from "@/server/dal/session";
-import { formToObject, repaymentSchema } from "@/server/validation";
+import { formToObject, guestEditSchema, repaymentSchema } from "@/server/validation";
 
 /** Payment on a guest's credit balance. Any member may take it; the RPC re-checks the tenant. */
 export async function payBalanceAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -17,6 +17,21 @@ export async function payBalanceAction(_prev: ActionState, formData: FormData): 
   if (!result.ok) return { error: result.error };
   revalidatePath(`/guests/${parsed.data.customer}`);
   revalidatePath("/guests");
+  return { done: true };
+}
+
+/** Corrects a guest's name or phone (owner and managers; the database allows nobody else). */
+export async function editGuestAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "not_allowed" };
+  const parsed = guestEditSchema.safeParse(formToObject(formData, ["customer", "name", "phone"]));
+  if (!parsed.success) {
+    const field = parsed.error.issues[0]?.path[0];
+    return { error: field === "phone" ? "phone" : field === "name" ? "guest_required" : "form" };
+  }
+  const result = await hotel.updateGuest(parsed.data);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
   return { done: true };
 }
 

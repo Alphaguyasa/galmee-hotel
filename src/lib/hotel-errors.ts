@@ -22,9 +22,16 @@ const KNOWN = [
   "too_long",
   "too_late",
   "invalid_photo_path",
+  "no_telebirr",
+  "no_phone",
+  "deposit_open",
+  "deposit_paid",
+  "deposit_not_found",
+  "already_decided",
+  "txn_ref_required",
 ] as const;
 
-export type HotelErrorKey = (typeof KNOWN)[number] | "room_exists" | "slug_taken" | "plan_exists" | "default_inactive" | "season_half" | "seasonal_not_usual" | "generic";
+export type HotelErrorKey = (typeof KNOWN)[number] | "room_exists" | "slug_taken" | "plan_exists" | "default_inactive" | "site_first" | "season_half" | "seasonal_not_usual" | "generic";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function hotelErrorKey(message: string | undefined): HotelErrorKey {

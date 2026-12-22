@@ -10,6 +10,7 @@ import { breakfastList, type BreakfastList } from "@/lib/breakfast";
 import { occupancyForecast, yearAgo, type ForecastStay, type OccupancyForecast } from "@/lib/occupancy-forecast";
 import { ethiopianYearRange, heatYear, type HeatYear } from "@/lib/heat-calendar";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
+import { readPages } from "@/lib/read-pages";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
 
@@ -52,16 +53,20 @@ export async function listBoardStays(from: string, days: number, today: string):
   const rangeStart = from < today ? from : today;
   const rangeEnd = end > addDays(today, 1) ? end : addDays(today, 1);
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("ht_stays")
-    .select("id, room_id, check_in, check_out, status, customers(name)")
-    .in("status", ["reserved", "in_house", "checked_out"])
-    .lt("check_in", rangeEnd)
-    .gt("check_out", rangeStart)
-    .order("check_in")
-    .limit(2000);
-  if (error) throw new Error("stays_unavailable");
-  return (data ?? []).map((s) => ({
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("ht_stays")
+        .select("id, room_id, check_in, check_out, status, customers(name)")
+        .in("status", ["reserved", "in_house", "checked_out"])
+        .lt("check_in", rangeEnd)
+        .gt("check_out", rangeStart)
+        .order("check_in")
+        .order("id")
+        .range(from, to),
+    10_000,
+  );
+  return rows.map((s) => ({
     id: s.id,
     roomId: s.room_id,
     checkIn: s.check_in,
@@ -435,6 +440,18 @@ export async function searchGuests(q: string): Promise<GuestRowDTO[]> {
   );
 }
 
+export async function updateGuest(input: { customer: string; name: string; phone?: string }): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("customers")
+    .update({ name: input.name, phone: input.phone ?? null })
+    .eq("id", input.customer)
+    .select("id");
+  if (error) return fail(error.message);
+  // Row-level security answers "no rows" for a guest of another hotel or a role that may not edit.
+  return data.length ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+}
+
 export type GuestDetailDTO = GuestRowDTO & {
   stays: { id: string; roomNumber: string; checkIn: string; checkOut: string; status: StayDetailDTO["status"]; idType: string | null; idNumber: string | null; hasIdPhoto: boolean }[];
 };
@@ -731,14 +748,18 @@ export async function logRegisterPrint(day: string): Promise<MutationResult> {
 /** A guest's or company's credit statement: every debt and repayment, oldest first, with the running balance. */
 export async function getStatement(customerId: string): Promise<{ lines: StatementLineDTO[]; balance: number }> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("credit_ledger")
-    .select("type, amount, created_at, ref_table, ref_id")
-    .eq("customer_id", customerId)
-    .order("created_at", { ascending: true })
-    .limit(2000);
-  if (error) throw new Error("statement_unavailable");
-  return statementLines(data);
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("credit_ledger")
+        .select("type, amount, created_at, ref_table, ref_id")
+        .eq("customer_id", customerId)
+        .order("created_at", { ascending: true })
+        .order("id")
+        .range(from, to),
+    20_000,
+  );
+  return statementLines(rows);
 }
 
 /** Records a payment against what a guest owes on credit (core record_repayment), never more than the balance. */
@@ -765,9 +786,8 @@ export async function recordRepayment(input: {
 /** Every phone number already on a guest of this hotel (RLS limits it to the caller's hotel). */
 export async function listGuestPhones(): Promise<string[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("customers").select("phone").not("phone", "is", null).limit(10_000);
-  if (error) throw new Error("guests_unavailable");
-  return data.flatMap((r) => (r.phone ? [r.phone] : []));
+  const { rows } = await readPages((from, to) => supabase.from("customers").select("phone").not("phone", "is", null).order("id").range(from, to), 100_000);
+  return rows.flatMap((r) => (r.phone ? [r.phone] : []));
 }
 
 /** Adds many guests in one insert; all or nothing. Returns how many were added, or null on error. */

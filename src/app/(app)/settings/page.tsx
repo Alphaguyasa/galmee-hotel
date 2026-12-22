@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Tags, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { saveDepositSettingsAction, saveKitchenTelegramAction } from "@/actions/deposits";
 import { addRoomAction, addRoomTypeAction, saveSiteAction, setRateAction, setRoomServiceAction } from "@/actions/settings";
 import { ActionForm } from "@/components/hotel/action-form";
 import { SelectField } from "@/components/hotel/fields";
@@ -10,17 +11,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
+import { getDepositSettings } from "@/server/dal/deposits";
 import { getSiteSettings, listRooms, listRoomTypes } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 
 export default async function SettingsPage() {
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [types, rooms, site, t, locale] = await Promise.all([
+  const [types, rooms, site, deposits, t, tDeposit, tErrors, locale] = await Promise.all([
     listRoomTypes(),
     listRooms(),
     getSiteSettings(),
+    getDepositSettings(),
     getTranslations("settings"),
+    getTranslations("deposit"),
+    getTranslations("errors"),
     getLocale() as Promise<Locale>,
   ]);
   return (
@@ -165,6 +170,52 @@ export default async function SettingsPage() {
             <span>{t("published")}</span>
           </label>
         </ActionForm>
+      </section>
+
+      <section id="deposits" className="grid scroll-mt-20 gap-3" aria-labelledby="deposits-title">
+        <h2 id="deposits-title" className="text-lg font-semibold">{tDeposit("settingsTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{tDeposit("settingsIntro")}</p>
+        {deposits.hasSite ? (
+          <ActionForm action={saveDepositSettingsAction} submitLabel={tDeposit("settingsSave")} doneLabel={tDeposit("settingsSaved")}>
+            <div className="grid gap-2">
+              <Label htmlFor="telebirrNumber">{tDeposit("telebirrNumber")}</Label>
+              <Input id="telebirrNumber" name="telebirrNumber" type="tel" inputMode="tel" defaultValue={deposits.telebirrNumber ?? ""} autoComplete="off" placeholder="09…" className="num" />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="telebirrName">{tDeposit("telebirrName")}</Label>
+              <Input id="telebirrName" name="telebirrName" defaultValue={deposits.telebirrName ?? ""} autoComplete="off" maxLength={60} aria-describedby="telebirr-name-hint" />
+              <p id="telebirr-name-hint" className="text-sm text-muted-foreground">{tDeposit("telebirrNameHint")}</p>
+            </div>
+            <div className="grid grid-cols-2 items-end gap-3">
+              <div className="grid gap-2">
+                <Label htmlFor="depositAmount">{tDeposit("settingsAmount")}</Label>
+                <Input id="depositAmount" name="amount" inputMode="decimal" defaultValue={deposits.amount ?? ""} autoComplete="off" className="num" />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="depositHours">{tDeposit("settingsHours")}</Label>
+                <Input id="depositHours" name="hours" type="number" inputMode="numeric" min={1} max={168} defaultValue={deposits.hours} required className="num" />
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground">{tDeposit("settingsHint")}</p>
+          </ActionForm>
+        ) : (
+          <p className="text-sm">{tErrors("site_first")}</p>
+        )}
+      </section>
+
+      <section className="grid gap-3" aria-labelledby="kitchen">
+        <h2 id="kitchen" className="text-lg font-semibold">{t("kitchen")}</h2>
+        <p className="text-sm text-muted-foreground">{t("kitchenIntro")}</p>
+        {deposits.hasSite ? (
+          <ActionForm action={saveKitchenTelegramAction} submitLabel={t("kitchenSave")} doneLabel={t("kitchenSaved")}>
+            <div className="grid gap-2">
+              <Label htmlFor="kitchenTelegram">{t("kitchenTelegram")}</Label>
+              <Input id="kitchenTelegram" name="kitchenTelegram" inputMode="numeric" defaultValue={deposits.kitchenTelegram ?? ""} autoComplete="off" maxLength={21} className="num" />
+            </div>
+          </ActionForm>
+        ) : (
+          <p className="text-sm">{tErrors("site_first")}</p>
+        )}
       </section>
     </div>
   );

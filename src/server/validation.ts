@@ -123,6 +123,35 @@ export const bookingRequestSchema = z
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
+/** A Telegram chat id, digits only (groups start with a minus), or empty. */
+export const telegramChat = z
+  .string()
+  .trim()
+  .regex(/^(-?\d{5,20})?$/)
+  .transform((v) => v || undefined);
+
+const optionalBirr = z
+  .string()
+  .trim()
+  .transform((v) => (v === "" ? undefined : Number(v.replace(/,/g, ""))))
+  .pipe(
+    z
+      .number()
+      .positive()
+      .max(10_000_000)
+      .refine((v) => Math.abs(Math.round(v * 100) - v * 100) < 1e-6)
+      .optional(),
+  );
+
+export const depositRequestSchema = z.object({ stay: uuid, amount: optionalBirr });
+export const depositConfirmSchema = z.object({ stay: uuid, deposit: uuid, txnRef: z.string().trim().min(4).max(40) });
+export const depositSettingsSchema = z.object({
+  telebirrNumber: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
+  telebirrName: z.union([z.literal("").transform(() => undefined), z.string().trim().min(2).max(60)]),
+  amount: optionalBirr,
+  hours: z.coerce.number().int().min(1).max(168),
+});
+
 export const siteSchema = z.object({
   slug: z.string().trim().toLowerCase().pipe(siteSlug),
   displayName: z.string().trim().min(2).max(120),
@@ -130,12 +159,14 @@ export const siteSchema = z.object({
   about: optionalText(1200),
   address: optionalText(240),
   phone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
-  receptionTelegram: z
-    .string()
-    .trim()
-    .regex(/^(-?\d{5,20})?$/)
-    .transform((v) => v || undefined),
+  receptionTelegram: telegramChat,
   published: z.string().transform((v) => v === "on"),
+});
+
+export const guestEditSchema = z.object({
+  customer: uuid,
+  name: z.string().trim().min(2).max(120),
+  phone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
 });
 
 /** A guest or company paying off (part of) what they owe on credit. */

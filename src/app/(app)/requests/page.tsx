@@ -6,10 +6,19 @@ import { EmptyState } from "@/components/galmee/empty-state";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { formatClock } from "@/lib/clock";
+import { formatBirr } from "@/lib/money";
+import { listOpenDeposits } from "@/server/dal/deposits";
 import { listNewRequests } from "@/server/dal/hotel";
 
 export default async function RequestsPage() {
-  const [requests, t, locale] = await Promise.all([listNewRequests(), getTranslations("requests"), getLocale() as Promise<Locale>]);
+  const [requests, deposits, t, tDeposit, locale] = await Promise.all([
+    listNewRequests(),
+    listOpenDeposits(),
+    getTranslations("requests"),
+    getTranslations("deposit"),
+    getLocale() as Promise<Locale>,
+  ]);
   return (
     <div className="grid max-w-xl gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
@@ -46,6 +55,28 @@ export default async function RequestsPage() {
           ))}
         </ul>
       )}
+      {deposits.length > 0 ? (
+        <section className="grid gap-2" aria-labelledby="deposits">
+          <h2 id="deposits" className="text-lg font-semibold">{tDeposit("listTitle")}</h2>
+          <p className="text-sm text-muted-foreground">{tDeposit("listHint")}</p>
+          <ul className="divide-y rounded-md border bg-card">
+            {deposits.map((d) => (
+              <li key={d.id}>
+                <Link href={`/stays/${d.stayId}`} prefetch={false} className="flex items-start justify-between gap-3 p-3 hover:bg-accent">
+                  <span className="grid min-w-0 gap-0.5">
+                    <span className="font-semibold break-words">{d.guest}</span>
+                    <span className="num text-sm">{d.code}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {tDeposit("until", { when: `${formatEthiopianDate(d.expiresAt, locale, { withEra: false })} ${formatClock(d.expiresAt)}` })}
+                    </span>
+                  </span>
+                  <span className="num shrink-0 font-semibold">{formatBirr(d.amount, locale)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

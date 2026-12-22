@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { notFound } from "next/navigation";
-import { payBalanceAction } from "@/actions/guests";
+import { editGuestAction, payBalanceAction } from "@/actions/guests";
 import { ActionForm } from "@/components/hotel/action-form";
-import { SelectField } from "@/components/hotel/fields";
+import { MethodFields } from "@/components/hotel/method-fields";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -14,8 +14,6 @@ import { formatBirr } from "@/lib/money";
 import { getGuest, getStatement } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
-
-const METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 
 export default async function GuestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -32,7 +30,6 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
   // Reception sees ID numbers in full only on the stay's check-in and the printed register.
   const showId = (n: string) => (profile.role === "staff" ? maskIdNumber(n) : n);
   const canSeePhotos = profile.role === "owner" || profile.role === "manager";
-  const methods = METHODS.map((m) => ({ value: m, label: tStay(`methods.${m}`) }));
   return (
     <div className="grid max-w-xl gap-4">
       <header className="grid gap-1">
@@ -47,6 +44,26 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
         ) : null}
       </header>
 
+      {canSeePhotos ? (
+        <details className="rounded-md border bg-card">
+          <summary className="flex min-h-12 cursor-pointer items-center px-3 font-semibold">{t("editTitle")}</summary>
+          <div className="border-t p-3">
+            <ActionForm key={`${guest.name}|${guest.phone}`} action={editGuestAction} submitLabel={t("editSave")} doneLabel={t("editDone")} variant="outline">
+              <input type="hidden" name="customer" value={guest.id} />
+              <div className="grid gap-2">
+                <Label htmlFor="editName">{tStay("guestName")}</Label>
+                <Input id="editName" name="name" defaultValue={guest.name} autoComplete="off" minLength={2} maxLength={120} required />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="editPhone">{tStay("guestPhone")}</Label>
+                <Input id="editPhone" name="phone" type="tel" inputMode="tel" defaultValue={guest.phone ?? ""} autoComplete="off" className="num" />
+              </div>
+              <p className="text-sm text-muted-foreground">{t("editHint")}</p>
+            </ActionForm>
+          </div>
+        </details>
+      ) : null}
+
       {statement.balance > 0 ? (
         <section className="grid gap-2 rounded-md border bg-card p-3" aria-labelledby="pay">
           <h2 id="pay" className="text-lg font-semibold">{t("payTitle")}</h2>
@@ -59,9 +76,8 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
                 <Label htmlFor="payAmount">{tStay("amountNow")}</Label>
                 <Input id="payAmount" name="amount" inputMode="decimal" defaultValue={statement.balance} className="num" required />
               </div>
-              <SelectField name="method" label={tStay("method")} defaultValue="cash" options={methods} />
+              <MethodFields id="pay" />
             </div>
-            <input type="hidden" name="reference" value="" />
           </ActionForm>
         </section>
       ) : null}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import type { ActionState } from "@/actions/stays";
 import { Button } from "@/components/ui/button";
@@ -23,8 +23,21 @@ export function ActionForm({
 }) {
   const t = useTranslations("errors");
   const [state, formAction, pending] = useActionState(action, undefined);
+  const ref = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state?.done) ref.current?.reset();
+  }, [state]);
   return (
-    <form action={formAction} className={className ?? "grid gap-3"}>
+    <form
+      ref={ref}
+      className={className ?? "grid gap-3"}
+      onSubmit={(e) => {
+        // Not `action={...}`: React would empty the form after a refused save (a room already taken, a wrong phone).
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => formAction(data));
+      }}
+    >
       {children}
       {state?.error ? (
         <p role="alert" className="text-sm text-destructive">

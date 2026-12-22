@@ -518,41 +518,85 @@ export type Database = {
           },
         ]
       }
+      ht_booking_deposits: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          expires_at: string
+          id: string
+          pay_link_url: string | null
+          pay_txn_ref: string | null
+          payment_id: string | null
+          ref_code: string
+          status: string
+          stay_id: string
+          tenant_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: [
+          {
+            foreignKeyName: "ht_booking_deposits_tenant_id_stay_id_fkey"
+            columns: ["tenant_id", "stay_id"]
+            isOneToOne: false
+            referencedRelation: "ht_stays"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       ht_sites: {
         Row: {
           about: string | null
           address: string | null
           created_at: string
+          deposit_amount: number | null
+          deposit_hours: number
           display_name: string
           headline: string | null
+          kitchen_telegram: string | null
           phone: string | null
           published: boolean
           reception_telegram: string | null
           slug: string
+          telebirr_name: string | null
+          telebirr_number: string | null
           tenant_id: string
         }
         Insert: {
           about?: string | null
           address?: string | null
           created_at?: string
+          deposit_amount?: number | null
+          deposit_hours?: number
           display_name: string
           headline?: string | null
+          kitchen_telegram?: string | null
           phone?: string | null
           published?: boolean
           reception_telegram?: string | null
           slug: string
+          telebirr_name?: string | null
+          telebirr_number?: string | null
           tenant_id?: string
         }
         Update: {
           about?: string | null
           address?: string | null
           created_at?: string
+          deposit_amount?: number | null
+          deposit_hours?: number
           display_name?: string
           headline?: string | null
+          kitchen_telegram?: string | null
           phone?: string | null
           published?: boolean
           reception_telegram?: string | null
           slug?: string
+          telebirr_name?: string | null
+          telebirr_number?: string | null
           tenant_id?: string
         }
         Relationships: [
@@ -1517,6 +1561,9 @@ export type Database = {
       ht_load_demo_data: { Args: never; Returns: number }
       ht_night_audit_preview: { Args: never; Returns: Json }
       ht_close_night: { Args: never; Returns: string }
+      ht_cancel_deposit: { Args: { p_deposit: string }; Returns: undefined }
+      ht_confirm_deposit: { Args: { p_deposit: string; p_txn_ref: string }; Returns: string }
+      ht_request_deposit: { Args: { p_amount?: number; p_stay: string }; Returns: string }
       ht_pay_stay: {
         Args: {
           p_amount: number

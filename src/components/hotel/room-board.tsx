@@ -43,7 +43,7 @@ function StayBar({
         !startsBeforeWindow && "ml-1 rounded-l-md",
         !endsAfterWindow && "mr-1 rounded-r-md",
         stay.status === "in_house" && "bg-primary text-primary-foreground",
-        stay.status === "reserved" && "bg-[#f4ead6] text-foreground",
+        stay.status === "reserved" && "bg-[color-mix(in_srgb,var(--warn)_18%,var(--card))] text-foreground",
         stay.status === "checked_out" && "bg-muted text-muted-foreground",
       )}
     >
