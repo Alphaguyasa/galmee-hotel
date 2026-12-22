@@ -547,6 +547,26 @@ export type Database = {
           },
         ]
       }
+      ht_stay_changes: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          id: string
+          new_check_in: string
+          new_check_out: string
+          new_rate: number
+          new_room_id: string
+          old_check_in: string
+          old_check_out: string
+          old_rate: number
+          old_room_id: string
+          stay_id: string
+          tenant_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       ht_sites: {
         Row: {
           about: string | null
@@ -1564,6 +1584,10 @@ export type Database = {
       ht_cancel_deposit: { Args: { p_deposit: string }; Returns: undefined }
       ht_confirm_deposit: { Args: { p_deposit: string; p_txn_ref: string }; Returns: string }
       ht_request_deposit: { Args: { p_amount?: number; p_stay: string }; Returns: string }
+      ht_change_stay: {
+        Args: { p_check_in?: string; p_check_out?: string; p_nightly_rate?: number; p_room?: string; p_stay: string }
+        Returns: undefined
+      }
       ht_pay_stay: {
         Args: {
           p_amount: number

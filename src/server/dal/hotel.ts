@@ -92,6 +92,7 @@ export async function listRoomRates(): Promise<NewStayRateDTO[]> {
 
 export type StayDetailDTO = {
   id: string;
+  roomId: string;
   roomNumber: string;
   roomTypeName: string;
   guestName: string;
@@ -118,7 +119,7 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
   const { data: s, error } = await supabase
     .from("ht_stays")
     .select(
-      "id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
+      "id, room_id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
     )
     .eq("id", id)
     .maybeSingle();
@@ -137,6 +138,7 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
   const reversed = new Set((charges.data ?? []).map((c) => c.reverses_id).filter(Boolean));
   return {
     id: s.id,
+    roomId: s.room_id,
     roomNumber: s.ht_rooms?.number ?? "",
     roomTypeName: s.ht_rooms?.ht_room_types?.name ?? "",
     guestName: s.customers?.name ?? "",

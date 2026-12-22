@@ -219,7 +219,14 @@
     "previewOverride": "Gatii ati barreessite.",
     "previewTotal": "{nights, plural, one {Halkan #} other {Halkan #}}: {total}",
     "previewNone": "Gatiin kun gosa kutaa kanaaf miti. Gatii ykn kutaa biraa filadhu.",
-    "reference": "Lakkoofsa daldalaa (filannoo)"
+    "reference": "Lakkoofsa daldalaa (filannoo)",
+    "changeTitle": "Guyyaa yookaan kutaa jijjiiri",
+    "changeSave": "Jijjiirama olkaa'i",
+    "changeRate": "Gatii halkan tokkoo, turtii guutuuf (birrii)",
+    "changeRateShort": "Gatii halkan tokkoo",
+    "changeHint": "Kutaan guyyoota haaraa irratti bilisa ta'uu qaba. Yoo hin jijjiirre gatiin akkuma walii galametti tura.",
+    "changeHintIn": "Turtii dheeressuun yookaan kutaa jijjiiruun yeroo kutaan bilisa ta'e qofa danda'ama. Halkan duraan bulame kutaa duraa wajjin tura; herregnis gatii walii galame qabata.",
+    "changesTitle": "Jijjiirama turtii kana irratti godhame"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",

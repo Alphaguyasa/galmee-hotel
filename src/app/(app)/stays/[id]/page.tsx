@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   cancelStayAction,
+  changeStayAction,
   checkOutAction,
   reverseChargeAction,
 } from "@/actions/stays";
 import { ActionForm } from "@/components/hotel/action-form";
-import { SelectField } from "@/components/hotel/fields";
+import { DateField, SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { CheckInForm } from "@/components/hotel/check-in-form";
@@ -21,11 +22,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { formatClock } from "@/lib/clock";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
-import { getRegisterSuggestions, getStay } from "@/server/dal/hotel";
+import { listStayChanges } from "@/server/dal/stay-changes";
+import { getRegisterSuggestions, getStay, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -45,10 +48,14 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
 
   const birr = (n: number) => formatBirr(n, locale);
   const today = addisToday();
+  const day = (iso: string) => formatEthiopianDate(iso, locale, { withEra: false });
   const canManage = profile.role !== "staff";
   const { totals } = stay;
   const canCheckIn = stay.status === "reserved" && stay.checkIn <= today;
   const [deposit, depositSettings] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings()]) : [null, null];
+  const open = stay.status === "reserved" || stay.status === "in_house";
+  const rooms = await listRooms();
+  const changes = await listStayChanges(id, rooms);
   const suggestions = canCheckIn ? await getRegisterSuggestions() : null;
 
   return (
@@ -87,6 +94,56 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       </Card>
 
       <StayWaitingBox stayId={stay.id} balance={totals.balance} />
+
+      {changes.enabled && open ? (
+        <details className="rounded-md border bg-card">
+          <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{t("changeTitle")}</summary>
+          <div className="border-t p-4">
+            <ActionForm
+              key={`${stay.checkIn}|${stay.checkOut}|${stay.roomId}|${stay.nightlyRate}`}
+              action={changeStayAction}
+              submitLabel={t("changeSave")}
+              variant="outline"
+            >
+              <input type="hidden" name="stay" value={stay.id} />
+              {stay.status === "reserved" ? <DateField name="checkIn" id="changeIn" label={t("checkIn")} defaultValue={stay.checkIn} min={today} /> : null}
+              <DateField name="checkOut" id="changeOut" label={t("checkOut")} defaultValue={stay.checkOut} min={today} />
+              <SelectField
+                name="room"
+                label={t("room")}
+                defaultValue={stay.roomId}
+                options={rooms.filter((r) => r.inService || r.id === stay.roomId).map((r) => ({ value: r.id, label: `${r.number} · ${r.typeName}` }))}
+              />
+              {canManage ? (
+                <div className="grid gap-2">
+                  <Label htmlFor="changeRate">{t("changeRate")}</Label>
+                  <Input id="changeRate" name="nightlyRate" inputMode="decimal" defaultValue={stay.nightlyRate} autoComplete="off" className="num" />
+                </div>
+              ) : null}
+              <p className="text-sm text-muted-foreground">{t(stay.status === "in_house" ? "changeHintIn" : "changeHint")}</p>
+            </ActionForm>
+          </div>
+        </details>
+      ) : null}
+
+      {changes.rows.length > 0 ? (
+        <section className="grid gap-2" aria-labelledby="changes">
+          <h2 id="changes" className="text-lg font-semibold">{t("changesTitle")}</h2>
+          <ul className="divide-y rounded-md border bg-card text-sm">
+            {changes.rows.map((c) => (
+              <li key={c.id} className="grid gap-0.5 p-3">
+                {c.checkIn ? <span>{t("checkIn")}: {day(c.checkIn.from)} → {day(c.checkIn.to)}</span> : null}
+                {c.checkOut ? <span>{t("checkOut")}: {day(c.checkOut.from)} → {day(c.checkOut.to)}</span> : null}
+                {c.room ? <span>{t("room")}: {c.room.from} → {c.room.to}</span> : null}
+                {c.rate ? <span>{t("changeRateShort")}: {birr(c.rate.from)} → {birr(c.rate.to)}</span> : null}
+                <span className="text-muted-foreground">
+                  {[c.by, `${day(c.at)} ${formatClock(c.at)}`].filter(Boolean).join(" · ")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {depositSettings ? (
         <DepositPanel

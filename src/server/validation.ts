@@ -61,6 +61,17 @@ export const newStaySchema = z
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
+export const changeStaySchema = z
+  .object({
+    stay: uuid,
+    // Empty for a guest already in the room: the arrival day is history.
+    checkIn: z.union([z.literal(""), day]).transform((v) => v || undefined),
+    checkOut: day,
+    room: uuid,
+    nightlyRate: z.union([z.literal(""), z.coerce.number().min(0).max(10_000_000)]).transform((v) => (v === "" ? undefined : v)),
+  })
+  .refine((v) => !v.checkIn || v.checkOut > v.checkIn, { path: ["checkOut"] });
+
 /** A night for the police register: a real calendar day. */
 export const registerDaySchema = day.refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)));
 

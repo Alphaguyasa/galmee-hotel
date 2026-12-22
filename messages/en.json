@@ -219,7 +219,14 @@
     "previewOverride": "The rate you typed.",
     "previewTotal": "{nights, plural, one {# night} other {# nights}}: {total}",
     "previewNone": "This rate is not for this room's type. Choose another rate or room.",
-    "reference": "Transaction number (optional)"
+    "reference": "Transaction number (optional)",
+    "changeTitle": "Change days or room",
+    "changeSave": "Save changes",
+    "changeRate": "Price per night, for the whole stay (birr)",
+    "changeRateShort": "Price per night",
+    "changeHint": "The room must be free on the new days. The price stays as agreed unless you change it.",
+    "changeHintIn": "A longer stay or a move works only when the room is free. Nights already slept stay with the old room; the bill keeps the agreed price.",
+    "changesTitle": "Changes to this stay"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

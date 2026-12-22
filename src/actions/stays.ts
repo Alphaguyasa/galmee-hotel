@@ -3,8 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as hotel from "@/server/dal/hotel";
+import { changeStay } from "@/server/dal/stay-changes";
 import { getUserId } from "@/server/dal/session";
 import {
+  changeStaySchema,
   checkOutSchema,
   formToObject,
   newStaySchema,
@@ -58,6 +60,16 @@ export async function checkOutAction(_prev: ActionState, formData: FormData): Pr
   refresh(parsed.data.stay);
   // Straight to the folio, ready to print or send to the guest.
   redirect(`/stays/${parsed.data.stay}/receipt`);
+}
+
+export async function changeStayAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const parsed = changeStaySchema.safeParse(formToObject(formData, ["stay", "checkIn", "checkOut", "room", "nightlyRate"]));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "checkOut" ? "bad_dates" : "form" };
+  const result = await changeStay(parsed.data);
+  if (!result.ok) return { error: result.error };
+  refresh(parsed.data.stay);
+  return { done: true };
 }
 
 export async function cancelStayAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
