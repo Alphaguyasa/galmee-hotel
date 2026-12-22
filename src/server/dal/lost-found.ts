@@ -95,7 +95,8 @@ const done = (error: { message: string; code?: string } | null, channel?: string
 export async function addLostItem(input: { stayId: string | null; place: string; description: string }): Promise<LostFoundResult> {
   await getSession();
   const supabase = await createClient();
-  const { error } = await supabase.rpc("ht_lost_found_add", { p_stay: input.stayId, p_place: input.place || null, p_description: input.description });
+  // Both may be null in the database; the generated types leave that out.
+  const { error } = await supabase.rpc("ht_lost_found_add", { p_stay: input.stayId as string, p_place: (input.place || null) as string, p_description: input.description });
   return done(error);
 }
 
@@ -109,7 +110,7 @@ export async function notifyLostItem(id: string, body: string): Promise<LostFoun
 export async function closeLostItem(id: string, outcome: "returned" | "disposed", note: string): Promise<LostFoundResult> {
   await getSession();
   const supabase = await createClient();
-  const { error } = await supabase.rpc("ht_lost_found_close", { p_id: id, p_outcome: outcome, p_note: note || null });
+  const { error } = await supabase.rpc("ht_lost_found_close", { p_id: id, p_outcome: outcome, p_note: (note || null) as string });
   return done(error);
 }
 

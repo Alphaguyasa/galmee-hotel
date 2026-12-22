@@ -53,7 +53,10 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] What was typed stays in every form when something is refused
 - [x] Room board, guest statement and the import's phone check read every row, however many there are
 - [x] Today at the desk: who leaves and what they still owe, who arrives (deposit paid, room not clean yet, expected earlier and never came), who comes tomorrow, each with a call button
-- [ ] Longer or shorter stay, and move a guest to another room, without cancelling (screen and log built; switches on with the database part)
+- [x] Longer or shorter stay, and move a guest to another room, without cancelling, with a log of what was changed
+- [x] Cash of the day for a shift hand-over: by payment method and by person, with signature lines on paper; reception sees only its own
+- [x] Registration card to print and sign at check-in, filled from the stay, with lines for what is not known yet
+- [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
 
 ## M0: Foundation (shared pattern for all Galmee products)
 

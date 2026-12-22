@@ -843,6 +843,19 @@
     "depositPaid": "Qabdiin kaffalameera: {amount}",
     "owes": "Haftee {amount}",
     "allPaid": "Guutuun kaffalameera",
-    "call": "{name}f bilbili"
+    "call": "{name}f bilbili",
+    "staysMoney": "Turtii"
+  },
+  "regCard": {
+    "link": "Kaardii galmee keessummaa",
+    "title": "Kaardii galmee keessummaa",
+    "phone": "Bilbila",
+    "people": "Keessummoota",
+    "peopleValue": "Ga'eessa {adults}{children, plural, =0 {} other {, daa''ima #}}",
+    "price": "Gatii",
+    "agree": "Odeeffannoon armaan olii sirrii dha. Kiraa kootii fi waan kutaa irratti galmeessisu hunda osoo hin ba'in nan kaffala.",
+    "guestSignature": "Mallattoo keessummaa fi guyyaa",
+    "blank": "harkaan kan guutamu",
+    "print": "Kaardii maxxansi"
   }
 }

@@ -27,7 +27,7 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
       p_device: b.device,
       p_pending: b.pending,
       p_dead: b.dead,
-      p_oldest_at: b.oldestAt,
+      p_oldest_at: b.oldestAt ?? undefined,
     });
     if (!error) lastSent = { pending: b.pending, dead: b.dead, at: now };
   };

@@ -38,10 +38,11 @@ const KINDS = ["food", "drink", "laundry", "other"] as const;
 export default async function StayPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [stay, { profile, tenant }, t, locale] = await Promise.all([
+  const [stay, { profile, tenant }, t, tCard, locale] = await Promise.all([
     getStay(id),
     getSession(),
     getTranslations("stay"),
+    getTranslations("regCard"),
     getLocale() as Promise<Locale>,
   ]);
   if (!stay) notFound();
@@ -159,6 +160,12 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       {stay.status === "in_house" || stay.status === "checked_out" ? (
         <Link href={`/stays/${stay.id}/receipt`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
           {t("printReceipt")}
+        </Link>
+      ) : null}
+
+      {stay.status === "reserved" || stay.status === "in_house" ? (
+        <Link href={`/stays/${stay.id}/card`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+          {tCard("link")}
         </Link>
       ) : null}
 

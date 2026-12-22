@@ -843,6 +843,19 @@
     "depositPaid": "Deposit paid: {amount}",
     "owes": "Owes {amount}",
     "allPaid": "All paid",
-    "call": "Call {name}"
+    "call": "Call {name}",
+    "staysMoney": "Stays"
+  },
+  "regCard": {
+    "link": "Registration card",
+    "title": "Guest registration card",
+    "phone": "Phone",
+    "people": "Guests",
+    "peopleValue": "{adults, plural, one {# adult} other {# adults}}{children, plural, =0 {} one {, # child} other {, # children}}",
+    "price": "Price",
+    "agree": "The details above are correct. I will pay for my stay and for anything I add to the room before I leave.",
+    "guestSignature": "Guest's signature and date",
+    "blank": "to be filled in by hand",
+    "print": "Print the card"
   }
 }

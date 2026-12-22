@@ -843,6 +843,19 @@
     "depositPaid": "ቅድመ ክፍያ ተከፍሏል፦ {amount}",
     "owes": "ቀሪ {amount}",
     "allPaid": "ሙሉ ተከፍሏል",
-    "call": "ለ{name} ደውል"
+    "call": "ለ{name} ደውል",
+    "staysMoney": "ቆይታ"
+  },
+  "regCard": {
+    "link": "የእንግዳ መመዝገቢያ ካርድ",
+    "title": "የእንግዳ መመዝገቢያ ካርድ",
+    "phone": "ስልክ",
+    "people": "እንግዶች",
+    "peopleValue": "{adults} አዋቂ{children, plural, =0 {} other {፣ # ልጅ}}",
+    "price": "ዋጋ",
+    "agree": "ከላይ ያለው መረጃ ትክክል ነው። የቆይታዬንና በክፍሉ ላይ የማስመዘግበውን ሁሉ ከመውጣቴ በፊት እከፍላለሁ።",
+    "guestSignature": "የእንግዳው ፊርማና ቀን",
+    "blank": "በእጅ የሚሞላ",
+    "print": "ካርዱን አትም"
   }
 }

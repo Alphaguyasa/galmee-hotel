@@ -173,6 +173,14 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
   };
 });
 
+/** What the guest said at check-in for the police register. */
+export async function getStayTravel(id: string): Promise<{ comingFrom: string | null; goingTo: string | null; purpose: string | null }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("ht_stays").select("coming_from, going_to, purpose").eq("id", id).maybeSingle();
+  if (error) throw new Error("stay_unavailable");
+  return { comingFrom: data?.coming_from ?? null, goingTo: data?.going_to ?? null, purpose: data?.purpose ?? null };
+}
+
 export async function createStay(input: {
   room: string;
   guestName: string;
