@@ -266,7 +266,9 @@
     "longerFreeUntil": "Kutaan kun hanga {date} duwwaadha.",
     "longerAdd": "{count, plural, one {Halkan tokko dabalataan} other {Halkan # dabalataan}}, hanga {date} (+{amount})",
     "longerTaken": "Kutaan kun {date} irraa eegalee keessummaa biraaf qabameera.",
-    "longerOther": "Kutaa duwwaa biraa barbaadi"
+    "longerOther": "Kutaa duwwaa biraa barbaadi",
+    "togetherTitle": "Kutaalee hundaaf walitti kaffali",
+    "togetherHint": "Dura kutaan kun, itti aansuun kaan kaffalamu. Herrega kutaa hundaa irratti qoodni isaa ni mul'ata."
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -314,7 +316,8 @@
     "site_first": "Dura unka marsariitii gubbaa olkaa'i; ummataaf mul'achuu hin qabu.",
     "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
     "reason_required": "Sababa filadhu ykn barreessi.",
-    "pick_rooms": "Yoo xiqqaate kutaa tokko, yoo baay'ate 30 filadhaa; tokkoon tokkoon isaaniitti nama 1 hanga 20."
+    "pick_rooms": "Yoo xiqqaate kutaa tokko, yoo baay'ate 30 filadhaa; tokkoon tokkoon isaaniitti nama 1 hanga 20.",
+    "part_paid": "Kaffaltiin kutaalee muraasaa galmaa'eera, kan hundaa garuu miti. Amma kan mul'atu kan hafe dha."
   },
   "guests": {
     "title": "Galmee keessummootaa",

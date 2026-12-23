@@ -150,6 +150,12 @@ export async function reversePayment(payment: string, reason: string): Promise<M
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 
+export async function payStay(input: { stay: string; amount: number; method: PayMethod; reference?: string; clientRef: string }): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("ht_pay_stay", { p_stay: input.stay, p_amount: input.amount, p_method: input.method, p_reference: input.reference, p_client_ref: input.clientRef });
+  return error ? fail(error.message) : { ok: true, data: undefined };
+}
+
 export type SiblingStayDTO = { id: string; roomNumber: string; checkIn: string; checkOut: string; status: string; balance: number };
 
 /** Other rooms the same guest has at the same time: a family or a group on one name. */

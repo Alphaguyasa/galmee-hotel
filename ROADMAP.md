@@ -147,6 +147,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [x] Which rooms are free, from one day to another: a page from the board with the free rooms of each kind, what they cost in all, how many nights are possible when none is free for the whole stay, a booking in one tap, and the offer as a text to send to the guest
 - [x] Several rooms for one guest in one booking (a wedding, a bus, a workshop): tick the free rooms, one name, the price together; a room somebody else took in the meantime is named and the others stay booked; sending twice never books twice
+- [x] One payment for all rooms of a guest: a part goes to each room's bill, never more than is owed
 - [x] One more night in one tap for a guest in the house, with the price; when the room is promised to someone else the page says from when, and shows other free rooms
 - [x] Each website request says at once whether a room is free on those days, another kind when the one asked for is not, and the price; the answer to the guest is written and opens as an SMS or in the share menu
 - [x] What the rooms earned, for the days of any report: per kind of room how full it was and the average price of a night, and which way of booking (walked in, phone, website) brings the money

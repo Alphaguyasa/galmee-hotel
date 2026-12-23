@@ -15,6 +15,7 @@ import { CheckInForm } from "@/components/hotel/check-in-form";
 import { ChargeFields } from "@/components/hotel/charge-fields";
 import { PayFields } from "@/components/hotel/pay-fields";
 import { DepositPanel } from "@/components/hotel/deposit-panel";
+import { PayTogether } from "@/components/hotel/pay-together";
 import { MoneyForm } from "@/components/hotel/money-form";
 import { ReopenStay } from "@/components/hotel/reopen-stay";
 import { UndoPayment } from "@/components/hotel/undo-payment";
@@ -126,6 +127,14 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
               <span>{birr(siblings.reduce((n, s) => n + Math.round(s.balance * 100), Math.round(totals.balance * 100)) / 100)}</span>
             </li>
           </ul>
+          {open ? (
+            <details className="rounded-md border bg-card">
+              <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{t("togetherTitle")}</summary>
+              <div className="border-t p-4">
+                <PayTogether rooms={[{ id: stay.id, balance: totals.balance }, ...siblings.map((s) => ({ id: s.id, balance: s.balance }))]} />
+              </div>
+            </details>
+          ) : null}
         </section>
       ) : null}
       {open ? (

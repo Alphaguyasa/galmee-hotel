@@ -266,7 +266,9 @@
     "longerFreeUntil": "This room is free until {date}.",
     "longerAdd": "{count, plural, one {One more night} other {# more nights}}, until {date} (+{amount})",
     "longerTaken": "This room is booked for another guest from {date}.",
-    "longerOther": "Look for another free room"
+    "longerOther": "Look for another free room",
+    "togetherTitle": "Pay for all rooms together",
+    "togetherHint": "This room is paid off first, then the others. Each room's bill shows its part."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -314,7 +316,8 @@
     "site_first": "Save the website form above first; it does not have to be public.",
     "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
     "reason_required": "Choose or write a reason.",
-    "pick_rooms": "Tick at least one room, 30 at the most, with 1 to 20 people in each."
+    "pick_rooms": "Tick at least one room, 30 at the most, with 1 to 20 people in each.",
+    "part_paid": "The money for some of the rooms was recorded, but not for all. What is shown now is what is still owed."
   },
   "guests": {
     "title": "Guest register",

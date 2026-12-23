@@ -74,6 +74,13 @@ export const groupBookingSchema = z
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
+export const payTogetherSchema = z.object({
+  parts: z.array(z.object({ stay: uuid, amount: z.number().positive().max(100_000_000) })).min(1).max(31),
+  method: z.enum(["cash", "telebirr", "cbe_birr", "bank", "other"]),
+  reference: optionalText(80),
+  clientRef: uuid,
+});
+
 export const reopenStaySchema = z.object({ stay: uuid, reason: z.string().trim().min(3).max(200) });
 export const reversePaymentSchema = z.object({ stay: uuid, payment: uuid, reason: z.string().trim().min(3).max(200) });
 
