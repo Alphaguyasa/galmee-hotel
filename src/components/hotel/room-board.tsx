@@ -98,11 +98,19 @@ export async function RoomBoard({
           return (
             <div key={room.id} className={cn(GRID, "border-b last:border-b-0")}>
               <div className="sticky left-0 z-20 row-start-1 flex h-12 items-center gap-1.5 border-r bg-card px-2">
-                <span className="size-2 shrink-0 rounded-full border-2 border-warning" aria-hidden />
-                <span className="num font-semibold">{room.number}</span>
                 {room.dirty ? (
-                  <Brush className="size-3.5 text-muted-foreground" role="img" aria-label={t("needsCleaning")} />
-                ) : null}
+                  <Brush className="size-3.5 shrink-0 text-muted-foreground" role="img" aria-label={t("needsCleaning")} />
+                ) : (
+                  <span className="mx-[3px] size-2 shrink-0 rounded-full border-2 border-warning" aria-hidden />
+                )}
+                <Link
+                  href={`/rooms/${room.id}`}
+                  prefetch={false}
+                  aria-label={t("roomPage", { room: room.number })}
+                  className="num inline-flex h-12 min-w-0 flex-1 items-center truncate font-semibold underline decoration-border underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  {room.number}
+                </Link>
               </div>
 
               {room.inService ? (

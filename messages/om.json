@@ -100,7 +100,8 @@
     "breakfast": "Tarree ciree",
     "housekeeping": "Tarree qulqullinaa",
     "deskList": "Kan ba'anii fi galan",
-    "cleanWaiting": "{count, plural, one {Kutaan qulqulluun # bilbila kana irratti neetworkii eegaa jira.} other {Kutaaleen qulqulluun # bilbila kana irratti neetworkii eegaa jiru.}}"
+    "cleanWaiting": "{count, plural, one {Kutaan qulqulluun # bilbila kana irratti neetworkii eegaa jira.} other {Kutaaleen qulqulluun # bilbila kana irratti neetworkii eegaa jiru.}}",
+    "roomPage": "Kutaa {room}: keessummoota isaa"
   },
   "stay": {
     "newTitle": "Turtii haaraa",
@@ -900,5 +901,21 @@
     "guestSignature": "Mallattoo keessummaa fi guyyaa",
     "blank": "harkaan kan guutamu",
     "print": "Kaardii maxxansi"
+  },
+  "roomPage": {
+    "back": "Gara gabatee kutaalee deebi'i",
+    "slept": "Guyyoota {days} darban keessa halkan {nights} itti bulame",
+    "whoOn": "Guyyaa kana kutaa kana eenyutu ture?",
+    "find": "Barbaadi",
+    "onDay": "{date} kutaa kana keessa",
+    "nobodyOn": "Guyyaa sana kutaa kana namni hin turre.",
+    "showAllGuests": "Keessummoota kutaa kanaa hunda agarsiisi",
+    "now": "Amma kutaa keessa",
+    "free": "Amma kutaa kana keessa namni hin jiru.",
+    "coming": "Kan dhufan",
+    "before": "Keessummoota duraanii",
+    "noneBefore": "Keessummaan duraanii hin jiru.",
+    "moved": "achiis gara kutaa biraa darbe",
+    "showEarlier": "Keessummoota duraanii {count} hunda agarsiisi"
   }
 }

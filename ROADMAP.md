@@ -141,5 +141,6 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Take back a payment recorded by mistake, with a reason: the bill, daily cash and reports are right again
 - [x] Who owes the hotel: the number of guests and the total on the guest list, one tap to see them, the biggest first
 - [x] Lists that are never silently cut: the guest list says when it shows only the first hundred, and a company's page and statement cover all its stays
+- [x] A page for each room, one tap from the board: who is in it, who is coming, who had it before, and who had it on a given day; a guest who changed rooms counts in each room only for the nights slept there
 - [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
 - [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database

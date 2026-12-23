@@ -100,7 +100,8 @@
     "breakfast": "የቁርስ ዝርዝር",
     "housekeeping": "የጽዳት ዝርዝር",
     "deskList": "የሚወጡና የሚገቡ",
-    "cleanWaiting": "{count, plural, one {# የጸዳ ክፍል በዚህ ስልክ ላይ ኔትወርክ እየጠበቀ ነው።} other {# የጸዱ ክፍሎች በዚህ ስልክ ላይ ኔትወርክ እየጠበቁ ናቸው።}}"
+    "cleanWaiting": "{count, plural, one {# የጸዳ ክፍል በዚህ ስልክ ላይ ኔትወርክ እየጠበቀ ነው።} other {# የጸዱ ክፍሎች በዚህ ስልክ ላይ ኔትወርክ እየጠበቁ ናቸው።}}",
+    "roomPage": "ክፍል {room}፦ እንግዶቹ"
   },
   "stay": {
     "newTitle": "አዲስ ቆይታ",
@@ -900,5 +901,21 @@
     "guestSignature": "የእንግዳው ፊርማና ቀን",
     "blank": "በእጅ የሚሞላ",
     "print": "ካርዱን አትም"
+  },
+  "roomPage": {
+    "back": "ወደ ክፍሎች ሰሌዳ ተመለስ",
+    "slept": "ባለፉት {days} ቀናት {nights} ሌሊት ታድሯል",
+    "whoOn": "በዚህ ቀን በዚህ ክፍል ማን ነበር?",
+    "find": "ፈልግ",
+    "onDay": "{date} በዚህ ክፍል",
+    "nobodyOn": "በዚያ ቀን በዚህ ክፍል ማንም አልነበረም።",
+    "showAllGuests": "የዚህን ክፍል ሁሉንም እንግዶች አሳይ",
+    "now": "አሁን በክፍሉ ውስጥ",
+    "free": "አሁን በዚህ ክፍል ማንም የለም።",
+    "coming": "የሚመጡ",
+    "before": "የቀድሞ እንግዶች",
+    "noneBefore": "የቀድሞ እንግዳ የለም።",
+    "moved": "ከዚያ ወደ ሌላ ክፍል ተዛውሯል",
+    "showEarlier": "ሁሉንም {count} የቀድሞ እንግዶች አሳይ"
   }
 }

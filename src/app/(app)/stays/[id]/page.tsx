@@ -69,9 +69,9 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="grid max-w-xl gap-4">
       <header className="grid gap-1">
-        <p className="text-sm text-muted-foreground">
+        <Link href={`/rooms/${stay.roomId}`} prefetch={false} className="inline-flex min-h-11 w-fit items-center text-sm text-primary underline underline-offset-4">
           {t("roomLine", { number: stay.roomNumber, type: stay.roomTypeName })}
-        </p>
+        </Link>
         <h1 className="text-[1.5625rem] leading-tight font-bold">{stay.guestName}</h1>
         <p className="num">
           {formatEthiopianDate(stay.checkIn, locale)} → {formatEthiopianDate(stay.checkOut, locale)}

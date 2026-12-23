@@ -100,7 +100,8 @@
     "breakfast": "Breakfast list",
     "housekeeping": "Housekeeping sheet",
     "deskList": "Leaving and arriving",
-    "cleanWaiting": "{count, plural, one {# clean room is waiting on this phone for the network.} other {# clean rooms are waiting on this phone for the network.}}"
+    "cleanWaiting": "{count, plural, one {# clean room is waiting on this phone for the network.} other {# clean rooms are waiting on this phone for the network.}}",
+    "roomPage": "Room {room}: its guests"
   },
   "stay": {
     "newTitle": "New stay",
@@ -900,5 +901,21 @@
     "guestSignature": "Guest's signature and date",
     "blank": "to be filled in by hand",
     "print": "Print the card"
+  },
+  "roomPage": {
+    "back": "Back to the room board",
+    "slept": "{nights, plural, one {# night} other {# nights}} slept in the last {days} days",
+    "whoOn": "Who had this room on this day?",
+    "find": "Find",
+    "onDay": "In this room on {date}",
+    "nobodyOn": "Nobody had this room that day.",
+    "showAllGuests": "Show all guests of this room",
+    "now": "In the room now",
+    "free": "Nobody is in this room now.",
+    "coming": "Coming",
+    "before": "Earlier guests",
+    "noneBefore": "No earlier guests.",
+    "moved": "then moved to another room",
+    "showEarlier": "Show all {count} earlier guests"
   }
 }
