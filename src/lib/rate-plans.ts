@@ -1,3 +1,5 @@
+import { typedNumber } from "@/lib/galmee/typed-number";
+
 export type RatePlanRow = {
   id: string;
   room_type_id: string;
@@ -105,8 +107,8 @@ export function stayRate(x: {
   chosenPlanId: string;
   override: string;
 }): StayRate {
-  const typed = x.override.trim().replace(/,/g, "");
-  if (typed !== "" && /^\d+(\.\d{1,2})?$/.test(typed)) return { kind: "override", rate: Number(typed) };
+  const typed = typedNumber(x.override);
+  if (typed !== null) return { kind: "override", rate: typed };
   const plans = x.groups.find((g) => g.typeId === x.typeId)?.plans ?? [];
   if (x.chosenPlanId) {
     const p = plans.find((q) => q.id === x.chosenPlanId && q.active);
