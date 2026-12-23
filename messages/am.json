@@ -260,7 +260,13 @@
     "reopened": "መውጫው ተሰርዟል፦ {reason}",
     "reopenedDebt": "በዱቤ የቀረው {amount} ተነስቷል",
     "payAll": "ያለበት በሙሉ፦ {amount}",
-    "usualCharges": "የተለመዱ ተጨማሪዎች"
+    "usualCharges": "የተለመዱ ተጨማሪዎች",
+    "longerTitle": "ቆይታ ማራዘም",
+    "longerFree": "ከዚህ ቆይታ በኋላ ይህን ክፍል ያስያዘ የለም።",
+    "longerFreeUntil": "ይህ ክፍል እስከ {date} ነፃ ነው።",
+    "longerAdd": "{count, plural, one {አንድ ተጨማሪ ሌሊት} other {# ተጨማሪ ሌሊቶች}}፣ እስከ {date} (+{amount})",
+    "longerTaken": "ይህ ክፍል ከ{date} ጀምሮ ለሌላ እንግዳ ተይዟል።",
+    "longerOther": "ሌላ ነፃ ክፍል ፈልግ"
   },
   "errors": {
     "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",

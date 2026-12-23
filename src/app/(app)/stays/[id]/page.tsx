@@ -27,12 +27,13 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatClock } from "@/lib/clock";
 import { formatBirr } from "@/lib/money";
-import { addisToday } from "@/lib/room-board";
+import { addDays, addisToday } from "@/lib/room-board";
+import { oneMoreNight } from "@/lib/stay-longer";
 import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
-import { getRegisterSuggestions, getStay, listRooms, listSiblingStays, listUsualCharges } from "@/server/dal/hotel";
+import { getRegisterSuggestions, getStay, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -61,6 +62,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const open = stay.status === "reserved" || stay.status === "in_house";
   const rooms = await listRooms();
   const changes = await listStayChanges(id, rooms);
+  const longer = changes.enabled && stay.status === "in_house" ? oneMoreNight(stay.checkOut, today, await nextArrivalInRoom(stay)) : null;
   const reopens = await listStayReopens(id);
   // Only on the day of the check-out; later the nights cannot be told apart any more. The database checks the same.
   const canReopen = canManage && reopens !== null && stay.status === "checked_out" && stay.checkedOutAt !== null && addisToday(new Date(stay.checkedOutAt)) === today;
@@ -130,6 +132,34 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
         <Link href={`/stays/new?with=${stay.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
           {t("anotherRoom")}
         </Link>
+      ) : null}
+
+      {longer ? (
+        <section className="grid gap-2 rounded-md border bg-card p-3" aria-labelledby="longer">
+          <h2 id="longer" className="font-semibold">{t("longerTitle")}</h2>
+          {longer.possible ? (
+            <>
+              <p className="text-sm text-muted-foreground">{longer.freeUntil ? t("longerFreeUntil", { date: day(longer.freeUntil) }) : t("longerFree")}</p>
+              <ActionForm
+                key={stay.checkOut}
+                action={changeStayAction}
+                variant="outline"
+                submitLabel={t("longerAdd", { count: longer.nights, date: day(longer.until), amount: birr((Math.round(stay.nightlyRate * 100) * longer.nights) / 100) })}
+              >
+                <input type="hidden" name="stay" value={stay.id} />
+                <input type="hidden" name="checkOut" value={longer.until} />
+                <input type="hidden" name="room" value={stay.roomId} />
+              </ActionForm>
+            </>
+          ) : (
+            <>
+              <p className="text-sm">{t("longerTaken", { date: day(longer.takenFrom) })}</p>
+              <Link href={`/rooms/free?checkIn=${stay.checkOut > today ? stay.checkOut : today}&checkOut=${addDays(stay.checkOut > today ? stay.checkOut : today, 1)}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 whitespace-normal")}>
+                {t("longerOther")}
+              </Link>
+            </>
+          )}
+        </section>
       ) : null}
 
       {changes.enabled && open ? (

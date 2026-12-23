@@ -145,6 +145,11 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
 - [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database
 
+- [x] Which rooms are free, from one day to another: a page from the board with the free rooms of each kind, what they cost in all, how many nights are possible when none is free for the whole stay, a booking in one tap, and the offer as a text to send to the guest
+- [x] One more night in one tap for a guest in the house, with the price; when the room is promised to someone else the page says from when, and shows other free rooms
+- [x] Payments: all that is owed in one tap, and the change to give back for cash
+- [x] The extras a hotel charges again and again (water, laundry) fill the charge form in one tap, at the newest price
+
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the stays on the room board, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut

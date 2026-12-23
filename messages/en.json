@@ -260,7 +260,13 @@
     "reopened": "Check-out undone: {reason}",
     "reopenedDebt": "{amount} left on credit was taken off again",
     "payAll": "All that is owed: {amount}",
-    "usualCharges": "Usual extras"
+    "usualCharges": "Usual extras",
+    "longerTitle": "Stay longer",
+    "longerFree": "Nobody is booked in this room after this stay.",
+    "longerFreeUntil": "This room is free until {date}.",
+    "longerAdd": "{count, plural, one {One more night} other {# more nights}}, until {date} (+{amount})",
+    "longerTaken": "This room is booked for another guest from {date}.",
+    "longerOther": "Look for another free room"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

@@ -58,7 +58,7 @@ export function ActionForm({
           {doneLabel}
         </p>
       ) : null}
-      <Button type="submit" size="lg" variant={variant} disabled={pending} aria-busy={pending}>
+      <Button type="submit" size="lg" variant={variant} disabled={pending} aria-busy={pending} className="h-auto min-h-12 whitespace-normal">
         {submitLabel}
       </Button>
     </form>

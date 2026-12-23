@@ -260,7 +260,13 @@
     "reopened": "Ba'umsi haqameera: {reason}",
     "reopenedDebt": "Liqiin hafe {amount} ka'eera",
     "payAll": "Kan irra jiru hunda: {amount}",
-    "usualCharges": "Dabalata baratamaa"
+    "usualCharges": "Dabalata baratamaa",
+    "longerTitle": "Turtii dheeressuu",
+    "longerFree": "Turtii kanaan booda namni kutaa kana qabsiise hin jiru.",
+    "longerFreeUntil": "Kutaan kun hanga {date} duwwaadha.",
+    "longerAdd": "{count, plural, one {Halkan tokko dabalataan} other {Halkan # dabalataan}}, hanga {date} (+{amount})",
+    "longerTaken": "Kutaan kun {date} irraa eegalee keessummaa biraaf qabameera.",
+    "longerOther": "Kutaa duwwaa biraa barbaadi"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",

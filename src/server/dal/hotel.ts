@@ -295,6 +295,22 @@ export const getRegisterSuggestions = cache(async (): Promise<RegisterSuggestion
 });
 
 
+/** The first later booking of the same room: until then the guest can stay on. */
+export async function nextArrivalInRoom(stay: Pick<StayDetailDTO, "id" | "roomId" | "checkOut">): Promise<string | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_stays")
+    .select("check_in")
+    .eq("room_id", stay.roomId)
+    .neq("id", stay.id)
+    .in("status", ["reserved", "in_house"])
+    .gte("check_in", stay.checkOut)
+    .order("check_in")
+    .limit(1);
+  if (error) throw new Error("stays_unavailable");
+  return data?.[0]?.check_in ?? null;
+}
+
 /** The extras charged most often lately, for one-tap buttons. A convenience: when it cannot be read there are no buttons. */
 export async function listUsualCharges(): Promise<UsualCharge[]> {
   const supabase = await createClient();
