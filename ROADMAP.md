@@ -171,3 +171,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 ## M-office: papers for the accountant
 
 - [x] The days of any report as an Excel file for the accountant: rooms sold and money taken in by day and way of paying, every payment with its transaction number (payments taken back as minus), and what each kind of room earned
+- [x] A proforma for an office or an NGO: started from the free rooms with their prices, or empty; own lines such as a hall or lunch, VAT left out, added or already in the price, how long it is valid, the TIN and conditions remembered; on A4 in any of the three languages, as PDF or as text

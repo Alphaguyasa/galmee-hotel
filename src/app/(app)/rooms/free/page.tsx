@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, BedDouble } from "lucide-react";
+import { ArrowLeft, BedDouble, FileText } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { DateField } from "@/components/hotel/fields";
@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { askedDays, offers } from "@/lib/free-rooms";
+import { proformaStrings } from "@/lib/galmee/proforma";
 import { formatBirr } from "@/lib/money";
 import { addDays, addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
@@ -107,6 +108,10 @@ export default async function FreeRoomsPage({ searchParams }: { searchParams: Pr
           {t("several")}
         </Link>
       ) : null}
+      <Link href={`/proforma?checkIn=${checkIn}&checkOut=${checkOut}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+        <FileText aria-hidden />
+        {proformaStrings(locale).title}
+      </Link>
       {free.length > 0 ? (
         <div className="grid gap-1">
           <ShareTextButton lang={locale} label={t("share")} text={quote} />
