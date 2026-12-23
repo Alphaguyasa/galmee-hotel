@@ -268,7 +268,8 @@
     "longerTaken": "Kutaan kun {date} irraa eegalee keessummaa biraaf qabameera.",
     "longerOther": "Kutaa duwwaa biraa barbaadi",
     "togetherTitle": "Kutaalee hundaaf walitti kaffali",
-    "togetherHint": "Dura kutaan kun, itti aansuun kaan kaffalamu. Herrega kutaa hundaa irratti qoodni isaa ni mul'ata."
+    "togetherHint": "Dura kutaan kun, itti aansuun kaan kaffalamu. Herrega kutaa hundaa irratti qoodni isaa ni mul'ata.",
+    "groupBill": "Kutaalee hundaaf herrega tokko"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -1030,5 +1031,11 @@
     "sendTitle": "Wi-Fi fi odeeffannoo manaa ergi",
     "sms": "SMS'n ergi",
     "share": "Qoodi"
+  },
+  "groupBill": {
+    "title": "Herrega kutaalee hundaa",
+    "soFar": "Keessummoota ammallee hoteela jiraniif halkanoota hanga har'aatti qofatu herrega kana keessa jira.",
+    "print": "Maxxansi",
+    "share": "Herrega qoodi"
   }
 }

@@ -268,7 +268,8 @@
     "longerTaken": "This room is booked for another guest from {date}.",
     "longerOther": "Look for another free room",
     "togetherTitle": "Pay for all rooms together",
-    "togetherHint": "This room is paid off first, then the others. Each room's bill shows its part."
+    "togetherHint": "This room is paid off first, then the others. Each room's bill shows its part.",
+    "groupBill": "One bill for all rooms"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -1030,5 +1031,11 @@
     "sendTitle": "Send Wi-Fi and house details",
     "sms": "Send by SMS",
     "share": "Share"
+  },
+  "groupBill": {
+    "title": "Bill for all rooms",
+    "soFar": "For guests still in the house, the nights up to today are on this bill.",
+    "print": "Print",
+    "share": "Share the bill"
   }
 }

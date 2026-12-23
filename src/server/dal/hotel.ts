@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EarningStay } from "@/lib/room-earnings";
+import type { RoomBill } from "@/lib/group-bill";
 import { usualCharges, type UsualCharge } from "@/lib/usual-charges";
 import { stayPayments, type StayPayment, type StayPaymentRow } from "@/lib/stay-payments";
 import { cache } from "react";
@@ -177,6 +178,56 @@ export async function listSiblingStays(stay: Pick<StayDetailDTO, "id" | "custome
       const { data: totals, error: failed } = await supabase.rpc("ht_stay_totals", { p_stay: s.id });
       if (failed || !totals?.[0]) throw new Error("stay_unavailable");
       return { id: s.id, roomNumber: s.ht_rooms?.number ?? "", checkIn: s.check_in, checkOut: s.check_out, status: s.status, balance: Number(totals[0].balance) };
+    }),
+  );
+}
+
+/** For a closed stay: did the guest have another room on the same days? Then the bill for all of them is offered. */
+export async function hadOtherRooms(stay: Pick<StayDetailDTO, "id" | "customerId" | "checkIn" | "checkOut">): Promise<boolean> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("ht_stays")
+    .select("id")
+    .eq("customer_id", stay.customerId)
+    .neq("id", stay.id)
+    .in("status", ["reserved", "in_house", "checked_out"])
+    .lt("check_in", stay.checkOut)
+    .gt("check_out", stay.checkIn)
+    .limit(1);
+  return (data ?? []).length > 0;
+}
+
+/** The bills of every room this guest has at the same time, this one and closed ones included. */
+export async function listRoomBills(stay: Pick<StayDetailDTO, "customerId" | "checkIn" | "checkOut">): Promise<RoomBill[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_stays")
+    .select("id, check_in, check_out, nightly_rate, ht_rooms(number, ht_room_types(name))")
+    .eq("customer_id", stay.customerId)
+    .in("status", ["reserved", "in_house", "checked_out"])
+    .lt("check_in", stay.checkOut)
+    .gt("check_out", stay.checkIn)
+    .order("check_in")
+    .limit(60);
+  if (error) throw new Error("stay_unavailable");
+  return Promise.all(
+    data.map(async (s) => {
+      const { data: totals, error: failed } = await supabase.rpc("ht_stay_totals", { p_stay: s.id });
+      const x = totals?.[0];
+      if (failed || !x) throw new Error("stay_unavailable");
+      return {
+        id: s.id,
+        roomNumber: s.ht_rooms?.number ?? "",
+        roomTypeName: s.ht_rooms?.ht_room_types?.name ?? "",
+        checkIn: s.check_in,
+        checkOut: s.check_out,
+        nights: x.nights,
+        nightlyRate: Number(s.nightly_rate),
+        room: Number(x.room_total),
+        charges: Number(x.charges_total),
+        paid: Number(x.paid_total),
+        balance: Number(x.balance),
+      };
     }),
   );
 }

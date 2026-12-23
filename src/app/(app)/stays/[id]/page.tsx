@@ -37,7 +37,7 @@ import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { getHouse } from "@/server/dal/house";
 import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
-import { getRegisterSuggestions, getSiteSettings, getStay, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
+import { getRegisterSuggestions, getSiteSettings, getStay, hadOtherRooms, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -140,6 +140,11 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
             </details>
           ) : null}
         </section>
+      ) : null}
+      {siblings.length > 0 || (stay.status === "checked_out" && (await hadOtherRooms(stay))) ? (
+        <Link href={`/stays/${stay.id}/together`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+          {t("groupBill")}
+        </Link>
       ) : null}
       {open ? (
         <Link href={`/stays/new?with=${stay.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
