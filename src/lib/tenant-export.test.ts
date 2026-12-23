@@ -94,7 +94,7 @@ describe("tenantExportSheets", () => {
     const charges = sheet("Extra charges");
     expect(charges[1]).toEqual(["ch1", "s1", "101", "Tola B.", "2026-11-03T18:00:00Z", "Food", "Dinner", 200, null, "Hana M.", "q1"]);
     expect(charges[2].slice(7, 10)).toEqual([-50, "ch1", "Abebe D."]);
-    expect(sheet("Stay payments")[1]).toEqual(["sp1", "s1", "101", "Tola B.", "2026-11-05T06:20:00Z", 1950, "Telebirr", "Abebe D.", "pay1", "q2"]);
+    expect(sheet("Stay payments")[1]).toEqual(["sp1", "s1", "101", "Tola B.", "2026-11-05T06:20:00Z", 1950, "Telebirr", "Abebe D.", "pay1", "q2", null, null]);
     expect(sheet("Payments")[1].slice(2, 7)).toEqual(["Tola B.", "c1", 1950, "Telebirr", "Abebe D."]);
   });
 

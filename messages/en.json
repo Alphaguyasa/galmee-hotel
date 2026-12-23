@@ -246,7 +246,17 @@
     "siblingRoom": "Room {number}",
     "siblingsTotal": "All {count} rooms together",
     "anotherRoom": "Another room for this guest",
-    "anotherRoomHint": "Same guest as room {number}. Each room has its own bill; the stay page adds them up."
+    "anotherRoomHint": "Same guest as room {number}. Each room has its own bill; the stay page adds them up.",
+    "reopenTitle": "Checked out by mistake?",
+    "reopenHint": "The guest is in the room again and the bill is open. What was paid stays. If something was left on credit, it is taken off again. Only today, and only while the room is free.",
+    "reopenSave": "Undo the check-out",
+    "reopenReasons": {
+      "wrongRoom": "The wrong guest was checked out",
+      "staysOn": "The guest stays on",
+      "other": "Another reason"
+    },
+    "reopened": "Check-out undone: {reason}",
+    "reopenedDebt": "{amount} left on credit was taken off again"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -318,7 +328,15 @@
     "editTitle": "Correct name or phone",
     "editSave": "Save",
     "editDone": "Saved.",
-    "editHint": "The new name also shows on this guest's earlier stays and receipts."
+    "editHint": "The new name also shows on this guest's earlier stays and receipts.",
+    "owing": "{count, plural, =0 {Nobody owes} one {# guest owes} other {# guests owe}}",
+    "showOwing": "See who owes",
+    "showEveryone": "Show everyone",
+    "nobodyOwes": "Nobody owes anything.",
+    "firstOnly": "These are the first {count} by name.",
+    "showAll": "Show everyone",
+    "allStays": "Show all {count} stays",
+    "lineReopened": "Check-out undone"
   },
   "requests": {
     "title": "Booking requests",
@@ -571,7 +589,9 @@
       "refTable": "Linked record type",
       "refId": "Linked record ID",
       "type": "Type",
-      "due": "Due date"
+      "due": "Due date",
+      "reversesPayment": "Takes back payment ID",
+      "reason": "Reason"
     },
     "about": {
       "field": "Item",
@@ -685,7 +705,8 @@
     "settled": "Nothing is owed for this period.",
     "nowOwes": "Owed today, including later entries: {amount}",
     "signHotel": "For the hotel",
-    "signGuest": "Received by"
+    "signGuest": "Received by",
+    "reopened": "Check-out undone, bill open again"
   },
   "breakfast": {
     "title": "Breakfast list",

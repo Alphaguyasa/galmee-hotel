@@ -9,3 +9,4 @@ export function stayPayments(rows: readonly StayPaymentRow[]): StayPayment[] {
 }
 
 export const UNDO_REASONS = ["wrongRoom", "wrongAmount", "twice", "other"] as const;
+export const REOPEN_REASONS = ["wrongRoom", "staysOn", "other"] as const;

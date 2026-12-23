@@ -3,13 +3,15 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as hotel from "@/server/dal/hotel";
+import { reopenStay } from "@/server/dal/stay-reopens";
 import { changeStay } from "@/server/dal/stay-changes";
 import { getUserId } from "@/server/dal/session";
 import {
   changeStaySchema,
   checkOutSchema,
   formToObject,
-  newStaySchema, reversePaymentSchema,
+  newStaySchema, reopenStaySchema,
+  reversePaymentSchema,
   uuidParam,
 } from "@/server/validation";
 
@@ -55,6 +57,17 @@ export async function reversePaymentAction(_prev: ActionState, formData: FormDat
   const result = await hotel.reversePayment(parsed.data.payment, parsed.data.reason);
   if (!result.ok) return { error: result.error };
   refresh(parsed.data.stay);
+  return { done: true };
+}
+
+/** A check-out by mistake is undone: the guest is in the house again. Owner and managers; the database checks the same. */
+export async function reopenStayAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const parsed = reopenStaySchema.safeParse(formToObject(formData, ["stay", "reason"]));
+  if (!parsed.success) return { error: "reason_required" };
+  const result = await reopenStay(parsed.data.stay, parsed.data.reason);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
   return { done: true };
 }
 

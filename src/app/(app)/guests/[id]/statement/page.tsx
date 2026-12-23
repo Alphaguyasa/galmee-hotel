@@ -12,6 +12,8 @@ import { addisToday } from "@/lib/room-board";
 import { statementPeriod } from "@/lib/statement";
 import { cn } from "@/lib/utils";
 import { getGuest, getStatement } from "@/server/dal/hotel";
+import { countsForCustomer } from "@/lib/galmee/repayment-void";
+import { getStatementMarks } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 import { registerDaySchema, uuidParam } from "@/server/validation";
 
@@ -34,9 +36,11 @@ export default async function StatementPage({
   let to = pick(query.to);
   if (from && to && to < from) [from, to] = [to, from];
 
+  // The guest is not given a payment written down by mistake together with the line that takes it back.
+  const marks = await getStatementMarks(id);
   const [guest, statement, { tenant }, t, locale] = await Promise.all([
     getGuest(id),
-    getStatement(id),
+    getStatement(id, (line) => !countsForCustomer(marks?.get(line))),
     getSession(),
     getTranslations("statement"),
     getLocale() as Promise<Locale>,
@@ -155,7 +159,9 @@ export default async function StatementPage({
                     <tr key={i} className="border-b border-border align-top break-inside-avoid">
                       <td className="num p-1.5 whitespace-nowrap">{eth(addisDay(l.at))}</td>
                       <td className="min-w-[11rem] p-1.5">
-                        {l.type === "repayment"
+                        {l.reopened
+                          ? t("reopened")
+                          : l.type === "repayment"
                           ? t("payment")
                           : stay
                             ? t("stayLine", { room: stay.roomNumber, from: eth(stay.checkIn), to: eth(stay.checkOut) })

@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import type { ActionState } from "@/actions/stays";
+import { cleanReason, type VoidResult } from "@/lib/galmee/repayment-void";
+import { voidRepayment } from "@/server/dal/repayment-voids";
 import * as hotel from "@/server/dal/hotel";
 import { MAX_IMPORT_CHARS, planImport } from "@/lib/guest-import";
 import { getSession, getUserId } from "@/server/dal/session";
@@ -18,6 +21,19 @@ export async function payBalanceAction(_prev: ActionState, formData: FormData): 
   revalidatePath(`/guests/${parsed.data.customer}`);
   revalidatePath("/guests");
   return { done: true };
+}
+
+/** Takes back a payment on a balance written down by mistake. Owner and managers; the database checks the same. */
+export async function takeRepaymentBack(paymentId: string, reason: string): Promise<VoidResult> {
+  const { profile } = await getSession();
+  if (profile.role !== "owner" && profile.role !== "manager") return { ok: false, problem: "notAllowed" };
+  const id = z.uuid().safeParse(paymentId);
+  const why = cleanReason(reason);
+  if (!id.success) return { ok: false, problem: "notFound" };
+  if (!why) return { ok: false, problem: "reason" };
+  const result = await voidRepayment(id.data, why);
+  if (result.ok) revalidatePath("/", "layout");
+  return result;
 }
 
 /** Corrects a guest's name or phone (owner and managers; the database allows nobody else). */

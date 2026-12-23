@@ -246,7 +246,17 @@
     "siblingRoom": "Kutaa {number}",
     "siblingsTotal": "Kutaalee {count} walitti",
     "anotherRoom": "Kutaa dabalataa keessummaa kanaaf",
-    "anotherRoomHint": "Keessummaa kutaa {number} ti. Kutaan hundi herrega ofii qaba; fuulli turtii walitti ida'a."
+    "anotherRoomHint": "Keessummaa kutaa {number} ti. Kutaan hundi herrega ofii qaba; fuulli turtii walitti ida'a.",
+    "reopenTitle": "Dogoggoraan ba'ee?",
+    "reopenHint": "Keessummaan deebi'ee kutaa keessa jira, herregnis ni banama. Wanti kaffalame akkuma jirutti hafa. Liqiin hafe yoo jiraate ni ka'a. Har'a qofa, yoo kutaan duwwaa ta'e qofa.",
+    "reopenSave": "Ba'umsa haqi",
+    "reopenReasons": {
+      "wrongRoom": "Keessummaa dogoggoraa ba'e",
+      "staysOn": "Keessummaan ni tura",
+      "other": "Sababa biraa"
+    },
+    "reopened": "Ba'umsi haqameera: {reason}",
+    "reopenedDebt": "Liqiin hafe {amount} ka'eera"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -318,7 +328,15 @@
     "editTitle": "Maqaa yookaan bilbila sirreessi",
     "editSave": "Olkaa'i",
     "editDone": "Olkaa'ameera.",
-    "editHint": "Maqaan haaraan turtii duraanii fi nagahee keessummaa kanaa irrattis ni mul'ata."
+    "editHint": "Maqaan haaraan turtii duraanii fi nagahee keessummaa kanaa irrattis ni mul'ata.",
+    "owing": "{count, plural, =0 {Kan liqii qabu hin jiru} one {Keessummaan # liqii qaba} other {Keessummoota # liqii qabu}}",
+    "showOwing": "Warra liqii qaban ilaali",
+    "showEveryone": "Hunda agarsiisi",
+    "nobodyOwes": "Keessummaan liqii qabu hin jiru.",
+    "firstOnly": "Kun maqaan warra jalqabaa {count}.",
+    "showAll": "Hunda agarsiisi",
+    "allStays": "Turtiiwwan {count} hunda agarsiisi",
+    "lineReopened": "Ba'umsi haqameera"
   },
   "requests": {
     "title": "Gaaffilee qabiinsaa",
@@ -571,7 +589,9 @@
       "refTable": "Gosa galmee walqabatu",
       "refId": "Eenyummaa galmee walqabatu",
       "type": "Gosa",
-      "due": "Guyyaa kaffalamu"
+      "due": "Guyyaa kaffalamu",
+      "reversesPayment": "Eenyummaa kaffaltii deebisu",
+      "reason": "Sababa"
     },
     "about": {
       "field": "Wanta",
@@ -685,7 +705,8 @@
     "settled": "Yeroo kanaaf idaan hin jiru.",
     "nowOwes": "Kan booda galmeeffaman dabalatee har'a idaa: {amount}",
     "signHotel": "Hoteelaaf",
-    "signGuest": "Kan fudhate"
+    "signGuest": "Kan fudhate",
+    "reopened": "Ba'umsi haqameera, herregni deebi'ee banameera"
   },
   "breakfast": {
     "title": "Tarree ciree",

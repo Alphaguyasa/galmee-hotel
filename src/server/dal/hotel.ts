@@ -115,25 +115,22 @@ export type StayDetailDTO = {
   charges: { id: string; kind: string; description: string | null; amount: number; reversible: boolean; createdAt: string }[];
   payments: StayPayment[];
   /** Whether a payment recorded by mistake can be taken back on this database. */
-  canUndoPayments: boolean;
+  checkedOutAt: string | null;
   customerId: string;
 };
 
 /** Payments of a stay with how they were paid. The columns for taking one back may not be on this database yet. */
-async function readStayPayments(stay: string): Promise<{ rows: StayPaymentRow[]; canUndo: boolean }> {
-  const db = (await createClient()) as unknown as SupabaseClient;
-  const read = (columns: string) => db.from("ht_stay_payments").select(`id, amount, created_at, ${columns}payments(method, reference)`).eq("stay_id", stay).order("created_at");
-  const full = await read("reverses_id, reason, ");
-  const canUndo = !full.error;
-  const { data, error } = full.error?.code === "42703" ? await read("") : full;
+async function readStayPayments(stay: string): Promise<StayPaymentRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_stay_payments")
+    .select("id, amount, created_at, reverses_id, reason, payments(method, reference)")
+    .eq("stay_id", stay)
+    .order("created_at");
   if (error) throw new Error("stay_unavailable");
-  type Row = { id: string; amount: number | string; created_at: string; reverses_id?: string | null; reason?: string | null; payments: { method: string; reference: string | null } | null };
-  return {
-    canUndo,
-    rows: (data as unknown as Row[]).map((p) => ({
-      id: p.id, amount: Number(p.amount), createdAt: p.created_at, method: p.payments?.method ?? null, reference: p.payments?.reference ?? null, reversesId: p.reverses_id ?? null, reason: p.reason ?? null,
-    })),
-  };
+  return data.map((p) => ({
+    id: p.id, amount: Number(p.amount), createdAt: p.created_at, method: p.payments?.method ?? null, reference: p.payments?.reference ?? null, reversesId: p.reverses_id, reason: p.reason,
+  }));
 }
 
 /** Owner and managers: takes back a payment recorded by mistake while the stay is open. */
@@ -173,7 +170,7 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
   const { data: s, error } = await supabase
     .from("ht_stays")
     .select(
-      "id, room_id, customer_id, check_in, check_out, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
+      "id, room_id, customer_id, check_in, check_out, checked_out_at, status, nightly_rate, adults, children, id_type, id_number, nationality, id_photo_path, source, customers(name, phone), ht_rooms(number, ht_room_types(name))",
     )
     .eq("id", id)
     .maybeSingle();
@@ -223,8 +220,8 @@ export const getStay = cache(async (id: string): Promise<StayDetailDTO | null> =
       reversible: Number(c.amount) > 0 && !c.reverses_id && !reversed.has(c.id),
       createdAt: c.created_at,
     })),
-    payments: stayPayments(payments.rows),
-    canUndoPayments: payments.canUndo,
+    payments: stayPayments(payments),
+    checkedOutAt: s.checked_out_at,
     customerId: s.customer_id,
   };
 });
@@ -490,17 +487,30 @@ export async function setRoomInService(room: string, inService: boolean): Promis
 
 export type GuestRowDTO = { id: string; name: string; phone: string | null; balance: number };
 
-export async function searchGuests(q: string): Promise<GuestRowDTO[]> {
+const GUESTS_SHOWN = 100;
+
+/** Guests by name, the first hundred unless `all`; `owing` gives those who owe instead, the biggest first, never cut. */
+export async function searchGuests(q: string, { owing = false, all = false } = {}): Promise<{ guests: GuestRowDTO[]; more: boolean }> {
   const supabase = await createClient();
-  let query = supabase.from("customer_balances").select("customer_id, name, phone, balance").order("name").limit(100);
   // Commas and parentheses separate PostgREST filters, so they never reach the or() string.
   const term = q.replace(/[,()*%\\:"]/g, " ").trim();
-  if (term) query = query.or(`name.ilike.*${term}*,phone.ilike.*${term}*`);
-  const { data, error } = await query;
-  if (error) throw new Error("guests_unavailable");
-  return (data ?? []).flatMap((g) =>
-    g.customer_id ? [{ id: g.customer_id, name: g.name ?? "", phone: g.phone, balance: Number(g.balance ?? 0) }] : [],
-  );
+  const { rows, capped } = await readPages((from, to) => {
+    let query = supabase.from("customer_balances").select("customer_id, name, phone, balance");
+    if (term) query = query.or(`name.ilike.*${term}*,phone.ilike.*${term}*`);
+    if (owing) query = query.gt("balance", 0).order("balance", { ascending: false });
+    return query.order("name").order("customer_id").range(from, to);
+  }, owing || all ? 20_000 : GUESTS_SHOWN);
+  return {
+    guests: rows.flatMap((g) => (g.customer_id ? [{ id: g.customer_id, name: g.name ?? "", phone: g.phone, balance: Number(g.balance ?? 0) }] : [])),
+    more: capped,
+  };
+}
+
+/** How many guests owe the hotel and how much together. */
+export async function getOwedTotal(): Promise<{ guests: number; amount: number }> {
+  const supabase = await createClient();
+  const { rows } = await readPages((from, to) => supabase.from("customer_balances").select("customer_id, balance").gt("balance", 0).order("customer_id").range(from, to), 20_000);
+  return { guests: rows.length, amount: rows.reduce((n, r) => n + Math.round(Number(r.balance ?? 0) * 100), 0) / 100 };
 }
 
 export async function updateGuest(input: { customer: string; name: string; phone?: string }): Promise<MutationResult> {
@@ -523,21 +533,27 @@ export async function getGuest(id: string): Promise<GuestDetailDTO | null> {
   const supabase = await createClient();
   const [guest, stays] = await Promise.all([
     supabase.from("customer_balances").select("customer_id, name, phone, balance").eq("customer_id", id).maybeSingle(),
-    supabase
-      .from("ht_stays")
-      .select("id, check_in, check_out, status, id_type, id_number, id_photo_path, ht_rooms(number)")
-      .eq("customer_id", id)
-      .order("check_in", { ascending: false })
-      .limit(100),
+    // A company that sends its people here has far more stays than one page.
+    readPages(
+      (from, to) =>
+        supabase
+          .from("ht_stays")
+          .select("id, check_in, check_out, status, id_type, id_number, id_photo_path, ht_rooms(number)")
+          .eq("customer_id", id)
+          .order("check_in", { ascending: false })
+          .order("id")
+          .range(from, to),
+      20_000,
+    ),
   ]);
-  if (guest.error || stays.error) throw new Error("guest_unavailable");
+  if (guest.error) throw new Error("guest_unavailable");
   if (!guest.data?.customer_id) return null;
   return {
     id: guest.data.customer_id,
     name: guest.data.name ?? "",
     phone: guest.data.phone,
     balance: Number(guest.data.balance ?? 0),
-    stays: (stays.data ?? []).map((s) => ({
+    stays: stays.rows.map((s) => ({
       id: s.id,
       roomNumber: s.ht_rooms?.number ?? "",
       checkIn: s.check_in,
@@ -808,21 +824,24 @@ export async function logRegisterPrint(day: string): Promise<MutationResult> {
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 
-/** A guest's or company's credit statement: every debt and repayment, oldest first, with the running balance. */
-export async function getStatement(customerId: string): Promise<{ lines: StatementLineDTO[]; balance: number }> {
+/**
+ * A guest's or company's credit statement: every debt and repayment, oldest first, with the running balance. The lines in
+ * `without` are left out: a payment written down by mistake and the line that takes it back, on what the guest is given.
+ */
+export async function getStatement(customerId: string, without?: (line: string) => boolean): Promise<{ lines: StatementLineDTO[]; balance: number }> {
   const supabase = await createClient();
   const { rows } = await readPages(
     (from, to) =>
       supabase
         .from("credit_ledger")
-        .select("type, amount, created_at, ref_table, ref_id")
+        .select("id, type, amount, created_at, ref_table, ref_id")
         .eq("customer_id", customerId)
         .order("created_at", { ascending: true })
         .order("id")
         .range(from, to),
     20_000,
   );
-  return statementLines(rows);
+  return statementLines(without ? rows.filter((r) => !without(r.id)) : rows);
 }
 
 /** Records a payment against what a guest owes on credit (core record_repayment), never more than the balance. */

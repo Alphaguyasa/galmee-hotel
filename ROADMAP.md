@@ -138,4 +138,8 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Mark a room clean without network: it waits on the phone and leaves the list at once
 - [x] An unpaid hotel is read-only: payments, charges and check-in say why, and what waited offline is kept and sent once it is paid
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
-- [ ] Take back a payment recorded by mistake, with a reason: the bill, daily cash and reports are right again. The screens are ready and appear once the change is in the database
+- [x] Take back a payment recorded by mistake, with a reason: the bill, daily cash and reports are right again
+- [x] Who owes the hotel: the number of guests and the total on the guest list, one tap to see them, the biggest first
+- [x] Lists that are never silently cut: the guest list says when it shows only the first hundred, and a company's page and statement cover all its stays
+- [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
+- [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database

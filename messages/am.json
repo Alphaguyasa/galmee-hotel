@@ -246,7 +246,17 @@
     "siblingRoom": "ክፍል {number}",
     "siblingsTotal": "{count}ቱም ክፍሎች በአንድ ላይ",
     "anotherRoom": "ለዚህ እንግዳ ሌላ ክፍል",
-    "anotherRoomHint": "የክፍል {number} እንግዳ ነው። እያንዳንዱ ክፍል የራሱ ሂሳብ አለው፤ የቆይታ ገጹ ይደምራቸዋል።"
+    "anotherRoomHint": "የክፍል {number} እንግዳ ነው። እያንዳንዱ ክፍል የራሱ ሂሳብ አለው፤ የቆይታ ገጹ ይደምራቸዋል።",
+    "reopenTitle": "በስህተት ወጥቷል?",
+    "reopenHint": "እንግዳው እንደገና በክፍሉ ውስጥ ይሆናል፣ ሂሳቡም ይከፈታል። የተከፈለው እንዳለ ይቆያል። በዱቤ የቀረ ካለ ይነሳል። ዛሬ ብቻ፣ ክፍሉም ነፃ ከሆነ ብቻ ነው።",
+    "reopenSave": "መውጫውን ሰርዝ",
+    "reopenReasons": {
+      "wrongRoom": "የተሳሳተ እንግዳ ወጥቷል",
+      "staysOn": "እንግዳው ይቆያል",
+      "other": "ሌላ ምክንያት"
+    },
+    "reopened": "መውጫው ተሰርዟል፦ {reason}",
+    "reopenedDebt": "በዱቤ የቀረው {amount} ተነስቷል"
   },
   "errors": {
     "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
@@ -318,7 +328,15 @@
     "editTitle": "ስም ወይም ስልክ አርም",
     "editSave": "አስቀምጥ",
     "editDone": "ተቀምጧል።",
-    "editHint": "አዲሱ ስም በዚህ እንግዳ የቀድሞ ቆይታዎችና ደረሰኞች ላይም ይታያል።"
+    "editHint": "አዲሱ ስም በዚህ እንግዳ የቀድሞ ቆይታዎችና ደረሰኞች ላይም ይታያል።",
+    "owing": "{count, plural, =0 {ዕዳ ያለበት የለም} one {# እንግዳ ዕዳ አለበት} other {# እንግዶች ዕዳ አለባቸው}}",
+    "showOwing": "ዕዳ ያለባቸውን አሳይ",
+    "showEveryone": "ሁሉንም አሳይ",
+    "nobodyOwes": "ዕዳ ያለበት እንግዳ የለም።",
+    "firstOnly": "እነዚህ በስም ቅደም ተከተል የመጀመሪያዎቹ {count} ናቸው።",
+    "showAll": "ሁሉንም አሳይ",
+    "allStays": "ሁሉንም {count} ቆይታዎች አሳይ",
+    "lineReopened": "መውጫው ተሰርዟል"
   },
   "requests": {
     "title": "የቦታ ማስያዣ ጥያቄዎች",
@@ -571,7 +589,9 @@
       "refTable": "የተያያዘ መዝገብ ዓይነት",
       "refId": "የተያያዘ መዝገብ መለያ",
       "type": "ዓይነት",
-      "due": "የሚከፈልበት ቀን"
+      "due": "የሚከፈልበት ቀን",
+      "reversesPayment": "የሚመልሰው ክፍያ መለያ",
+      "reason": "ምክንያት"
     },
     "about": {
       "field": "ርዕስ",
@@ -685,7 +705,8 @@
     "settled": "ለዚህ ጊዜ ዕዳ የለም።",
     "nowOwes": "ከዚያ በኋላ ያሉትን ጨምሮ ዛሬ ያለ ዕዳ: {amount}",
     "signHotel": "ለሆቴሉ",
-    "signGuest": "የተቀበለው"
+    "signGuest": "የተቀበለው",
+    "reopened": "መውጫው ተሰርዟል፣ ሂሳቡ እንደገና ተከፍቷል"
   },
   "breakfast": {
     "title": "የቁርስ ዝርዝር",

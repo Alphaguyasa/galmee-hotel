@@ -12,15 +12,20 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { maskIdNumber } from "@/lib/guest-register";
 import { formatBirr } from "@/lib/money";
 import { getGuest, getStatement } from "@/server/dal/hotel";
+import { voidStrings } from "@/lib/galmee/repayment-void";
+import { getStatementMarks } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
-export default async function GuestPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+const STAYS_SHOWN = 30;
+
+export default async function GuestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ all?: string }> }) {
+  const [{ id }, { all }] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
-  const [guest, statement, { profile }, t, tStay, locale] = await Promise.all([
+  const [guest, statement, marks, { profile }, t, tStay, locale] = await Promise.all([
     getGuest(id),
     getStatement(id),
+    getStatementMarks(id),
     getSession(),
     getTranslations("guests"),
     getTranslations("stay"),
@@ -30,6 +35,8 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
   // Reception sees ID numbers in full only on the stay's check-in and the printed register.
   const showId = (n: string) => (profile.role === "staff" ? maskIdNumber(n) : n);
   const canSeePhotos = profile.role === "owner" || profile.role === "manager";
+  const v = voidStrings(locale);
+  const stays = all ? guest.stays : guest.stays.slice(0, STAYS_SHOWN);
   return (
     <div className="grid max-w-xl gap-4">
       <header className="grid gap-1">
@@ -96,26 +103,38 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
               </tr>
             </thead>
             <tbody className="divide-y">
-              {[...statement.lines].reverse().map((l, i) => (
-                <tr key={i}>
+              {[...statement.lines].reverse().map((l) => {
+                const mark = marks?.get(l.id);
+                const undone = mark?.kind === "voided" || mark?.kind === "correction" ? mark : null;
+                return (
+                <tr key={l.id} className={undone ? "text-muted-foreground" : undefined}>
                   <td className="px-3 py-2">
                     <span className="num">{formatEthiopianDate(l.at, locale, { withEra: false })}</span>
                     <span className="block text-xs text-muted-foreground">
-                      {l.type === "debt" ? t("lineDebt") : t("lineRepayment")}
+                      {undone ? (undone.kind === "voided" ? v.voided : v.correction) : l.reopened ? t("lineReopened") : l.type === "debt" ? t("lineDebt") : t("lineRepayment")}
                     </span>
+                    {undone?.kind === "correction" ? (
+                      <span className="block text-xs break-words text-muted-foreground">{[undone.reason, undone.by ? v.by(undone.by) : null].filter(Boolean).join(" · ")}</span>
+                    ) : null}
+                    {canSeePhotos && mark?.kind === "repayment" ? (
+                      <Link href={`/guests/${guest.id}/repayments/${mark.paymentId}`} prefetch={false} className="inline-flex min-h-11 items-center text-xs text-primary underline underline-offset-4">
+                        {v.correct}
+                      </Link>
+                    ) : null}
                     {l.stayId ? (
                       <Link href={`/stays/${l.stayId}`} className="text-xs text-primary underline underline-offset-4">
                         {t("openStay")}
                       </Link>
                     ) : null}
                   </td>
-                  <td className={`num px-1 py-2 text-right whitespace-nowrap ${l.type === "debt" ? "text-owed" : "text-money-in"}`}>
+                  <td className={`num px-1 py-2 text-right whitespace-nowrap ${undone?.kind === "voided" ? "line-through" : undone || l.reopened ? "" : l.type === "debt" ? "text-owed" : "text-money-in"}`}>
                     {l.type === "debt" ? "+" : "−"}
                     {formatBirr(l.amount, locale)}
                   </td>
                   <td className="num px-3 py-2 text-right font-semibold whitespace-nowrap">{formatBirr(l.balanceAfter, locale)}</td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
           <div className="border-t p-3">
@@ -130,7 +149,7 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
         <p className="text-muted-foreground">{t("noStays")}</p>
       ) : (
         <ul className="divide-y rounded-md border bg-card">
-          {guest.stays.map((s) => (
+          {stays.map((s) => (
             <li key={s.id}>
               <Link href={`/stays/${s.id}`} className="grid gap-0.5 p-3 hover:bg-accent">
                 <span className="font-medium">{tStay("roomLine", { number: s.roomNumber, type: tStay(`statuses.${s.status}`) })}</span>
@@ -152,6 +171,11 @@ export default async function GuestPage({ params }: { params: Promise<{ id: stri
           ))}
         </ul>
       )}
+      {stays.length < guest.stays.length ? (
+        <Link href={`/guests/${guest.id}?all=1`} prefetch={false} scroll={false} className="inline-flex min-h-12 w-fit items-center font-semibold text-primary underline underline-offset-4">
+          {t("allStays", { count: guest.stays.length })}
+        </Link>
+      ) : null}
     </div>
   );
 }

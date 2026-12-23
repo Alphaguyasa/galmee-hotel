@@ -62,6 +62,7 @@ export const newStaySchema = z
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
+export const reopenStaySchema = z.object({ stay: uuid, reason: z.string().trim().min(3).max(200) });
 export const reversePaymentSchema = z.object({ stay: uuid, payment: uuid, reason: z.string().trim().min(3).max(200) });
 
 export const changeStaySchema = z

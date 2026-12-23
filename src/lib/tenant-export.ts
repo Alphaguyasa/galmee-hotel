@@ -119,12 +119,13 @@ export function tenantExportSheets(
       key: "stayPayments",
       table: data.stayPayments,
       rows: [
-        head("id", "stayId", "room", "guest", "created", "amount", "method", "takenBy", "paymentId", "clientRef"),
+        head("id", "stayId", "room", "guest", "created", "amount", "method", "takenBy", "paymentId", "clientRef", "reversesPayment", "reason"),
         ...data.stayPayments.rows.map((r) => {
           const p = payments.get(String(r.payment_id));
           return [
             text(r.id), text(r.stay_id), stayRoom(r.stay_id), stayGuest(r.stay_id), text(r.created_at), money(r.amount), method(p?.method),
-            lookup(staff, p?.user_id, "full_name"), text(r.payment_id), text(r.client_ref),
+            // A payment taken back is a second line below zero, by whoever took it back.
+            lookup(staff, r.reverses_id ? r.created_by : p?.user_id, "full_name"), text(r.payment_id), text(r.client_ref), text(r.reverses_id), text(r.reason),
           ];
         }),
       ],
