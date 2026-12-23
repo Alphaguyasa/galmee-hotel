@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ActionState } from "@/actions/stays";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,13 @@ export function ActionForm({
   const t = useTranslations("errors");
   const [state, formAction, pending] = useActionState(steady(action), undefined);
   const ref = useRef<HTMLFormElement>(null);
+  // Made here, not in the page: a page kept on the phone would send the same reference for a second, different entry.
+  const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
+  const [seen, setSeen] = useState(state);
+  if (state !== seen) {
+    setSeen(state);
+    if (state?.done) setClientRef(crypto.randomUUID());
+  }
   useEffect(() => {
     if (state?.done) ref.current?.reset();
   }, [state]);
@@ -36,6 +43,7 @@ export function ActionForm({
         // Not `action={...}`: React would empty the form after a refused save (a room already taken, a wrong phone).
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        data.set("clientRef", clientRef);
         startTransition(() => formAction(data));
       }}
     >

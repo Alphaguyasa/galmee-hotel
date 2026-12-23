@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { randomUUID } from "node:crypto";
 import { createStayAction } from "@/actions/stays";
 import { ActionForm } from "@/components/hotel/action-form";
 import { DateField, SelectField } from "@/components/hotel/fields";
@@ -15,14 +14,14 @@ import { getRequest, getStay, listBoardStays, listRatePlans, listRoomRates, list
 import { getSession } from "@/server/dal/session";
 import { dayParam, uuidParam } from "@/server/validation";
 
-export default async function NewStayPage({ searchParams }: { searchParams: Promise<{ room?: string; in?: string; request?: string; with?: string }> }) {
+export default async function NewStayPage({ searchParams }: { searchParams: Promise<{ room?: string; in?: string; out?: string; request?: string; with?: string }> }) {
   const params = await searchParams;
   const today = addisToday();
   const request = uuidParam.safeParse(params.request).success ? await getRequest(params.request!) : null;
   // One more room for a guest who already has one: same name, same days.
   const companion = !request && uuidParam.safeParse(params.with).success ? await getStay(params.with!) : null;
   const checkIn = request?.checkIn ?? (companion ? (companion.checkIn > today ? companion.checkIn : today) : null) ?? (dayParam.safeParse(params.in).success && params.in! >= today ? params.in! : today);
-  const checkOut = request?.checkOut ?? (companion && companion.checkOut > checkIn ? companion.checkOut : addDays(checkIn, 1));
+  const checkOut = request?.checkOut ?? (companion && companion.checkOut > checkIn ? companion.checkOut : dayParam.safeParse(params.out).success && params.out! > checkIn ? params.out! : addDays(checkIn, 1));
   const [{ profile }, rooms, rates, ratePlans, t, locale] = await Promise.all([
     getSession(),
     listRooms(),
@@ -51,7 +50,6 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
     <div className="grid max-w-md gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t(companion ? "anotherRoom" : "newTitle")}</h1>
       <ActionForm action={createStayAction} submitLabel={t("save")}>
-        <input type="hidden" name="clientRef" value={randomUUID()} />
         <input type="hidden" name="request" value={request?.id ?? ""} />
         <input type="hidden" name="customer" value={companion?.customerId ?? ""} />
         <SelectField name="room" label={t("room")} defaultValue={preferred} options={options} />

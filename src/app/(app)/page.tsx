@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AlertTriangle, BedDouble, Briefcase, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, ConciergeBell, MoonStar, Plus, SprayCan } from "lucide-react";
+import { AlertTriangle, BedDouble, CalendarSearch, Briefcase, ChevronLeft, ChevronRight, ClipboardList, Clock, Coffee, ConciergeBell, MoonStar, Plus, SprayCan } from "lucide-react";
 import { loadDemoDataAction } from "@/actions/stays";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -95,6 +95,11 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
           ))}
         </dl>
       </div>
+
+      <Link href="/rooms/free" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 bg-card whitespace-normal sm:justify-self-start")}>
+        <CalendarSearch aria-hidden />
+        {t("freeRooms")}
+      </Link>
 
       {pendingSync ? (
         <section

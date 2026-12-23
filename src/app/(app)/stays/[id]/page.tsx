@@ -12,7 +12,8 @@ import { DateField, SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { CheckInForm } from "@/components/hotel/check-in-form";
-import { MethodFields } from "@/components/hotel/method-fields";
+import { ChargeFields } from "@/components/hotel/charge-fields";
+import { PayFields } from "@/components/hotel/pay-fields";
 import { DepositPanel } from "@/components/hotel/deposit-panel";
 import { MoneyForm } from "@/components/hotel/money-form";
 import { ReopenStay } from "@/components/hotel/reopen-stay";
@@ -31,12 +32,11 @@ import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
-import { getRegisterSuggestions, getStay, listRooms, listSiblingStays } from "@/server/dal/hotel";
+import { getRegisterSuggestions, getStay, listRooms, listSiblingStays, listUsualCharges } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 const ID_TYPES = ["kebele", "national", "passport", "driving", "other"] as const;
-const KINDS = ["food", "drink", "laundry", "other"] as const;
 
 export default async function StayPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -56,6 +56,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const canManage = profile.role !== "staff";
   const { totals } = stay;
   const canCheckIn = stay.status === "reserved" && stay.checkIn <= today;
+  const usual = stay.status === "in_house" ? await listUsualCharges() : [];
   const [deposit, depositSettings] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings()]) : [null, null];
   const open = stay.status === "reserved" || stay.status === "in_house";
   const rooms = await listRooms();
@@ -246,11 +247,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           <h2 id="checkout" className="text-lg font-semibold">{t("checkOutTitle")}</h2>
           <ActionForm action={checkOutAction} submitLabel={t("checkOutAction")}>
             <input type="hidden" name="stay" value={stay.id} />
-            <div className="grid gap-2">
-              <Label htmlFor="coAmount">{t("amountNow")}</Label>
-              <Input id="coAmount" name="amount" inputMode="decimal" defaultValue={Math.max(totals.balance, 0)} required />
-            </div>
-            <MethodFields id="checkout" />
+            <PayFields key={totals.balance} id="checkout" label={t("amountNow")} owed={totals.balance} start={String(Math.max(totals.balance, 0))} />
             {canManage ? (
               <label className="flex min-h-12 items-center gap-3">
                 <input type="checkbox" name="leaveBalance" className="size-5 accent-[var(--night)]" />
@@ -266,13 +263,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           <h2 id="pay" className="text-lg font-semibold">{t("payTitle")}</h2>
           <MoneyForm rpc="ht_pay_stay" submitLabel={t("payAction")} doneLabel={t("payDone")}>
             <input type="hidden" name="stay" value={stay.id} />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-2">
-                <Label htmlFor="payAmount">{t("amount")}</Label>
-                <Input id="payAmount" name="amount" inputMode="decimal" required />
-              </div>
-              <MethodFields id="pay" />
-            </div>
+            <PayFields id="pay" label={t("amount")} owed={totals.balance} />
           </MoneyForm>
         </section>
       ) : null}
@@ -301,17 +292,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           <h2 id="charge" className="text-lg font-semibold">{t("chargeTitle")}</h2>
           <MoneyForm rpc="ht_add_charge" submitLabel={t("chargeAction")} doneLabel={t("chargeDone")}>
             <input type="hidden" name="stay" value={stay.id} />
-            <div className="grid grid-cols-2 gap-3">
-              <SelectField name="kind" label={t("kind")} defaultValue="food" options={KINDS.map((k) => ({ value: k, label: t(`kinds.${k}`) }))} />
-              <div className="grid gap-2">
-                <Label htmlFor="chargeAmount">{t("amount")}</Label>
-                <Input id="chargeAmount" name="amount" inputMode="decimal" required />
-              </div>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="description">{t("description")}</Label>
-              <Input id="description" name="description" autoComplete="off" maxLength={200} />
-            </div>
+            <ChargeFields usual={usual} />
           </MoneyForm>
         </section>
       ) : null}

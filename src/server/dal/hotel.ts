@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { usualCharges, type UsualCharge } from "@/lib/usual-charges";
 import { stayPayments, type StayPayment, type StayPaymentRow } from "@/lib/stay-payments";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
@@ -48,6 +49,14 @@ export const listRooms = cache(async (): Promise<BoardRoomDTO[]> => {
     dirty: r.housekeeping === "dirty",
   }));
 });
+
+/** Every room with its type, and the types with how many people they sleep: what the free-rooms page offers from. */
+export async function listOfferRooms(): Promise<{ types: RoomTypeDTO[]; rooms: { id: string; number: string; typeId: string; inService: boolean }[] }> {
+  const supabase = await createClient();
+  const [types, { data, error }] = await Promise.all([listRoomTypes(), supabase.from("ht_rooms").select("id, number, in_service, room_type_id")]);
+  if (error) throw new Error("rooms_unavailable");
+  return { types, rooms: (data ?? []).map((r) => ({ id: r.id, number: r.number, typeId: r.room_type_id, inService: r.in_service })) };
+}
 
 /** Stays touching [from, from + days), plus tonight's stays for the summary. */
 export async function listBoardStays(from: string, days: number, today: string): Promise<BoardStayDTO[]> {
@@ -285,6 +294,13 @@ export const getRegisterSuggestions = cache(async (): Promise<RegisterSuggestion
   return recentDistinct(data ?? []);
 });
 
+
+/** The extras charged most often lately, for one-tap buttons. A convenience: when it cannot be read there are no buttons. */
+export async function listUsualCharges(): Promise<UsualCharge[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("ht_stay_charges").select("id, kind, description, amount, reverses_id").order("created_at", { ascending: false }).limit(400);
+  return usualCharges((data ?? []).map((c) => ({ id: c.id, kind: c.kind, description: c.description, amount: Number(c.amount), reversesId: c.reverses_id })));
+}
 
 export async function reverseCharge(charge: string): Promise<MutationResult> {
   const supabase = await createClient();

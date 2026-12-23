@@ -101,7 +101,8 @@
     "housekeeping": "የጽዳት ዝርዝር",
     "deskList": "የሚወጡና የሚገቡ",
     "cleanWaiting": "{count, plural, one {# የጸዳ ክፍል በዚህ ስልክ ላይ ኔትወርክ እየጠበቀ ነው።} other {# የጸዱ ክፍሎች በዚህ ስልክ ላይ ኔትወርክ እየጠበቁ ናቸው።}}",
-    "roomPage": "ክፍል {room}፦ እንግዶቹ"
+    "roomPage": "ክፍል {room}፦ እንግዶቹ",
+    "freeRooms": "ነፃ ክፍሎች የትኞቹ ናቸው?"
   },
   "stay": {
     "newTitle": "አዲስ ቆይታ",
@@ -257,7 +258,9 @@
       "other": "ሌላ ምክንያት"
     },
     "reopened": "መውጫው ተሰርዟል፦ {reason}",
-    "reopenedDebt": "በዱቤ የቀረው {amount} ተነስቷል"
+    "reopenedDebt": "በዱቤ የቀረው {amount} ተነስቷል",
+    "payAll": "ያለበት በሙሉ፦ {amount}",
+    "usualCharges": "የተለመዱ ተጨማሪዎች"
   },
   "errors": {
     "generic": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
@@ -917,5 +920,28 @@
     "noneBefore": "የቀድሞ እንግዳ የለም።",
     "moved": "ከዚያ ወደ ሌላ ክፍል ተዛውሯል",
     "showEarlier": "ሁሉንም {count} የቀድሞ እንግዶች አሳይ"
+  },
+  "freeRooms": {
+    "back": "የክፍሎች ሰሌዳ",
+    "title": "ነፃ ክፍሎች",
+    "intro": "እንግዳው የሚፈልጋቸውን ቀናት ይምረጡ፤ ነፃ የሆኑትን ክፍሎችና ዋጋቸውን ያያሉ።",
+    "look": "ነፃ ክፍሎችን አሳይ",
+    "nights": "{count, plural, one {# ሌሊት} other {# ሌሊቶች}}",
+    "people": "{count, plural, one {# ሰው} other {# ሰዎች}}",
+    "free": "ከ{all} ውስጥ {free} ነፃ",
+    "full": "ለእነዚህ ሌሊቶች ሁሉ ነፃ ክፍል የለም",
+    "shorter": "{count, plural, one {ለመጀመሪያው ሌሊት ብቻ ነፃ} other {ለመጀመሪያዎቹ # ሌሊቶች ነፃ}}",
+    "noPrice": "ዋጋ አልተቀመጠም",
+    "perNight": "በሌሊት {rate}",
+    "book": "ክፍል ያስይዙ፦ {type}",
+    "bookRoom": "ክፍል ያስይዙ",
+    "share": "ዋጋውን ለእንግዳው ላክ",
+    "shareHint": "የክፍል ዓይነቶችና ዋጋ ብቻ ነው የሚላከው። እስኪያስይዙ ድረስ ክፍሎቹ አይያዙም።",
+    "askPrice": "ዋጋውን ይጠይቁን",
+    "quoteLine": "በሌሊት {nightly}፣ በጠቅላላ {total}",
+    "quoteNote": "ክፍል የሚያዘው ከተመዘገበ በኋላ ብቻ ነው።",
+    "noRooms": "በአገልግሎት ላይ ያለ ክፍል የለም። በቅንብሮች ውስጥ ክፍሎችን ያስገቡ።",
+    "from": "የሚገቡበት",
+    "to": "የሚወጡበት"
   }
 }

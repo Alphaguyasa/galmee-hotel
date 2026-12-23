@@ -3,7 +3,7 @@ import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { notFound } from "next/navigation";
 import { editGuestAction, payBalanceAction } from "@/actions/guests";
 import { ActionForm } from "@/components/hotel/action-form";
-import { MethodFields } from "@/components/hotel/method-fields";
+import { PayFields } from "@/components/hotel/pay-fields";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -74,17 +74,9 @@ export default async function GuestPage({ params, searchParams }: { params: Prom
       {statement.balance > 0 ? (
         <section className="grid gap-2 rounded-md border bg-card p-3" aria-labelledby="pay">
           <h2 id="pay" className="text-lg font-semibold">{t("payTitle")}</h2>
-          {/* A fresh client_ref on every render: a double tap records one payment; after it the page re-renders. */}
           <ActionForm key={statement.lines.length} action={payBalanceAction} submitLabel={t("payAction")} doneLabel={t("payDone")}>
             <input type="hidden" name="customer" value={guest.id} />
-            <input type="hidden" name="clientRef" value={crypto.randomUUID()} />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-2">
-                <Label htmlFor="payAmount">{tStay("amountNow")}</Label>
-                <Input id="payAmount" name="amount" inputMode="decimal" defaultValue={statement.balance} className="num" required />
-              </div>
-              <MethodFields id="pay" />
-            </div>
+            <PayFields id="pay" label={tStay("amountNow")} owed={statement.balance} start={String(statement.balance)} />
           </ActionForm>
         </section>
       ) : null}

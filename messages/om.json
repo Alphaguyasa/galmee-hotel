@@ -101,7 +101,8 @@
     "housekeeping": "Tarree qulqullinaa",
     "deskList": "Kan ba'anii fi galan",
     "cleanWaiting": "{count, plural, one {Kutaan qulqulluun # bilbila kana irratti neetworkii eegaa jira.} other {Kutaaleen qulqulluun # bilbila kana irratti neetworkii eegaa jiru.}}",
-    "roomPage": "Kutaa {room}: keessummoota isaa"
+    "roomPage": "Kutaa {room}: keessummoota isaa",
+    "freeRooms": "Kutaaleen duwwaan isaan kam?"
   },
   "stay": {
     "newTitle": "Turtii haaraa",
@@ -257,7 +258,9 @@
       "other": "Sababa biraa"
     },
     "reopened": "Ba'umsi haqameera: {reason}",
-    "reopenedDebt": "Liqiin hafe {amount} ka'eera"
+    "reopenedDebt": "Liqiin hafe {amount} ka'eera",
+    "payAll": "Kan irra jiru hunda: {amount}",
+    "usualCharges": "Dabalata baratamaa"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
@@ -917,5 +920,28 @@
     "noneBefore": "Keessummaan duraanii hin jiru.",
     "moved": "achiis gara kutaa biraa darbe",
     "showEarlier": "Keessummoota duraanii {count} hunda agarsiisi"
+  },
+  "freeRooms": {
+    "back": "Gabatee kutaalee",
+    "title": "Kutaalee duwwaa",
+    "intro": "Guyyoota keessummaan barbaadu filadhaa; kutaalee duwwaa fi gatii isaanii ni argitu.",
+    "look": "Kutaalee duwwaa agarsiisi",
+    "nights": "{count, plural, one {halkan #} other {halkan #}}",
+    "people": "{count, plural, one {nama #} other {nama #}}",
+    "free": "{all} keessaa {free} duwwaa",
+    "full": "Halkan kana hundaaf kutaan duwwaan hin jiru",
+    "shorter": "{count, plural, one {Halkan jalqabaa qofa duwwaa} other {Halkan jalqabaa # duwwaa}}",
+    "noPrice": "Gatiin hin kaa'amne",
+    "perNight": "Halkanitti {rate}",
+    "book": "Kutaa qabsiisi: {type}",
+    "bookRoom": "Kutaa qabsiisi",
+    "share": "Gatii keessummaaf ergi",
+    "shareHint": "Gosa kutaa fi gatii qofatu ergama. Hanga qabsiiftanitti kutaaleen hin qabaman.",
+    "askPrice": "gatii nu gaafadhaa",
+    "quoteLine": "halkanitti {nightly}, waliigala {total}",
+    "quoteNote": "Kutaan kan qabamu erga galmaa'ee booda qofa.",
+    "noRooms": "Kutaan tajaajila irra jiru hin jiru. Qindaa'ina keessatti kutaalee galchaa.",
+    "from": "Kan galu",
+    "to": "Kan ba'u"
   }
 }

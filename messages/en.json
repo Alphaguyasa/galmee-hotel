@@ -101,7 +101,8 @@
     "housekeeping": "Housekeeping sheet",
     "deskList": "Leaving and arriving",
     "cleanWaiting": "{count, plural, one {# clean room is waiting on this phone for the network.} other {# clean rooms are waiting on this phone for the network.}}",
-    "roomPage": "Room {room}: its guests"
+    "roomPage": "Room {room}: its guests",
+    "freeRooms": "Which rooms are free?"
   },
   "stay": {
     "newTitle": "New stay",
@@ -257,7 +258,9 @@
       "other": "Another reason"
     },
     "reopened": "Check-out undone: {reason}",
-    "reopenedDebt": "{amount} left on credit was taken off again"
+    "reopenedDebt": "{amount} left on credit was taken off again",
+    "payAll": "All that is owed: {amount}",
+    "usualCharges": "Usual extras"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -917,5 +920,28 @@
     "noneBefore": "No earlier guests.",
     "moved": "then moved to another room",
     "showEarlier": "Show all {count} earlier guests"
+  },
+  "freeRooms": {
+    "back": "Room board",
+    "title": "Free rooms",
+    "intro": "Pick the days a guest asks for and see what is free and what it costs.",
+    "look": "Show free rooms",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "free": "{free} of {all} free",
+    "full": "None free for all these nights",
+    "shorter": "{count, plural, one {Free for the first night only} other {Free for the first # nights}}",
+    "noPrice": "No price set",
+    "perNight": "{rate} a night",
+    "book": "Book a room: {type}",
+    "bookRoom": "Book room",
+    "share": "Send the offer to the guest",
+    "shareHint": "Room types and prices only. The rooms are not held until you book one.",
+    "askPrice": "ask us for the price",
+    "quoteLine": "{nightly} a night, {total} in all",
+    "quoteNote": "Rooms are held only after booking.",
+    "noRooms": "No rooms in use yet. Add rooms in the settings.",
+    "from": "Arrives",
+    "to": "Leaves"
   }
 }
