@@ -11,6 +11,7 @@ import { isLocale, defaultLocale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { canDispose, daysHeld } from "@/lib/lost-found";
 import type { LostItemDTO, StayChoiceDTO } from "@/server/dal/lost-found";
+import { steadily } from "@/lib/galmee/steady";
 
 export function LostItemForm({ stays }: { stays: StayChoiceDTO[] }) {
   const t = useTranslations("lostFound");
@@ -24,7 +25,7 @@ export function LostItemForm({ stays }: { stays: StayChoiceDTO[] }) {
       className="grid gap-3 rounded-md border bg-card p-3"
       onSubmit={(e) => {
         e.preventDefault();
-        start(async () => {
+        start(steadily(async () => {
           const r = await addLostItemAction({ stayId: stayId || null, place, description });
           if (r.ok) {
             setDescription("");
@@ -32,7 +33,7 @@ export function LostItemForm({ stays }: { stays: StayChoiceDTO[] }) {
             setStayId("");
             setMsg({ ok: true, text: t("added") });
           } else setMsg({ ok: false, text: t(`error.${r.code}` as "error.generic") });
-        });
+        }));
       }}
     >
       <h2 className="font-semibold">{t("addTitle")}</h2>
@@ -116,11 +117,11 @@ export function LostItemRow({ item, today, role }: { item: LostItemDTO; today: s
               className="h-11"
               disabled={pending}
               onClick={() =>
-                start(async () => {
+                start(steadily(async () => {
                   const r = await notifyLostItemAction(item.id);
                   if (r.ok) setNotice(r.channel === "sms" ? t("queuedSms") : t("queuedTelegram"));
                   else fail(r.code);
-                })
+                }))
               }
             >
               <MessageSquare className="size-4" aria-hidden />
@@ -135,10 +136,10 @@ export function LostItemRow({ item, today, role }: { item: LostItemDTO; today: s
             onClick={() => {
               const note = window.prompt(t("returnedPrompt")) ?? null;
               if (note === null) return;
-              start(async () => {
+              start(steadily(async () => {
                 const r = await closeLostItemAction({ id: item.id, outcome: "returned", note });
                 if (!r.ok) fail(r.code);
-              });
+              }));
             }}
           >
             <Check className="size-4" aria-hidden />
@@ -153,10 +154,10 @@ export function LostItemRow({ item, today, role }: { item: LostItemDTO; today: s
               onClick={() => {
                 const note = window.prompt(t("disposedPrompt")) ?? null;
                 if (note === null) return;
-                start(async () => {
+                start(steadily(async () => {
                   const r = await closeLostItemAction({ id: item.id, outcome: "disposed", note });
                   if (!r.ok) fail(r.code);
-                });
+                }));
               }}
             >
               <PackageOpen className="size-4" aria-hidden />

@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { logRegisterPrintAction } from "@/actions/register";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Logs the print (who printed which night), then opens the browser's print dialog. */
 export function RegisterPrintButton({ day, label, errorLabel }: { day: string; label: string; errorLabel: string }) {
@@ -15,11 +16,11 @@ export function RegisterPrintButton({ day, label, errorLabel }: { day: string; l
         size="lg"
         disabled={pending}
         onClick={() =>
-          startTransition(async () => {
+          startTransition(steadily(async () => {
             const result = await logRegisterPrintAction(day);
             setFailed(Boolean(result.error));
             if (!result.error) window.print();
-          })
+          }))
         }
       >
         {label}

@@ -149,3 +149,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the stays on the room board, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved

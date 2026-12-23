@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import type { ActionState } from "@/actions/stays";
 import { Button } from "@/components/ui/button";
+import { steady } from "@/lib/galmee/steady";
 
 /** Form bound to a server action: shows the translated error and a success note. */
 export function ActionForm({
@@ -22,7 +23,7 @@ export function ActionForm({
   children?: React.ReactNode;
 }) {
   const t = useTranslations("errors");
-  const [state, formAction, pending] = useActionState(action, undefined);
+  const [state, formAction, pending] = useActionState(steady(action), undefined);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (state?.done) ref.current?.reset();
