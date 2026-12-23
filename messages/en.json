@@ -385,7 +385,8 @@
     "previousMonth": "Previous month: {month}",
     "nextMonth": "Next month: {month}",
     "forecast": "Next 12 weeks",
-    "seasons": "Season calendar"
+    "seasons": "Season calendar",
+    "rooms": "Rooms and sources"
   },
   "settings": {
     "title": "Setup",
@@ -959,5 +960,19 @@
     "noRooms": "No rooms in use yet. Add rooms in the settings.",
     "from": "Arrives",
     "to": "Leaves"
+  },
+  "roomEarnings": {
+    "back": "Occupancy and income",
+    "title": "What the rooms earned",
+    "hint": "The value of the nights slept, without extras. It can differ from the money received on these days.",
+    "earned": "Rooms earned",
+    "perNight": "Average a night",
+    "byType": "By kind of room",
+    "bySource": "How guests booked",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "filled": "{percent}% full ({nights} of {all} nights)",
+    "eachNight": "{amount} a night",
+    "part": "{percent}% of it",
+    "noRooms": "No rooms in use yet."
   }
 }

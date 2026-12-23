@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
+  BedDouble,
   CalendarRange,
   ChevronLeft,
   Flame,
@@ -83,6 +84,10 @@ export default async function ReportsPage({
           >
             <CalendarRange aria-hidden />
             {t("forecast")}
+          </Link>
+          <Link href={`/reports/rooms?${exportQuery}`} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
+            <BedDouble aria-hidden />
+            {t("rooms")}
           </Link>
           <Link
             href="/reports/seasons"

@@ -385,7 +385,8 @@
     "previousMonth": "ያለፈው ወር፦ {month}",
     "nextMonth": "የሚቀጥለው ወር፦ {month}",
     "forecast": "የሚቀጥሉት 12 ሳምንታት",
-    "seasons": "የወቅት ካሌንደር"
+    "seasons": "የወቅት ካሌንደር",
+    "rooms": "ክፍሎችና ምንጮች"
   },
   "settings": {
     "title": "ማዋቀር",
@@ -959,5 +960,19 @@
     "noRooms": "በአገልግሎት ላይ ያለ ክፍል የለም። በቅንብሮች ውስጥ ክፍሎችን ያስገቡ።",
     "from": "የሚገቡበት",
     "to": "የሚወጡበት"
+  },
+  "roomEarnings": {
+    "back": "የክፍል ሙሌት እና ገቢ",
+    "title": "ክፍሎቹ ያስገቡት",
+    "hint": "እንግዶች ያደሩባቸው ሌሊቶች ዋጋ ነው፤ ተጨማሪ ክፍያዎችን አይጨምርም። በእነዚህ ቀናት ከተቀበሉት ገንዘብ ሊለይ ይችላል።",
+    "earned": "ክፍሎች ያስገቡት",
+    "perNight": "አማካይ በሌሊት",
+    "byType": "በክፍል ዓይነት",
+    "bySource": "እንግዶች ያስያዙበት መንገድ",
+    "nights": "{count, plural, one {# ሌሊት} other {# ሌሊቶች}}",
+    "filled": "{percent}% ተይዟል (ከ{all} ሌሊቶች {nights})",
+    "eachNight": "በሌሊት {amount}",
+    "part": "ከጠቅላላው {percent}%",
+    "noRooms": "በአገልግሎት ላይ ያለ ክፍል የለም።"
   }
 }

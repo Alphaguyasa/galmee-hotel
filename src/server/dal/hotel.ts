@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { EarningStay } from "@/lib/room-earnings";
 import { usualCharges, type UsualCharge } from "@/lib/usual-charges";
 import { stayPayments, type StayPayment, type StayPaymentRow } from "@/lib/stay-payments";
 import { cache } from "react";
@@ -832,6 +833,31 @@ async function listStaysBetween(from: string, to: string): Promise<ForecastStay[
     if ((data ?? []).length < PAGE) break;
   }
   return stays;
+}
+
+/** Guests who slept in the hotel between two days (both included), with what their room cost. */
+export async function listEarningStays(from: string, to: string): Promise<EarningStay[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (first, last) =>
+      supabase
+        .from("ht_stays")
+        .select("id, check_in, check_out, nightly_rate, final_room_total, source, ht_rooms(room_type_id)")
+        .in("status", ["in_house", "checked_out"])
+        .lte("check_in", to)
+        .gt("check_out", from)
+        .order("id")
+        .range(first, last),
+    20_000,
+  );
+  return rows.map((s) => ({
+    roomTypeId: s.ht_rooms?.room_type_id ?? "",
+    source: s.source,
+    checkIn: s.check_in,
+    checkOut: s.check_out,
+    nightlyRate: Number(s.nightly_rate),
+    finalRoomTotal: s.final_room_total === null || s.final_room_total === undefined ? null : Number(s.final_room_total),
+  }));
 }
 
 /** Occupancy forecast for the next `weeks` weeks, from the same weeks a year ago up to the end of the forecast. */

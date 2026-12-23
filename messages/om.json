@@ -385,7 +385,8 @@
     "previousMonth": "Ji'a darbe: {month}",
     "nextMonth": "Ji'a itti aanu: {month}",
     "forecast": "Torban 12 itti aanan",
-    "seasons": "Kaalaandara yeroo"
+    "seasons": "Kaalaandara yeroo",
+    "rooms": "Kutaalee fi karaa qabsiisaa"
   },
   "settings": {
     "title": "Qindeessi",
@@ -959,5 +960,19 @@
     "noRooms": "Kutaan tajaajila irra jiru hin jiru. Qindaa'ina keessatti kutaalee galchaa.",
     "from": "Kan galu",
     "to": "Kan ba'u"
+  },
+  "roomEarnings": {
+    "back": "Guutinsa kutaa fi galii",
+    "title": "Galii kutaaleen argamsiisan",
+    "hint": "Gatii halkan keessummoonni bulanii ti; dabalata hin qabu. Maallaqa guyyoota kana fudhatame irraa adda ta'uu danda'a.",
+    "earned": "Galii kutaalee",
+    "perNight": "Giddu-galeessa halkanitti",
+    "byType": "Gosa kutaatiin",
+    "bySource": "Karaa keessummoonni qabsiisan",
+    "nights": "halkan {count}",
+    "filled": "{percent}% qabame (halkan {all} keessaa {nights})",
+    "eachNight": "halkanitti {amount}",
+    "part": "Waliigala keessaa {percent}%",
+    "noRooms": "Kutaan tajaajila irra jiru hin jiru."
   }
 }
