@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { MessageSquare } from "lucide-react";
-import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { SendText } from "@/components/galmee/send-text";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { houseIsEmpty, type House } from "@/lib/house";
@@ -25,15 +24,7 @@ export async function WelcomeText({ hotel, house, stay }: { hotel: string; house
       <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{t("sendTitle")}</summary>
       <div className="grid gap-1 border-t p-4">
         <p className="text-sm break-words whitespace-pre-line text-muted-foreground">{text}</p>
-        <div className="flex flex-wrap items-center gap-x-5">
-          {stay.guestPhone ? (
-            <a href={`sms:${stay.guestPhone}?body=${encodeURIComponent(text)}`} className="inline-flex min-h-12 items-center gap-1.5 text-sm underline underline-offset-4">
-              <MessageSquare className="size-4" aria-hidden />
-              {t("sms")}
-            </a>
-          ) : null}
-          <ShareTextButton lang={locale} label={t("share")} text={text} />
-        </div>
+        <SendText phone={stay.guestPhone} text={text} lang={locale} />
       </div>
     </details>
   );

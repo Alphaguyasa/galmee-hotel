@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeft, LogIn, LogOut, Phone, Wallet } from "lucide-react";
+import { ChevronLeft, LogIn, LogOut, MessageSquareText, Phone, Wallet } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -15,7 +15,7 @@ import { getSession } from "@/server/dal/session";
 /** Reception's list for today: who leaves and what they owe, who arrives, who comes tomorrow. */
 export default async function DeskPage() {
   const today = addisToday();
-  const [{ profile }, lists, t, locale] = await Promise.all([getSession(), getDeskLists(today), getTranslations("desk"), getLocale() as Promise<Locale>]);
+  const [{ profile }, lists, t, tm, locale] = await Promise.all([getSession(), getDeskLists(today), getTranslations("desk"), getTranslations("guestMessages"), getLocale() as Promise<Locale>]);
   const birr = (n: number) => formatBirr(n, locale);
 
   const row = (s: DeskStayDTO & { late?: number }, kind: "leaving" | "arriving") => (
@@ -62,6 +62,10 @@ export default async function DeskPage() {
         <Link href="/desk/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 w-fit bg-card")}>
           <Wallet aria-hidden />
           {profile.role === "staff" ? cashDayStrings(locale).linkMine : cashDayStrings(locale).link}
+        </Link>
+        <Link href="/messages" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 h-auto min-h-11 w-fit bg-card whitespace-normal")}>
+          <MessageSquareText aria-hidden />
+          {tm("link")}
         </Link>
       </div>
 

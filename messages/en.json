@@ -365,8 +365,6 @@
     "freeOther": "Not free as asked, but {type}: {count, plural, one {# room free} other {# rooms free}}",
     "none": "No room free for these days",
     "passed": "The arrival day has passed",
-    "answerSms": "Answer by SMS",
-    "answerShare": "Share the answer",
     "replyYes": "Hello {name}, this is {hotel}. For {when} we have a room for you ({type}).",
     "replyPrice": "It costs {total} in all.",
     "replyAsk": "Shall we book it?",
@@ -914,7 +912,8 @@
     "owes": "Owes {amount}",
     "allPaid": "All paid",
     "call": "Call {name}",
-    "staysMoney": "Stays"
+    "staysMoney": "Stays",
+    "oldBalance": "Old balance"
   },
   "regCard": {
     "link": "Registration card",
@@ -980,7 +979,9 @@
     "filled": "{percent}% full ({nights} of {all} nights)",
     "eachNight": "{amount} a night",
     "part": "{percent}% of it",
-    "noRooms": "No rooms in use yet."
+    "noRooms": "No rooms in use yet.",
+    "kindColumn": "Kind of room",
+    "nightsColumn": "Nights"
   },
   "group": {
     "back": "Free rooms",
@@ -1002,8 +1003,6 @@
   },
   "bookingText": {
     "title": "Send the booking to the guest",
-    "sms": "Send by SMS",
-    "share": "Share",
     "hello": "Hello {name}, your booking at {hotel}:",
     "days": "{from} – {to} ({nights, plural, one {# night} other {# nights}})",
     "room": "{type}: {total} in all",
@@ -1028,9 +1027,7 @@
     "print": "Print",
     "welcome": "Welcome to {hotel}, {name}. Your room is {number}.",
     "leaveOn": "Please leave the room on {date} by {time}.",
-    "sendTitle": "Send Wi-Fi and house details",
-    "sms": "Send by SMS",
-    "share": "Share"
+    "sendTitle": "Send Wi-Fi and house details"
   },
   "groupBill": {
     "title": "Bill for all rooms",
@@ -1044,5 +1041,21 @@
     "lastHere": "last here {date}",
     "owes": "Still owes {amount}",
     "other": "It is somebody else"
+  },
+  "guestMessages": {
+    "title": "Messages to guests",
+    "link": "Messages to guests",
+    "about": "What about",
+    "tomorrow": "Coming tomorrow",
+    "late": "Did not come",
+    "owed": "Still to pay",
+    "language": "Language of the messages",
+    "tomorrowIntro": "A short reminder often saves an empty room: who cannot come answers today.",
+    "lateIntro": "Guests expected on an earlier day who are not here yet. Ask before you give the room away.",
+    "owedIntro": "Guests who left with a balance, the largest first.",
+    "noneTomorrow": "Nobody is booked for tomorrow.",
+    "noneLate": "Every expected guest has come.",
+    "noneOwed": "Nobody owes anything.",
+    "fromOwed": "Write to those who owe"
   }
 }

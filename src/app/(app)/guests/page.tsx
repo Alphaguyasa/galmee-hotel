@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { FileUp, Search, Users } from "lucide-react";
+import { FileUp, MessageSquareText, Search, Users } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { Button } from "@/components/ui/button";
@@ -14,12 +14,13 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
   const query = await searchParams;
   const q = (query.q ?? "").slice(0, 80);
   const owing = query.owing === "1";
-  const [{ guests, more }, owed, { profile }, t, tImport, locale] = await Promise.all([
+  const [{ guests, more }, owed, { profile }, t, tImport, tm, locale] = await Promise.all([
     searchGuests(q, { owing, all: query.all === "1" }),
     getOwedTotal(),
     getSession(),
     getTranslations("guests"),
     getTranslations("guestImport"),
+    getTranslations("guestMessages"),
     getLocale() as Promise<Locale>,
   ]);
   return (
@@ -49,6 +50,12 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
             <span className="text-sm text-primary underline underline-offset-4">{owing ? t("showEveryone") : t("showOwing")}</span>
           </span>
           <span className="num font-bold text-owed">{formatBirr(owed.amount, locale)}</span>
+        </Link>
+      ) : null}
+      {owing && guests.length > 0 ? (
+        <Link href="/messages?about=owed" prefetch={false} className="inline-flex min-h-12 w-fit items-center gap-2 text-primary underline underline-offset-4">
+          <MessageSquareText aria-hidden className="size-5 shrink-0" />
+          {tm("fromOwed")}
         </Link>
       ) : null}
       {guests.length === 0 ? (

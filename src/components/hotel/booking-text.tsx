@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { MessageSquare } from "lucide-react";
-import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { SendText } from "@/components/galmee/send-text";
 import type { Locale } from "@/i18n/config";
 import { formatClock } from "@/lib/clock";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -46,15 +45,7 @@ export async function BookingText({
         {t("title")}
       </h2>
       <p className="text-sm break-words whitespace-pre-line text-muted-foreground">{text}</p>
-      <div className="flex flex-wrap items-center gap-x-5">
-        {stay.guestPhone ? (
-          <a href={`sms:${stay.guestPhone}?body=${encodeURIComponent(text)}`} className="inline-flex min-h-12 items-center gap-1.5 text-sm underline underline-offset-4">
-            <MessageSquare className="size-4" aria-hidden />
-            {t("sms")}
-          </a>
-        ) : null}
-        <ShareTextButton lang={locale} label={t("share")} text={text} />
-      </div>
+      <SendText phone={stay.guestPhone} text={text} lang={locale} />
     </section>
   );
 }

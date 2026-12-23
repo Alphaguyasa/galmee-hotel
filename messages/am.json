@@ -365,8 +365,6 @@
     "freeOther": "የተጠየቀው አልተገኘም፤ ግን {type}፦ {count, plural, one {# ነፃ ክፍል} other {# ነፃ ክፍሎች}}",
     "none": "ለእነዚህ ቀናት ነፃ ክፍል የለም",
     "passed": "የመግቢያው ቀን አልፏል",
-    "answerSms": "በኤስኤምኤስ መልስ",
-    "answerShare": "መልሱን አጋራ",
     "replyYes": "ሰላም {name}፣ {hotel} ነው። ለ{when} ክፍል አለን ({type})።",
     "replyPrice": "ጠቅላላ ዋጋው {total} ነው።",
     "replyAsk": "እናስይዝልዎ?",
@@ -914,7 +912,8 @@
     "owes": "ቀሪ {amount}",
     "allPaid": "ሙሉ ተከፍሏል",
     "call": "ለ{name} ደውል",
-    "staysMoney": "ቆይታ"
+    "staysMoney": "ቆይታ",
+    "oldBalance": "የቆየ ዕዳ"
   },
   "regCard": {
     "link": "የእንግዳ መመዝገቢያ ካርድ",
@@ -980,7 +979,9 @@
     "filled": "{percent}% ተይዟል (ከ{all} ሌሊቶች {nights})",
     "eachNight": "በሌሊት {amount}",
     "part": "ከጠቅላላው {percent}%",
-    "noRooms": "በአገልግሎት ላይ ያለ ክፍል የለም።"
+    "noRooms": "በአገልግሎት ላይ ያለ ክፍል የለም።",
+    "kindColumn": "የክፍል ዓይነት",
+    "nightsColumn": "ሌሊቶች"
   },
   "group": {
     "back": "ነፃ ክፍሎች",
@@ -1002,8 +1003,6 @@
   },
   "bookingText": {
     "title": "ምዝገባውን ለእንግዳው ላክ",
-    "sms": "በኤስኤምኤስ ላክ",
-    "share": "አጋራ",
     "hello": "ሰላም {name}፣ በ{hotel} ያስያዙት፦",
     "days": "{from} – {to} ({nights, plural, one {# ሌሊት} other {# ሌሊቶች}})",
     "room": "{type}፦ በጠቅላላ {total}",
@@ -1028,9 +1027,7 @@
     "print": "አትም",
     "welcome": "{name}፣ እንኳን ወደ {hotel} በደህና መጡ። ክፍልዎ {number} ነው።",
     "leaveOn": "እባክዎ ክፍሉን በ{date} እስከ {time} ይልቀቁ።",
-    "sendTitle": "ዋይፋይና የቤቱን መረጃ ላክ",
-    "sms": "በኤስኤምኤስ ላክ",
-    "share": "አጋራ"
+    "sendTitle": "ዋይፋይና የቤቱን መረጃ ላክ"
   },
   "groupBill": {
     "title": "የሁሉም ክፍሎች ሂሳብ",
@@ -1044,5 +1041,21 @@
     "lastHere": "የመጨረሻ ቆይታ {date}",
     "owes": "ገና {amount} ዕዳ አለበት",
     "other": "ሌላ ሰው ነው"
+  },
+  "guestMessages": {
+    "title": "ለእንግዶች መልእክት",
+    "link": "ለእንግዶች መልእክት",
+    "about": "ስለ ምን",
+    "tomorrow": "ነገ የሚመጡ",
+    "late": "ያልመጡ",
+    "owed": "ያልተከፈለ",
+    "language": "የመልእክቱ ቋንቋ",
+    "tomorrowIntro": "አጭር ማስታወሻ ባዶ ክፍልን ያድናል፦ መምጣት የማይችል ዛሬ ይመልሳል።",
+    "lateIntro": "ባለፈ ቀን ይጠበቁ የነበሩና እስካሁን ያልመጡ እንግዶች። ክፍሉን ለሌላ ከመስጠትዎ በፊት ይጠይቁ።",
+    "owedIntro": "ዕዳ ይዘው የሄዱ እንግዶች፣ ትልቁ መጀመሪያ።",
+    "noneTomorrow": "ለነገ የተያዘ ክፍል የለም።",
+    "noneLate": "የሚጠበቁ እንግዶች ሁሉ መጥተዋል።",
+    "noneOwed": "ዕዳ ያለበት የለም።",
+    "fromOwed": "ዕዳ ላለባቸው ይጻፉ"
   }
 }

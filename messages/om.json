@@ -365,8 +365,6 @@
     "freeOther": "Kan gaafatame hin jiru, garuu {type}: kutaa duwwaa {count}",
     "none": "Guyyoota kanaaf kutaan duwwaan hin jiru",
     "passed": "Guyyaan galuu darbeera",
-    "answerSms": "SMS'n deebisi",
-    "answerShare": "Deebii qoodi",
     "replyYes": "Akkam {name}, {hotel} dha. {when}f kutaa isiniif qabna ({type}).",
     "replyPrice": "Waliigalli gatii {total} dha.",
     "replyAsk": "Isiniif qabnuu?",
@@ -914,7 +912,8 @@
     "owes": "Haftee {amount}",
     "allPaid": "Guutuun kaffalameera",
     "call": "{name}f bilbili",
-    "staysMoney": "Turtii"
+    "staysMoney": "Turtii",
+    "oldBalance": "Liqii duraa"
   },
   "regCard": {
     "link": "Kaardii galmee keessummaa",
@@ -980,7 +979,9 @@
     "filled": "{percent}% qabame (halkan {all} keessaa {nights})",
     "eachNight": "halkanitti {amount}",
     "part": "Waliigala keessaa {percent}%",
-    "noRooms": "Kutaan tajaajila irra jiru hin jiru."
+    "noRooms": "Kutaan tajaajila irra jiru hin jiru.",
+    "kindColumn": "Gosa kutaa",
+    "nightsColumn": "Halkanoota"
   },
   "group": {
     "back": "Kutaalee duwwaa",
@@ -1002,8 +1003,6 @@
   },
   "bookingText": {
     "title": "Galmee keessummaaf ergi",
-    "sms": "SMS'n ergi",
-    "share": "Qoodi",
     "hello": "Akkam {name}, {hotel} irratti kan qabsiiftan:",
     "days": "{from} – {to} (halkan {nights})",
     "room": "{type}: waliigala {total}",
@@ -1028,9 +1027,7 @@
     "print": "Maxxansi",
     "welcome": "{name}, baga gara {hotel} nagaan dhuftan. Kutaan keessan {number} dha.",
     "leaveOn": "Maaloo kutaa {date} hanga {time} gadhiisaa.",
-    "sendTitle": "Wi-Fi fi odeeffannoo manaa ergi",
-    "sms": "SMS'n ergi",
-    "share": "Qoodi"
+    "sendTitle": "Wi-Fi fi odeeffannoo manaa ergi"
   },
   "groupBill": {
     "title": "Herrega kutaalee hundaa",
@@ -1044,5 +1041,21 @@
     "lastHere": "yeroo dhumaa {date}",
     "owes": "Ammas {amount} irra jira",
     "other": "Nama biraa ti"
+  },
+  "guestMessages": {
+    "title": "Ergaa keessummootaaf",
+    "link": "Ergaa keessummootaaf",
+    "about": "Waa'ee maalii",
+    "tomorrow": "Kan boru dhufan",
+    "late": "Kan hin dhufne",
+    "owed": "Kan hin kaffalamne",
+    "language": "Afaan ergaa",
+    "tomorrowIntro": "Yaadachiisni gabaabaan kutaa duwwaa hambisa: kan dhufuu hin dandeenye har'a deebisa.",
+    "lateIntro": "Keessummoota guyyaa darbe eegamaa turan kan ammaaf hin dhufne. Kutaa sana nama biraaf kennuu dura gaafadhaa.",
+    "owedIntro": "Keessummoota liqii waliin deeman, guddaan dura.",
+    "noneTomorrow": "Boruuf kutaan qabame hin jiru.",
+    "noneLate": "Keessummoonni eegaman hundi dhufaniiru.",
+    "noneOwed": "Namni liqii qabu hin jiru.",
+    "fromOwed": "Warra liqii qabaniif barreessi"
   }
 }

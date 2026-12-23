@@ -44,3 +44,31 @@ export async function getCashDay(day: string): Promise<{ cash: CashDay; names: M
     mine: mineOnly ? profile.fullName : null,
   };
 }
+
+export type MoneyRow = { at: string; amount: number; method: string; reference: string | null; /** For a stay; otherwise an old balance paid back. */ stay: boolean; by: string | null };
+
+/** Every payment of the days from..to (both included), with payments taken back as negative amounts. Null for staff. */
+export async function listMoney(from: string, to: string): Promise<MoneyRow[] | null> {
+  const { profile } = await getSession();
+  if (profile.role !== "owner" && profile.role !== "manager") return null;
+  const supabase = await createClient();
+  const since = `${from}T00:00:00+03:00`;
+  const before = `${addDays(to, 1)}T00:00:00+03:00`;
+  const [paid, undone, people] = await Promise.all([
+    readPages((a, b) => supabase.from("payments").select("id, user_id, amount, method, reference, ref_table, created_at").gte("created_at", since).lt("created_at", before).order("id").range(a, b), 50_000),
+    readPages(
+      (a, b) => supabase.from("ht_stay_payments").select("id, amount, created_by, created_at, payments(method, reference)").not("reverses_id", "is", null).gte("created_at", since).lt("created_at", before).order("id").range(a, b),
+      50_000,
+    ),
+    supabase.from("profiles").select("user_id, full_name"),
+  ]);
+  if (paid.capped || undone.capped) throw new Error("money_too_many_payments");
+  const names = new Map((people.data ?? []).map((p) => [p.user_id, p.full_name]));
+  const who = (id: string | null) => (id && names.get(id)) || null;
+  return [
+    ...paid.rows
+      .filter((p) => p.ref_table !== "repayment_voids")
+      .map((p) => ({ at: p.created_at, amount: Number(p.amount), method: p.method as string, reference: p.reference, stay: p.ref_table !== null, by: who(p.user_id) })),
+    ...undone.rows.map((p) => ({ at: p.created_at, amount: Number(p.amount), method: p.payments?.method ?? "other", reference: p.payments?.reference ?? null, stay: true, by: who(p.created_by) })),
+  ];
+}

@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate } from "@/lib/ethiopian-date";
+import { moneyBookStrings } from "@/lib/galmee/money-book";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/room-board";
 import {
@@ -121,6 +122,10 @@ export default async function ReportsPage({
         >
           <Download aria-hidden />
           {t("export")}
+        </a>
+        <a href={`/reports/book?${exportQuery}`} download className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
+          <Download aria-hidden />
+          {moneyBookStrings(locale).download}
         </a>
       </nav>
       {month ? (

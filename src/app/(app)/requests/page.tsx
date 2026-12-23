@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Inbox, MessageSquare } from "lucide-react";
+import { Inbox } from "lucide-react";
 import { declineRequestAction } from "@/actions/stays";
 import { EmptyState } from "@/components/galmee/empty-state";
-import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { SendText } from "@/components/galmee/send-text";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -61,15 +61,7 @@ export default async function RequestsPage() {
               <Answer answer={answers.get(r.id)} />
               {(() => {
                 const text = reply(r, answers.get(r.id));
-                return text ? (
-                  <div className="flex flex-wrap items-center gap-x-5">
-                    <a href={`sms:${r.phone}?body=${encodeURIComponent(text)}`} className="inline-flex min-h-12 items-center gap-1.5 text-sm underline underline-offset-4">
-                      <MessageSquare className="size-4" aria-hidden />
-                      {t("answerSms")}
-                    </a>
-                    <ShareTextButton lang={locale} label={t("answerShare")} text={text} />
-                  </div>
-                ) : null;
+                return text ? <SendText phone={r.phone} text={text} lang={locale} /> : null;
               })()}
               <div className="grid grid-cols-2 gap-2">
                 <Link href={`/stays/new?request=${r.id}`} prefetch={false} className={buttonVariants()}>
