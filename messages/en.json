@@ -1037,5 +1037,12 @@
     "soFar": "For guests still in the house, the nights up to today are on this bill.",
     "print": "Print",
     "share": "Share the bill"
+  },
+  "guestPick": {
+    "before": "Here before? Tap the right one.",
+    "known": "This stay goes on the guest's own page.",
+    "lastHere": "last here {date}",
+    "owes": "Still owes {amount}",
+    "other": "It is somebody else"
   }
 }

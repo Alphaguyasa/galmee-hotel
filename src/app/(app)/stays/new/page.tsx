@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { createStayAction } from "@/actions/stays";
 import { ActionForm } from "@/components/hotel/action-form";
 import { DateField, SelectField } from "@/components/hotel/fields";
+import { GuestFields } from "@/components/hotel/guest-fields";
 import { StayRatePreview } from "@/components/hotel/stay-rate-preview";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -51,28 +52,19 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t(companion ? "anotherRoom" : "newTitle")}</h1>
       <ActionForm action={createStayAction} submitLabel={t("save")}>
         <input type="hidden" name="request" value={request?.id ?? ""} />
-        <input type="hidden" name="customer" value={companion?.customerId ?? ""} />
         <SelectField name="room" label={t("room")} defaultValue={preferred} options={options} />
         {companion ? (
           <>
             <input type="hidden" name="guestName" value={companion.guestName} />
             <input type="hidden" name="guestPhone" value="" />
+            <input type="hidden" name="customer" value={companion.customerId} />
             <p className="grid gap-0.5 rounded-md border bg-card p-3">
               <span className="font-semibold break-words">{companion.guestName}</span>
               <span className="text-sm text-muted-foreground">{t("anotherRoomHint", { number: companion.roomNumber })}</span>
             </p>
           </>
         ) : (
-          <>
-            <div className="grid gap-2">
-              <Label htmlFor="guestName">{t("guestName")}</Label>
-              <Input id="guestName" name="guestName" defaultValue={request?.guestName} autoComplete="off" required minLength={2} maxLength={120} />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="guestPhone">{t("guestPhone")}</Label>
-              <Input id="guestPhone" name="guestPhone" type="tel" inputMode="tel" defaultValue={request?.phone} autoComplete="off" />
-            </div>
-          </>
+          <GuestFields label={t("guestName")} name={request?.guestName} phone={request?.phone} />
         )}
         <div className="grid gap-3 sm:grid-cols-2">
           <DateField name="checkIn" label={t("checkIn")} defaultValue={checkIn} min={today} />

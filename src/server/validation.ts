@@ -71,6 +71,7 @@ export const groupBookingSchema = z
     checkOut: day,
     source: z.enum(["walk_in", "phone", "website", "other"]),
     clientRef: uuid,
+    customer: z.union([z.literal(""), uuid]).transform((v) => v || undefined),
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 

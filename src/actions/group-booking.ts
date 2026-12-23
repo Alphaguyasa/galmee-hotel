@@ -15,14 +15,14 @@ export async function bookGroupAction(_prev: GroupState, formData: FormData): Pr
   if (!(await getUserId())) redirect("/login");
   const rooms = pickedRooms(formData.entries());
   if (!rooms || rooms.some((r) => !uuidParam.safeParse(r.room).success)) return { error: "pick_rooms" };
-  const parsed = groupBookingSchema.safeParse(Object.fromEntries(["guestName", "guestPhone", "checkIn", "checkOut", "source", "clientRef"].map((k) => [k, formData.get(k) ?? ""])));
+  const parsed = groupBookingSchema.safeParse(Object.fromEntries(["guestName", "guestPhone", "checkIn", "checkOut", "source", "clientRef", "customer"].map((k) => [k, formData.get(k) ?? ""])));
   if (!parsed.success) {
     const field = parsed.error.issues[0]?.path[0];
     return { error: field === "guestPhone" ? "phone" : field === "checkOut" ? "bad_dates" : "form" };
   }
-  const { clientRef, ...booking } = parsed.data;
+  const { clientRef, customer: known, ...booking } = parsed.data;
   const result: GroupResult = { booked: [], refused: [] };
-  let customer: string | undefined;
+  let customer = known;
   // One after the other: the first booking finds or adds the guest, the others go on the same guest.
   for (const { room, adults } of rooms) {
     const res = await hotel.createStay({ ...booking, room, adults, children: 0, checkInNow: false, clientRef: roomRef(clientRef, room), customer });

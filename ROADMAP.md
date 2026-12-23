@@ -151,6 +151,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] One payment for all rooms of a guest: a part goes to each room's bill, never more than is owed
 - [x] The booking as a text for the guest (days, room, price, how to pay the deposit, address), opened as an SMS or in the share menu; it works without any paid message service
 - [x] One bill for all rooms of a guest, to print or to share: each room with its nights, extras and payments, and what is owed together
+- [x] A guest who was here before is recognised while the name or phone is typed: when they last came and what they still owe, and one tap puts the stay on their own page instead of a second one
 - [x] One more night in one tap for a guest in the house, with the price; when the room is promised to someone else the page says from when, and shows other free rooms
 - [x] Each website request says at once whether a room is free on those days, another kind when the one asked for is not, and the price; the answer to the guest is written and opens as an SMS or in the share menu
 - [x] What the rooms earned, for the days of any report: per kind of room how full it was and the average price of a night, and which way of booking (walked in, phone, website) brings the money

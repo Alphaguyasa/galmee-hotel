@@ -4,6 +4,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { bookGroupAction } from "@/actions/group-booking";
+import { GuestFields } from "@/components/hotel/guest-fields";
 import { SelectField } from "@/components/hotel/fields";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -115,15 +116,7 @@ export function GroupForm({ offers, checkIn, checkOut }: { offers: Offer[]; chec
         );
       })}
       <div className="grid gap-3">
-        <div className="grid gap-2">
-          <Label htmlFor="groupName">{t("name")}</Label>
-          <Input id="groupName" name="guestName" autoComplete="off" required minLength={2} maxLength={120} aria-describedby="groupNameHint" />
-          <p id="groupNameHint" className="text-sm text-muted-foreground">{t("nameHint")}</p>
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="groupPhone">{tStay("guestPhone")}</Label>
-          <Input id="groupPhone" name="guestPhone" type="tel" inputMode="tel" autoComplete="off" />
-        </div>
+        <GuestFields label={t("name")} hint={t("nameHint")} />
         <SelectField name="source" label={tStay("source")} defaultValue="phone" options={(["walk_in", "phone", "website", "other"] as const).map((s) => ({ value: s, label: tStay(`sources.${s}`) }))} />
       </div>
       <p className="flex items-baseline justify-between gap-3 border-t pt-3" aria-live="polite">

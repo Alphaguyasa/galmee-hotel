@@ -596,6 +596,27 @@ export async function searchGuests(q: string, { owing = false, all = false } = {
   };
 }
 
+/** The five best fits for what reception is typing, with the last time they came. A help, so a failed read finds nobody. */
+export async function findGuests(q: string): Promise<(GuestRowDTO & { lastStay: string | null })[]> {
+  const supabase = await createClient();
+  const term = q.replace(/[*%_\\]/g, " ").trim();
+  if (term.length < 3) return [];
+  // Phones are kept as 09..., so what comes after +251 or the first zero is what they share.
+  const digits = term.replace(/\D/g, "").replace(/^(251|0)/, "");
+  const [column, pattern] = digits.length >= 5 ? (["phone", `%${digits}%`] as const) : (["name", `%${term}%`] as const);
+  const { data } = await supabase.from("customer_balances").select("customer_id, name, phone, balance").ilike(column, pattern).order("name").order("customer_id").limit(5);
+  const guests = (data ?? []).flatMap((g) => (g.customer_id ? [{ id: g.customer_id, name: g.name ?? "", phone: g.phone, balance: Number(g.balance ?? 0) }] : []));
+  if (guests.length === 0) return [];
+  const { data: stays } = await supabase
+    .from("ht_stays")
+    .select("customer_id, check_in")
+    .in("customer_id", guests.map((g) => g.id))
+    .in("status", ["in_house", "checked_out"])
+    .order("check_in", { ascending: false })
+    .limit(200);
+  return guests.map((g) => ({ ...g, lastStay: stays?.find((s) => s.customer_id === g.id)?.check_in ?? null }));
+}
+
 /** How many guests owe the hotel and how much together. */
 export async function getOwedTotal(): Promise<{ guests: number; amount: number }> {
   const supabase = await createClient();

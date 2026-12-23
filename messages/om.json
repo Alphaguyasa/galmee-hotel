@@ -1037,5 +1037,12 @@
     "soFar": "Keessummoota ammallee hoteela jiraniif halkanoota hanga har'aatti qofatu herrega kana keessa jira.",
     "print": "Maxxansi",
     "share": "Herrega qoodi"
+  },
+  "guestPick": {
+    "before": "Kanaan dura dhufanii turanii? Isa sirrii filadhaa.",
+    "known": "Turtiin kun fuula keessummaa kanaa irratti galmaa'a.",
+    "lastHere": "yeroo dhumaa {date}",
+    "owes": "Ammas {amount} irra jira",
+    "other": "Nama biraa ti"
   }
 }
