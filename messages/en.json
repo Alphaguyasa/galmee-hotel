@@ -317,7 +317,8 @@
     "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
     "reason_required": "Choose or write a reason.",
     "pick_rooms": "Tick at least one room, 30 at the most, with 1 to 20 people in each.",
-    "part_paid": "The money for some of the rooms was recorded, but not for all. What is shown now is what is still owed."
+    "part_paid": "The money for some of the rooms was recorded, but not for all. What is shown now is what is still owed.",
+    "wifi": "The Wi-Fi password needs a network name and 8 to 63 characters."
   },
   "guests": {
     "title": "Guest register",
@@ -1008,5 +1009,26 @@
     "others": "{count, plural, one {and # more room in your name} other {and # more rooms in your name}}",
     "deposit": "Please send the deposit of {amount} by Telebirr to {number} with the code {code}, by {when}.",
     "depositPaid": "Deposit received: {amount}"
+  },
+  "house": {
+    "title": "For the guests",
+    "intro": "What every guest asks for. It goes into the welcome text on each stay and on a card for the rooms.",
+    "wifiName": "Wi-Fi name",
+    "wifiPassword": "Wi-Fi password",
+    "password": "Password",
+    "breakfast": "Breakfast",
+    "leaveBy": "Leave the room by",
+    "notes": "Anything else",
+    "save": "Save",
+    "saved": "Saved",
+    "card": "Card for the rooms, to print",
+    "scan": "Point the phone camera at the code to join.",
+    "codeLabel": "Code to join the Wi-Fi {name}",
+    "print": "Print",
+    "welcome": "Welcome to {hotel}, {name}. Your room is {number}.",
+    "leaveOn": "Please leave the room on {date} by {time}.",
+    "sendTitle": "Send Wi-Fi and house details",
+    "sms": "Send by SMS",
+    "share": "Share"
   }
 }

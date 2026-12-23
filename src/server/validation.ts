@@ -74,6 +74,24 @@ export const groupBookingSchema = z
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
+const orNull = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .transform((v) => v || null);
+
+/** What the house tells its guests. The password is kept as typed (spaces count); Wi-Fi wants 8 to 63 characters. */
+export const houseSchema = z
+  .object({
+    wifiName: orNull(32),
+    wifiPassword: z.union([z.literal(""), z.string().min(8).max(63)]).transform((v) => v || null),
+    breakfast: orNull(80),
+    leaveBy: orNull(40),
+    notes: orNull(400),
+  })
+  .refine((v) => v.wifiPassword === null || v.wifiName !== null, { path: ["wifiPassword"] });
+
 export const payTogetherSchema = z.object({
   parts: z.array(z.object({ stay: uuid, amount: z.number().positive().max(100_000_000) })).min(1).max(31),
   method: z.enum(["cash", "telebirr", "cbe_birr", "bank", "other"]),

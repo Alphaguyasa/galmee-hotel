@@ -20,6 +20,7 @@ import { PayTogether } from "@/components/hotel/pay-together";
 import { MoneyForm } from "@/components/hotel/money-form";
 import { ReopenStay } from "@/components/hotel/reopen-stay";
 import { UndoPayment } from "@/components/hotel/undo-payment";
+import { WelcomeText } from "@/components/hotel/welcome-text";
 import { StayWaitingBox } from "@/components/hotel/stay-waiting";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -33,6 +34,7 @@ import { addDays, addisToday } from "@/lib/room-board";
 import { oneMoreNight } from "@/lib/stay-longer";
 import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
+import { getHouse } from "@/server/dal/house";
 import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
 import { getRegisterSuggestions, getSiteSettings, getStay, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
@@ -59,6 +61,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const canManage = profile.role !== "staff";
   const { totals } = stay;
   const canCheckIn = stay.status === "reserved" && stay.checkIn <= today;
+  const house = stay.status === "in_house" ? await getHouse() : null;
   const usual = stay.status === "in_house" ? await listUsualCharges() : [];
   const [deposit, depositSettings, site] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings(), getSiteSettings()]) : [null, null, null];
   const open = stay.status === "reserved" || stay.status === "in_house";
@@ -252,6 +255,8 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           canManage={canManage}
         />
       ) : null}
+
+      {house ? <WelcomeText hotel={tenant.name} house={house} stay={stay} /> : null}
 
       {stay.status === "in_house" || stay.status === "checked_out" ? (
         <Link href={`/stays/${stay.id}/receipt`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>

@@ -317,7 +317,8 @@
     "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
     "reason_required": "Sababa filadhu ykn barreessi.",
     "pick_rooms": "Yoo xiqqaate kutaa tokko, yoo baay'ate 30 filadhaa; tokkoon tokkoon isaaniitti nama 1 hanga 20.",
-    "part_paid": "Kaffaltiin kutaalee muraasaa galmaa'eera, kan hundaa garuu miti. Amma kan mul'atu kan hafe dha."
+    "part_paid": "Kaffaltiin kutaalee muraasaa galmaa'eera, kan hundaa garuu miti. Amma kan mul'atu kan hafe dha.",
+    "wifi": "Jechi darbii Wi-Fi maqaa networkii fi qubee 8 hanga 63 barbaada."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -1008,5 +1009,26 @@
     "others": "fi maqaa keessaniin kutaa {count} dabalataan",
     "deposit": "Maaloo qabdii {amount} Telebirr'n gara {number} koodii {code} waliin hanga {when} ergaa.",
     "depositPaid": "Qabdiin nu gaheera: {amount}"
+  },
+  "house": {
+    "title": "Keessummootaaf",
+    "intro": "Waan keessummaan hundi gaafatu. Ergaa simannaa turtii hundaa fi kaardii kutaalee irratti ni gala.",
+    "wifiName": "Maqaa Wi-Fi",
+    "wifiPassword": "Jecha darbii Wi-Fi",
+    "password": "Jecha darbii",
+    "breakfast": "Ciree",
+    "leaveBy": "Sa'aatii kutaan gadhiifamu",
+    "notes": "Odeeffannoo biraa",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera",
+    "card": "Kaardii kutaaleef maxxanfamu",
+    "scan": "Walqunnamuuf kaameraa bilbilaa gara koodii kanaatti garagalchaa.",
+    "codeLabel": "Koodii Wi-Fi {name} waliin wal qunnamsiisu",
+    "print": "Maxxansi",
+    "welcome": "{name}, baga gara {hotel} nagaan dhuftan. Kutaan keessan {number} dha.",
+    "leaveOn": "Maaloo kutaa {date} hanga {time} gadhiisaa.",
+    "sendTitle": "Wi-Fi fi odeeffannoo manaa ergi",
+    "sms": "SMS'n ergi",
+    "share": "Qoodi"
   }
 }
