@@ -102,6 +102,11 @@ export default async function FreeRoomsPage({ searchParams }: { searchParams: Pr
           ))}
         </ul>
       )}
+      {free.reduce((n, o) => n + o.free.length, 0) > 1 ? (
+        <Link href={`/stays/group?checkIn=${checkIn}&checkOut=${checkOut}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+          {t("several")}
+        </Link>
+      ) : null}
       {free.length > 0 ? (
         <div className="grid gap-1">
           <ShareTextButton lang={locale} label={t("share")} text={quote} />

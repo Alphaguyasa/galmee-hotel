@@ -313,7 +313,8 @@
     "txn_ref_required": "Enter the Telebirr transaction number (4 to 40 letters and digits).",
     "site_first": "Save the website form above first; it does not have to be public.",
     "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
-    "reason_required": "Choose or write a reason."
+    "reason_required": "Choose or write a reason.",
+    "pick_rooms": "Tick at least one room, 30 at the most, with 1 to 20 people in each."
   },
   "guests": {
     "title": "Guest register",
@@ -959,7 +960,8 @@
     "quoteNote": "Rooms are held only after booking.",
     "noRooms": "No rooms in use yet. Add rooms in the settings.",
     "from": "Arrives",
-    "to": "Leaves"
+    "to": "Leaves",
+    "several": "Book several rooms for one guest"
   },
   "roomEarnings": {
     "back": "Occupancy and income",
@@ -974,5 +976,23 @@
     "eachNight": "{amount} a night",
     "part": "{percent}% of it",
     "noRooms": "No rooms in use yet."
+  },
+  "group": {
+    "back": "Free rooms",
+    "title": "Several rooms",
+    "intro": "For a group: tick the rooms and give one name. Each room gets its own bill, and the guest's page shows them all together.",
+    "all": "Tick all {count}",
+    "none": "Untick all",
+    "adultsEach": "People in each room",
+    "name": "Name of the guest or group",
+    "nameHint": "The rooms are booked under this name.",
+    "rooms": "{count, plural, one {# room} other {# rooms}}",
+    "perNight": "{rate} a night",
+    "noPrice": "No price set",
+    "save": "Book these rooms",
+    "booked": "{count, plural, one {# room booked} other {# rooms booked}}",
+    "bookedList": "Booked rooms",
+    "notBooked": "{count, plural, one {# room was not booked} other {# rooms were not booked}}",
+    "openFirst": "Open the booking"
   }
 }

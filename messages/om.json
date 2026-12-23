@@ -313,7 +313,8 @@
     "txn_ref_required": "Lakkoofsa daldala Telebirr galchi (qubee fi lakkoofsa 4 hanga 40).",
     "site_first": "Dura unka marsariitii gubbaa olkaa'i; ummataaf mul'achuu hin qabu.",
     "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
-    "reason_required": "Sababa filadhu ykn barreessi."
+    "reason_required": "Sababa filadhu ykn barreessi.",
+    "pick_rooms": "Yoo xiqqaate kutaa tokko, yoo baay'ate 30 filadhaa; tokkoon tokkoon isaaniitti nama 1 hanga 20."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -959,7 +960,8 @@
     "quoteNote": "Kutaan kan qabamu erga galmaa'ee booda qofa.",
     "noRooms": "Kutaan tajaajila irra jiru hin jiru. Qindaa'ina keessatti kutaalee galchaa.",
     "from": "Kan galu",
-    "to": "Kan ba'u"
+    "to": "Kan ba'u",
+    "several": "Keessummaa tokkoof kutaalee hedduu qabsiisi"
   },
   "roomEarnings": {
     "back": "Guutinsa kutaa fi galii",
@@ -974,5 +976,23 @@
     "eachNight": "halkanitti {amount}",
     "part": "Waliigala keessaa {percent}%",
     "noRooms": "Kutaan tajaajila irra jiru hin jiru."
+  },
+  "group": {
+    "back": "Kutaalee duwwaa",
+    "title": "Kutaalee hedduu",
+    "intro": "Gareedhaaf: kutaalee filadhaatii maqaa tokko galchaa. Tokkoon tokkoon kutaa herrega mataa isaa qaba; fuulli keessummaa hunda walitti agarsiisa.",
+    "all": "Hunda {count} fili",
+    "none": "Filannoo haqi",
+    "adultsEach": "Namoota kutaa tokkotti",
+    "name": "Maqaa keessummaa yookaan garee",
+    "nameHint": "Kutaaleen maqaa kanaan qabamu.",
+    "rooms": "kutaa {count}",
+    "perNight": "halkanitti {rate}",
+    "noPrice": "Gatiin hin kaa'amne",
+    "save": "Kutaalee kana qabsiisi",
+    "booked": "Kutaan {count} qabameera",
+    "bookedList": "Kutaalee qabaman",
+    "notBooked": "Kutaan {count} hin qabamne",
+    "openFirst": "Galmee bani"
   }
 }

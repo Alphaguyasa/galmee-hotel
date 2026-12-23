@@ -62,6 +62,18 @@ export const newStaySchema = z
   })
   .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
 
+/** One guest, several rooms; the rooms themselves are read by `pickedRooms`. */
+export const groupBookingSchema = z
+  .object({
+    guestName: z.string().trim().min(2).max(120),
+    guestPhone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
+    checkIn: day,
+    checkOut: day,
+    source: z.enum(["walk_in", "phone", "website", "other"]),
+    clientRef: uuid,
+  })
+  .refine((v) => v.checkOut > v.checkIn, { path: ["checkOut"] });
+
 export const reopenStaySchema = z.object({ stay: uuid, reason: z.string().trim().min(3).max(200) });
 export const reversePaymentSchema = z.object({ stay: uuid, payment: uuid, reason: z.string().trim().min(3).max(200) });
 
