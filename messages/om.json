@@ -997,5 +997,16 @@
     "bookedList": "Kutaalee qabaman",
     "notBooked": "Kutaan {count} hin qabamne",
     "openFirst": "Galmee bani"
+  },
+  "bookingText": {
+    "title": "Galmee keessummaaf ergi",
+    "sms": "SMS'n ergi",
+    "share": "Qoodi",
+    "hello": "Akkam {name}, {hotel} irratti kan qabsiiftan:",
+    "days": "{from} – {to} (halkan {nights})",
+    "room": "{type}: waliigala {total}",
+    "others": "fi maqaa keessaniin kutaa {count} dabalataan",
+    "deposit": "Maaloo qabdii {amount} Telebirr'n gara {number} koodii {code} waliin hanga {when} ergaa.",
+    "depositPaid": "Qabdiin nu gaheera: {amount}"
   }
 }

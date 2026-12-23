@@ -997,5 +997,16 @@
     "bookedList": "የተያዙ ክፍሎች",
     "notBooked": "{count, plural, one {# ክፍል አልተያዘም} other {# ክፍሎች አልተያዙም}}",
     "openFirst": "ምዝገባውን ክፈት"
+  },
+  "bookingText": {
+    "title": "ምዝገባውን ለእንግዳው ላክ",
+    "sms": "በኤስኤምኤስ ላክ",
+    "share": "አጋራ",
+    "hello": "ሰላም {name}፣ በ{hotel} ያስያዙት፦",
+    "days": "{from} – {to} ({nights, plural, one {# ሌሊት} other {# ሌሊቶች}})",
+    "room": "{type}፦ በጠቅላላ {total}",
+    "others": "{count, plural, one {እና በስምዎ # ተጨማሪ ክፍል} other {እና በስምዎ # ተጨማሪ ክፍሎች}}",
+    "deposit": "እባክዎ ቅድመ ክፍያውን {amount} በቴሌብር ወደ {number} ከ{code} ኮድ ጋር እስከ {when} ይላኩ።",
+    "depositPaid": "ቅድመ ክፍያ ደርሶናል፦ {amount}"
   }
 }

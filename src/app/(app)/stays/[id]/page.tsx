@@ -12,6 +12,7 @@ import { DateField, SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
 import { IdPhotoView } from "@/components/hotel/id-photo-view";
 import { CheckInForm } from "@/components/hotel/check-in-form";
+import { BookingText } from "@/components/hotel/booking-text";
 import { ChargeFields } from "@/components/hotel/charge-fields";
 import { PayFields } from "@/components/hotel/pay-fields";
 import { DepositPanel } from "@/components/hotel/deposit-panel";
@@ -34,7 +35,7 @@ import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
-import { getRegisterSuggestions, getStay, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
+import { getRegisterSuggestions, getSiteSettings, getStay, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -59,7 +60,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const { totals } = stay;
   const canCheckIn = stay.status === "reserved" && stay.checkIn <= today;
   const usual = stay.status === "in_house" ? await listUsualCharges() : [];
-  const [deposit, depositSettings] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings()]) : [null, null];
+  const [deposit, depositSettings, site] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings(), getSiteSettings()]) : [null, null, null];
   const open = stay.status === "reserved" || stay.status === "in_house";
   const rooms = await listRooms();
   const changes = await listStayChanges(id, rooms);
@@ -228,6 +229,17 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
             ))}
           </ul>
         </section>
+      ) : null}
+
+      {stay.status === "reserved" ? (
+        <BookingText
+          hotel={tenant.name}
+          site={site}
+          stay={{ ...stay, nights: totals.nights, roomTotal: totals.room }}
+          otherRooms={siblings.filter((s) => s.status === "reserved").length}
+          deposit={deposit}
+          settings={depositSettings}
+        />
       ) : null}
 
       {depositSettings ? (

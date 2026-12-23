@@ -997,5 +997,16 @@
     "bookedList": "Booked rooms",
     "notBooked": "{count, plural, one {# room was not booked} other {# rooms were not booked}}",
     "openFirst": "Open the booking"
+  },
+  "bookingText": {
+    "title": "Send the booking to the guest",
+    "sms": "Send by SMS",
+    "share": "Share",
+    "hello": "Hello {name}, your booking at {hotel}:",
+    "days": "{from} – {to} ({nights, plural, one {# night} other {# nights}})",
+    "room": "{type}: {total} in all",
+    "others": "{count, plural, one {and # more room in your name} other {and # more rooms in your name}}",
+    "deposit": "Please send the deposit of {amount} by Telebirr to {number} with the code {code}, by {when}.",
+    "depositPaid": "Deposit received: {amount}"
   }
 }
