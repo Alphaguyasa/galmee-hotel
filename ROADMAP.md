@@ -144,3 +144,8 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] A page for each room, one tap from the board: who is in it, who is coming, who had it before, and who had it on a given day; a guest who changed rooms counts in each room only for the nights slept there
 - [ ] Undo a check-out made by mistake, on the same day, with a reason: the guest is in the room again, the bill is open, and what was left on credit is taken off. The screens are ready and appear once the change is in the database
 - [ ] Take back a payment on a guest's balance that was written down by mistake; the printed statement leaves the mistake out. The screens are ready and appear once the change is in the database
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the stays on the room board, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
