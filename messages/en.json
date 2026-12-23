@@ -354,7 +354,17 @@
     "details": "{type}, {adults, plural, one {# guest} other {# guests}}",
     "anyType": "Any room",
     "confirm": "Book a room",
-    "decline": "Decline"
+    "decline": "Decline",
+    "free": "{type}: {count, plural, one {# room free} other {# rooms free}}",
+    "freeOther": "Not free as asked, but {type}: {count, plural, one {# room free} other {# rooms free}}",
+    "none": "No room free for these days",
+    "passed": "The arrival day has passed",
+    "answerSms": "Answer by SMS",
+    "answerShare": "Share the answer",
+    "replyYes": "Hello {name}, this is {hotel}. For {when} we have a room for you ({type}).",
+    "replyPrice": "It costs {total} in all.",
+    "replyAsk": "Shall we book it?",
+    "replyNo": "Hello {name}, this is {hotel}. We are sorry, no room is free for {when}. If other days suit you, please tell us."
   },
   "reports": {
     "title": "Occupancy and income",

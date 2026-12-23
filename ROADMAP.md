@@ -147,6 +147,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [x] Which rooms are free, from one day to another: a page from the board with the free rooms of each kind, what they cost in all, how many nights are possible when none is free for the whole stay, a booking in one tap, and the offer as a text to send to the guest
 - [x] One more night in one tap for a guest in the house, with the price; when the room is promised to someone else the page says from when, and shows other free rooms
+- [x] Each website request says at once whether a room is free on those days, another kind when the one asked for is not, and the price; the answer to the guest is written and opens as an SMS or in the share menu
 - [x] Payments: all that is owed in one tap, and the change to give back for cash
 - [x] The extras a hotel charges again and again (water, laundry) fill the charge form in one tap, at the newest price
 

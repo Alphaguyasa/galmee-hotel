@@ -354,7 +354,17 @@
     "details": "{type}፣ {adults} እንግዳ",
     "anyType": "ማንኛውም ክፍል",
     "confirm": "ክፍል ያዝ",
-    "decline": "አትቀበል"
+    "decline": "አትቀበል",
+    "free": "{type}፦ {count, plural, one {# ነፃ ክፍል} other {# ነፃ ክፍሎች}}",
+    "freeOther": "የተጠየቀው አልተገኘም፤ ግን {type}፦ {count, plural, one {# ነፃ ክፍል} other {# ነፃ ክፍሎች}}",
+    "none": "ለእነዚህ ቀናት ነፃ ክፍል የለም",
+    "passed": "የመግቢያው ቀን አልፏል",
+    "answerSms": "በኤስኤምኤስ መልስ",
+    "answerShare": "መልሱን አጋራ",
+    "replyYes": "ሰላም {name}፣ {hotel} ነው። ለ{when} ክፍል አለን ({type})።",
+    "replyPrice": "ጠቅላላ ዋጋው {total} ነው።",
+    "replyAsk": "እናስይዝልዎ?",
+    "replyNo": "ሰላም {name}፣ {hotel} ነው። ይቅርታ፣ ለ{when} ነፃ ክፍል የለንም። ሌሎች ቀናት የሚመችዎ ከሆነ ይንገሩን።"
   },
   "reports": {
     "title": "የክፍል ሙሌት እና ገቢ",

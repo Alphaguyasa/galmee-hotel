@@ -354,7 +354,17 @@
     "details": "{type}, keessummaa {adults}",
     "anyType": "Kutaa kamiyyuu",
     "confirm": "Kutaa qabi",
-    "decline": "Didi"
+    "decline": "Didi",
+    "free": "{type}: kutaa duwwaa {count}",
+    "freeOther": "Kan gaafatame hin jiru, garuu {type}: kutaa duwwaa {count}",
+    "none": "Guyyoota kanaaf kutaan duwwaan hin jiru",
+    "passed": "Guyyaan galuu darbeera",
+    "answerSms": "SMS'n deebisi",
+    "answerShare": "Deebii qoodi",
+    "replyYes": "Akkam {name}, {hotel} dha. {when}f kutaa isiniif qabna ({type}).",
+    "replyPrice": "Waliigalli gatii {total} dha.",
+    "replyAsk": "Isiniif qabnuu?",
+    "replyNo": "Akkam {name}, {hotel} dha. Dhiifama, {when}f kutaa duwwaa hin qabnu. Guyyaan biraa yoo isinii mijate nutti himaa."
   },
   "reports": {
     "title": "Guutinsa kutaa fi galii",
