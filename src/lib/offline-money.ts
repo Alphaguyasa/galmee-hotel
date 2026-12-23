@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { isIdPhotoPathFor } from "@/lib/id-photo";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 /**
  * Calls that may wait on this phone for the network. Payments and charges are idempotent on
@@ -22,7 +26,7 @@ export function waitingClean(entries: readonly { rpc: string; args: Record<strin
 }
 
 const uuid = z.string().uuid();
-const money = z.coerce.number().positive().max(100_000_000);
+const money = typed(z.coerce.number().positive().max(100_000_000));
 const text = (max: number) =>
   z
     .string()

@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 export const MIN_PASSWORD = 10;
 
@@ -52,7 +56,7 @@ export const newStaySchema = z
     checkOut: day,
     adults: z.coerce.number().int().min(1).max(20),
     children: z.coerce.number().int().min(0).max(20),
-    nightlyRate: z.union([z.literal(""), z.coerce.number().min(0).max(10_000_000)]).transform((v) => (v === "" ? undefined : v)),
+    nightlyRate: z.union([z.literal(""), typed(z.coerce.number().min(0).max(10_000_000))]).transform((v) => (v === "" ? undefined : v)),
     ratePlan: z.union([z.literal(""), uuid]).optional().transform((v) => v || undefined),
     source: z.enum(["walk_in", "phone", "website", "other"]),
     checkInNow: z.string().transform((v) => v === "on"),
@@ -110,7 +114,7 @@ export const changeStaySchema = z
     checkIn: z.union([z.literal(""), day]).transform((v) => v || undefined),
     checkOut: day,
     room: uuid,
-    nightlyRate: z.union([z.literal(""), z.coerce.number().min(0).max(10_000_000)]).transform((v) => (v === "" ? undefined : v)),
+    nightlyRate: z.union([z.literal(""), typed(z.coerce.number().min(0).max(10_000_000))]).transform((v) => (v === "" ? undefined : v)),
   })
   .refine((v) => !v.checkIn || v.checkOut > v.checkIn, { path: ["checkOut"] });
 
@@ -119,7 +123,7 @@ export const registerDaySchema = day.refine((v) => !Number.isNaN(Date.parse(`${v
 
 export const checkOutSchema = z.object({
   stay: uuid,
-  amount: z.coerce.number().min(0).max(100_000_000),
+  amount: typed(z.coerce.number().min(0).max(100_000_000)),
   method: z.enum(["cash", "telebirr", "cbe_birr", "bank", "other"]),
   reference: optionalText(80),
   leaveBalance: z.string().transform((v) => v === "on"),
@@ -128,12 +132,12 @@ export const checkOutSchema = z.object({
 export const roomTypeSchema = z.object({
   name: z.string().trim().min(1).max(80),
   capacity: z.coerce.number().int().min(1).max(20),
-  rate: z.coerce.number().min(0).max(10_000_000),
+  rate: typed(z.coerce.number().min(0).max(10_000_000)),
 });
 
 export const rateSchema = z.object({
   roomType: uuid,
-  rate: z.coerce.number().min(0).max(10_000_000),
+  rate: typed(z.coerce.number().min(0).max(10_000_000)),
 });
 
 const optionalDay = z.union([day, z.literal("")]);
@@ -141,7 +145,7 @@ const optionalDay = z.union([day, z.literal("")]);
 export const ratePlanSchema = z.object({
   roomType: uuid,
   name: z.string().trim().min(1).max(80),
-  rate: z.coerce.number().min(0).max(10_000_000),
+  rate: typed(z.coerce.number().min(0).max(10_000_000)),
   seasonFrom: optionalDay,
   seasonTo: optionalDay,
 });
@@ -154,7 +158,7 @@ export const ratePlanSeasonSchema = z.object({
 
 export const ratePlanPriceSchema = z.object({
   plan: uuid,
-  rate: z.coerce.number().min(0).max(10_000_000),
+  rate: typed(z.coerce.number().min(0).max(10_000_000)),
 });
 
 export const roomSchema = z.object({
@@ -186,7 +190,7 @@ export const telegramChat = z
 const optionalBirr = z
   .string()
   .trim()
-  .transform((v) => (v === "" ? undefined : Number(v.replace(/,/g, ""))))
+  .transform((v) => (v === "" ? undefined : Number(plainTyped(v))))
   .pipe(
     z
       .number()
@@ -225,11 +229,11 @@ export const guestEditSchema = z.object({
 /** A guest or company paying off (part of) what they owe on credit. */
 export const repaymentSchema = z.object({
   customer: uuid,
-  amount: z.coerce
+  amount: typed(z.coerce
     .number()
     .positive()
     .max(100_000_000)
-    .refine((v) => Math.round(v * 100) === v * 100),
+    .refine((v) => Math.round(v * 100) === v * 100)),
   method: z.enum(["cash", "telebirr", "cbe_birr", "bank", "other"]),
   reference: optionalText(80),
   clientRef: uuid,

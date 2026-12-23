@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CashGiven } from "@/components/galmee/cash-given";
@@ -27,12 +28,12 @@ export function PayFields({ id, label, owed, start = "" }: { id: string; label: 
     return () => form?.removeEventListener("reset", empty);
   }, []);
 
-  const amount = /^\d{1,9}(\.\d{1,2})?$/.test(text.trim()) ? Number(text) : 0;
+  const amount = typedNumber(text) ?? 0;
   return (
     <div ref={box} className="grid grid-cols-2 gap-3">
       <div className="grid content-start gap-2">
         <Label htmlFor={`${id}Amount`}>{label}</Label>
-        <Input id={`${id}Amount`} name="amount" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value.replace(/,/g, ""))} className="num" required />
+        <Input id={`${id}Amount`} name="amount" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} className="num" required />
       </div>
       <MethodFields id={id} onMethod={setMethod} />
       {owed > 0 && amount !== owed ? (
