@@ -2,10 +2,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AppShell } from "@/components/app-shell";
 import { BillingFrame } from "@/components/billing/billing-frame";
 import { BillingBanner } from "@/components/galmee/billing-banner";
+import { PageKeeper } from "@/components/galmee/page-keeper";
 import { getSession } from "@/server/dal/session";
 
+/** Screens needed without a network, kept on the phone even before they are opened. */
+const KEEP = ["/"];
+
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const [{ profile, tenant }, tRoles, locale] = await Promise.all([getSession(), getTranslations("roles"), getLocale()]);
+  const [{ userId, profile, tenant }, tRoles, locale] = await Promise.all([getSession(), getTranslations("roles"), getLocale()]);
   const canManage = profile.role !== "staff";
   return (
     <BillingFrame tenantId={tenant.id}>
@@ -18,6 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         canManage={canManage}
         notice={<BillingBanner lang={locale} howToPayHref={canManage ? "/subscription#pay" : undefined} />}
       >
+        <PageKeeper userId={userId} always={KEEP} />
         {children}
       </AppShell>
     </BillingFrame>
