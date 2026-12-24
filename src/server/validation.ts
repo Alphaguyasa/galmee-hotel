@@ -106,6 +106,19 @@ export const payTogetherSchema = z.object({
 
 export const leaveTogetherSchema = z.object({ stay: uuid, rooms: z.array(uuid).min(1).max(31) });
 
+export const waitingSchema = z
+  .object({
+    guestName: z.string().trim().min(2).max(120),
+    guestPhone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
+    roomType: z.union([z.literal(""), uuid]).transform((v) => v || undefined),
+    checkIn: day,
+    checkOut: day,
+    adults: z.coerce.number().int().min(1).max(20),
+    note: optionalText(200),
+  })
+  .refine((v) => v.checkOut > v.checkIn && Date.parse(v.checkOut) - Date.parse(v.checkIn) <= 60 * 86_400_000, { path: ["checkOut"] });
+export const peopleSchema = z.object({ stay: uuid, adults: z.coerce.number().int().min(1).max(20), children: z.coerce.number().int().min(0).max(20) });
+
 export const reopenStaySchema = z.object({ stay: uuid, reason: z.string().trim().min(3).max(200) });
 export const reversePaymentSchema = z.object({ stay: uuid, payment: uuid, reason: z.string().trim().min(3).max(200) });
 

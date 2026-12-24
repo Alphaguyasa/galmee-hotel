@@ -1128,6 +1128,25 @@
     "back": "Back to the guest",
     "leaveTitle": "Check out rooms together",
     "unsettled": "Not settled yet, room {rooms}: take the payment first, or open the room.",
-    "leaveSave": "{count, plural, =0 {Check out} one {Check out # room} other {Check out # rooms}}"
+    "leaveSave": "{count, plural, =0 {Check out} one {Check out # room} other {Check out # rooms}}",
+    "peopleSave": "Save the number of people",
+    "peopleSaved": "Saved."
+  },
+  "waiting": {
+    "link": "Waiting list",
+    "title": "Waiting list",
+    "intro": "People who asked for days when the house was full, who asked first on top. When a room becomes free it is shown here.",
+    "empty": "Nobody is waiting.",
+    "anyType": "any room",
+    "asked": "asked on {date}",
+    "freeNow": "A room is free now. Call, then book:",
+    "stillFull": "Still full for these days.",
+    "drop": "No longer needed",
+    "addTitle": "Put somebody on the list",
+    "type": "Kind of room",
+    "note": "Note (optional)",
+    "save": "Put on the list",
+    "saved": "On the list.",
+    "desk": "{count, plural, one {# waiting for a room} other {# waiting for a room}}{free, plural, =0 {} other {, a room is free for #}}"
   }
 }

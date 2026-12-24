@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, BedDouble, FileText } from "lucide-react";
+import { ArrowLeft, BedDouble, Clock, FileText } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { DateField } from "@/components/hotel/fields";
@@ -14,6 +14,7 @@ import { addDays, addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { listBoardStays, listOfferRooms, listRatePlans } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { hasWaitlist } from "@/server/dal/waitlist";
 
 /** The question on the phone: which rooms are free from one day to another, and for how much. */
 export default async function FreeRoomsPage({ searchParams }: { searchParams: Promise<{ checkIn?: string; checkOut?: string }> }) {
@@ -21,12 +22,14 @@ export default async function FreeRoomsPage({ searchParams }: { searchParams: Pr
   const today = addisToday();
   const { checkIn, checkOut } = askedDays(params.checkIn, params.checkOut, today, addDays);
   const nights = daysBetween(checkOut, checkIn);
-  const [{ tenant }, { types, rooms }, stays, rates, t, locale] = await Promise.all([
+  const [{ tenant }, { types, rooms }, stays, rates, canWait, t, tWaiting, locale] = await Promise.all([
     getSession(),
     listOfferRooms(),
     listBoardStays(checkIn, nights, today),
     listRatePlans(),
+    hasWaitlist(),
     getTranslations("freeRooms"),
+    getTranslations("waiting"),
     getLocale() as Promise<Locale>,
   ]);
   const list = offers(types, rooms, stays, rates, checkIn, checkOut);
@@ -106,6 +109,12 @@ export default async function FreeRoomsPage({ searchParams }: { searchParams: Pr
       {free.reduce((n, o) => n + o.free.length, 0) > 1 ? (
         <Link href={`/stays/group?checkIn=${checkIn}&checkOut=${checkOut}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 bg-card whitespace-normal")}>
           {t("several")}
+        </Link>
+      ) : null}
+      {canWait ? (
+        <Link href={`/waiting?checkIn=${checkIn}&checkOut=${checkOut}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+          <Clock aria-hidden />
+          {tWaiting("link")}
         </Link>
       ) : null}
       <Link href={`/proforma?checkIn=${checkIn}&checkOut=${checkOut}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 bg-card whitespace-normal")}>

@@ -1128,6 +1128,25 @@
     "back": "Gara keessummaatti deebi'i",
     "leaveTitle": "Kutaalee walitti baasuu",
     "unsettled": "Herregni hin cufamne, kutaa {rooms}: dura kaffaltii fudhadhu, ykn kutaa sana bani.",
-    "leaveSave": "{count, plural, =0 {Baasi} other {Kutaa # baasi}}"
+    "leaveSave": "{count, plural, =0 {Baasi} other {Kutaa # baasi}}",
+    "peopleSave": "Baay'ina namootaa olkaa'i",
+    "peopleSaved": "Olkaa'ameera."
+  },
+  "waiting": {
+    "link": "Tarree eegdotaa",
+    "title": "Tarree eegdotaa",
+    "intro": "Namoota guyyoota manni guutuu turetti kutaa gaafatan; kan dura gaafate gubbaa irra jira. Kutaan yoo bane asitti mul'ata.",
+    "empty": "Namni eegu hin jiru.",
+    "anyType": "kutaa kamiyyuu",
+    "asked": "{date} kan gaafate",
+    "freeNow": "Amma kutaan duwwaan jira. Bilbili, achiin booda qabi:",
+    "stillFull": "Guyyoota kanaaf ammallee guutuu dha.",
+    "drop": "Si'achi hin barbaachisu",
+    "addTitle": "Nama tarree irratti dabali",
+    "type": "Gosa kutaa",
+    "note": "Yaadannoo (filannoo)",
+    "save": "Tarree irratti dabali",
+    "saved": "Tarree irra jira.",
+    "desk": "Namoota {count} kutaa eegan{free, plural, =0 {} other {, #f kutaan duwwaan jira}}"
   }
 }

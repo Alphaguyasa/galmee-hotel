@@ -7,6 +7,7 @@ import {
   checkOutAction,
   reverseChargeAction,
 } from "@/actions/stays";
+import { setPeopleAction } from "@/actions/waitlist";
 import { ActionForm } from "@/components/hotel/action-form";
 import { DateField, SelectField } from "@/components/hotel/fields";
 import { IdPhotoField } from "@/components/hotel/id-photo-field";
@@ -43,6 +44,7 @@ import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
 import { getRegisterSuggestions, getSiteSettings, getStay, hadOtherRooms, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { hasWaitlist } from "@/server/dal/waitlist";
 import { uuidParam } from "@/server/validation";
 
 export default async function StayPage({ params }: { params: Promise<{ id: string }> }) {
@@ -69,6 +71,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const [deposit, depositSettings, site] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings(), getSiteSettings()]) : [null, null, null];
   const open = stay.status === "reserved" || stay.status === "in_house";
   const rooms = await listRooms();
+  const canSetPeople = open && (await hasWaitlist());
   const changes = await listStayChanges(id, rooms);
   const longer = stay.status === "in_house" ? oneMoreNight(stay.checkOut, today, await nextArrivalInRoom(stay)) : null;
   const reopens = await listStayReopens(id);
@@ -232,6 +235,23 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
               ) : null}
               <p className="text-sm text-muted-foreground">{t(stay.status === "in_house" ? "changeHintIn" : "changeHint")}</p>
             </ActionForm>
+            {canSetPeople ? (
+              <div className="mt-4 border-t pt-4">
+                <ActionForm key={`${stay.adults}|${stay.children}`} action={setPeopleAction} submitLabel={tTogether("peopleSave")} doneLabel={tTogether("peopleSaved")} variant="outline">
+                  <input type="hidden" name="stay" value={stay.id} />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="grid gap-2">
+                      <Label htmlFor="peopleAdults">{t("adults")}</Label>
+                      <Input id="peopleAdults" name="adults" type="number" inputMode="numeric" min={1} max={20} defaultValue={stay.adults} required className="num" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="peopleChildren">{t("children")}</Label>
+                      <Input id="peopleChildren" name="children" type="number" inputMode="numeric" min={0} max={20} defaultValue={stay.children} required className="num" />
+                    </div>
+                  </div>
+                </ActionForm>
+              </div>
+            ) : null}
           </div>
         </details>
       ) : null}

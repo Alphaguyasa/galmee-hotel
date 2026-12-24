@@ -6,6 +6,7 @@ import * as hotel from "@/server/dal/hotel";
 import { reopenStay } from "@/server/dal/stay-reopens";
 import { changeStay } from "@/server/dal/stay-changes";
 import { getUserId } from "@/server/dal/session";
+import { closeWaiting } from "@/server/dal/waitlist";
 import {
   changeStaySchema,
   checkOutSchema,
@@ -40,6 +41,9 @@ export async function createStayAction(_prev: ActionState, formData: FormData): 
   if (!result.ok) return { error: result.error };
   revalidatePath("/");
   revalidatePath("/requests");
+  // Came from the waiting list: the room is booked, whatever becomes of the line.
+  const waiting = String(formData.get("waiting") ?? "");
+  if (uuidParam.safeParse(waiting).success) await closeWaiting(waiting, "booked").catch(() => undefined);
   redirect(`/stays/${result.data}`);
 }
 

@@ -13,9 +13,10 @@ import { addDays, addisToday, firstFreeRoom } from "@/lib/room-board";
 import { extraRateOptions } from "@/lib/rate-plans";
 import { getRequest, getStay, listBoardStays, listRatePlans, listRoomRates, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { listWaiting } from "@/server/dal/waitlist";
 import { dayParam, uuidParam } from "@/server/validation";
 
-export default async function NewStayPage({ searchParams }: { searchParams: Promise<{ room?: string; in?: string; out?: string; request?: string; with?: string }> }) {
+export default async function NewStayPage({ searchParams }: { searchParams: Promise<{ room?: string; in?: string; out?: string; request?: string; with?: string; waiting?: string }> }) {
   const params = await searchParams;
   const today = addisToday();
   const request = uuidParam.safeParse(params.request).success ? await getRequest(params.request!) : null;
@@ -23,6 +24,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
   const companion = !request && uuidParam.safeParse(params.with).success ? await getStay(params.with!) : null;
   const checkIn = request?.checkIn ?? (companion ? (companion.checkIn > today ? companion.checkIn : today) : null) ?? (dayParam.safeParse(params.in).success && params.in! >= today ? params.in! : today);
   const checkOut = request?.checkOut ?? (companion && companion.checkOut > checkIn ? companion.checkOut : dayParam.safeParse(params.out).success && params.out! > checkIn ? params.out! : addDays(checkIn, 1));
+  const waiting = uuidParam.safeParse(params.waiting).success ? ((await listWaiting(today)) ?? []).find((w) => w.id === params.waiting) : undefined;
   const [{ profile }, rooms, rates, ratePlans, t, locale] = await Promise.all([
     getSession(),
     listRooms(),
@@ -52,6 +54,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t(companion ? "anotherRoom" : "newTitle")}</h1>
       <ActionForm action={createStayAction} submitLabel={t("save")}>
         <input type="hidden" name="request" value={request?.id ?? ""} />
+        {waiting ? <input type="hidden" name="waiting" value={waiting.id} /> : null}
         <SelectField name="room" label={t("room")} defaultValue={preferred} options={options} />
         {companion ? (
           <>
@@ -64,7 +67,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
             </p>
           </>
         ) : (
-          <GuestFields label={t("guestName")} name={request?.guestName} phone={request?.phone} />
+          <GuestFields label={t("guestName")} name={request?.guestName ?? waiting?.guestName} phone={request?.phone ?? waiting?.guestPhone ?? undefined} />
         )}
         <div className="grid gap-3 sm:grid-cols-2">
           <DateField name="checkIn" label={t("checkIn")} defaultValue={checkIn} min={today} />
@@ -73,7 +76,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
         <div className="grid grid-cols-2 gap-3">
           <div className="grid gap-2">
             <Label htmlFor="adults">{t("adults")}</Label>
-            <Input id="adults" name="adults" type="number" inputMode="numeric" min={1} max={20} defaultValue={request?.adults ?? 1} required />
+            <Input id="adults" name="adults" type="number" inputMode="numeric" min={1} max={20} defaultValue={request?.adults ?? waiting?.adults ?? 1} required />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="children">{t("children")}</Label>
@@ -83,7 +86,7 @@ export default async function NewStayPage({ searchParams }: { searchParams: Prom
         <SelectField
           name="source"
           label={t("source")}
-          defaultValue={request ? "website" : (companion?.source ?? "walk_in")}
+          defaultValue={request ? "website" : waiting ? "phone" : (companion?.source ?? "walk_in")}
           options={(["walk_in", "phone", "website", "other"] as const).map((s) => ({ value: s, label: t(`sources.${s}`) }))}
         />
         {extraRates.length > 0 ? (

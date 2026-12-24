@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeft, LogIn, LogOut, MessageSquareText, Phone, Wallet } from "lucide-react";
+import { ChevronLeft, Clock, LogIn, LogOut, MessageSquareText, Phone, Wallet } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { PrintButton } from "@/components/hotel/print-button";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,11 +12,12 @@ import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { getDeskLists, type DeskStayDTO } from "@/server/dal/desk";
 import { getSession } from "@/server/dal/session";
+import { listWaiting } from "@/server/dal/waitlist";
 
 /** Reception's list for today: who leaves and what they owe, who arrives, who comes tomorrow. */
 export default async function DeskPage() {
   const today = addisToday();
-  const [{ profile, tenant }, lists, t, tm, locale] = await Promise.all([getSession(), getDeskLists(today), getTranslations("desk"), getTranslations("guestMessages"), getLocale() as Promise<Locale>]);
+  const [{ profile, tenant }, lists, waiting, t, tm, tWaiting, locale] = await Promise.all([getSession(), getDeskLists(today), listWaiting(today), getTranslations("desk"), getTranslations("guestMessages"), getTranslations("waiting"), getLocale() as Promise<Locale>]);
   const birr = (n: number) => formatBirr(n, locale);
 
   const row = (s: DeskStayDTO & { late?: number }, kind: "leaving" | "arriving") => (
@@ -70,6 +71,12 @@ export default async function DeskPage() {
           <MessageSquareText aria-hidden />
           {tm("link")}
         </Link>
+        {waiting?.length ? (
+          <Link href="/waiting" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 h-auto min-h-11 w-fit bg-card whitespace-normal print:hidden")}>
+            <Clock aria-hidden />
+            {tWaiting("desk", { count: waiting.length, free: waiting.filter((w) => w.free.length > 0).length })}
+          </Link>
+        ) : null}
       </div>
 
       <section className="grid gap-2" aria-labelledby="leaving">

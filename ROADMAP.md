@@ -189,3 +189,5 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] The desk list of the day on paper (who leaves and owes, who comes, phone numbers), for the shift and for when the power is out
 - [x] Setting up in minutes: a whole floor of rooms typed in one go ("101-110, 201"), shown before it is saved; a room or a kind of room typed wrong is corrected (number, floor, kind, name, beds), and each kind has its text on the website
 - [x] Something to repair in a room: written on the room's page, closed for guests if need be, and on the housekeeping sheet every day until it is done
+- [ ] A waiting list for full days: name, days and phone; it shows for whom a room is free now, and one tap books it. The screens are ready and appear once the change is in the database
+- [ ] The number of people on a stay can be changed (breakfast list, registration card). The screens are ready and appear once the change is in the database
