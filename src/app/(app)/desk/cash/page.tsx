@@ -8,6 +8,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr } from "@/lib/money";
 import { addDays, addisToday } from "@/lib/room-board";
+import { listCashMoves } from "@/server/dal/cash-moves";
 import { getCashDay } from "@/server/dal/cash-day";
 import { getSession } from "@/server/dal/session";
 import { registerDaySchema } from "@/server/validation";
@@ -17,8 +18,9 @@ export default async function CashDayPage({ searchParams }: { searchParams: Prom
   const today = addisToday();
   const parsed = registerDaySchema.safeParse((await searchParams).day);
   const day = parsed.success && parsed.data <= today ? parsed.data : today;
-  const [{ cash, names, mine }, { tenant }, t, tDesk, locale] = await Promise.all([
+  const [{ cash, names, mine }, moves, { tenant }, t, tDesk, locale] = await Promise.all([
     getCashDay(day),
+    listCashMoves(day, day),
     getSession(),
     getTranslations("stay"),
     getTranslations("desk"),
@@ -41,6 +43,8 @@ export default async function CashDayPage({ searchParams }: { searchParams: Prom
         nextHref={day === today ? null : href(addDays(day, 1))}
         mine={mine}
         names={names}
+        moves={moves}
+        movesHref="/money-out"
         methodName={(key) => (t.has(`methods.${key}`) ? t(`methods.${key}`) : null)}
         currentLabel={tDesk("staysMoney")}
         birr={(n) => formatBirr(n, locale)}

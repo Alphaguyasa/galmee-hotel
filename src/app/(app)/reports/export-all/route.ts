@@ -1,7 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { addisToday } from "@/lib/room-board";
+import { cashMoveSheet } from "@/lib/galmee/cash-moves";
 import { tenantExportSheets } from "@/lib/tenant-export";
 import { buildXlsx } from "@/lib/xlsx";
+import { listCashMoves } from "@/server/dal/cash-moves";
 import { EXPORT_ROW_CAP, exportTenantData } from "@/server/dal/export";
 
 /** Every record of this hotel as one Excel workbook. Owner only (checked in the DAL). */
@@ -23,7 +25,8 @@ export async function GET() {
     idType: from("idTypes"),
   };
   const sheets = tenantExportSheets(result.data, (key, values) => t(key, values), labels, new Date().toISOString(), EXPORT_ROW_CAP);
-  const file = buildXlsx(sheets);
+  const moves = cashMoveSheet(await listCashMoves("2020-01-01", addisToday()), await getLocale());
+  const file = buildXlsx([...sheets, moves]);
 
   return new Response(file.buffer as ArrayBuffer, {
     headers: {

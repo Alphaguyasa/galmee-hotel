@@ -239,6 +239,76 @@ export type Database = {
           },
         ]
       }
+      cash_moves: {
+        Row: {
+          amount: number
+          business_date: string
+          category: string | null
+          client_ref: string | null
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"]
+          note: string | null
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_date: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          business_date?: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       credit_ledger: {
         Row: {
           amount: number
@@ -509,6 +579,52 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "ht_stays"
             referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
+      ht_house: {
+        Row: {
+          breakfast: string | null
+          leave_by: string | null
+          notes: string | null
+          tenant_id: string
+          updated_at: string
+          wifi_name: string | null
+          wifi_password: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          breakfast?: string | null
+          leave_by?: string | null
+          notes?: string | null
+          tenant_id?: string
+          updated_at?: string
+          wifi_name?: string | null
+          wifi_password?: string | null
+        }
+        Update: {
+          breakfast?: string | null
+          leave_by?: string | null
+          notes?: string | null
+          tenant_id?: string
+          updated_at?: string
+          wifi_name?: string | null
+          wifi_password?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ht_house_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "ht_house_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1190,6 +1306,74 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "ht_stays"
             referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
+      ht_stay_reopens: {
+        Row: {
+          balance: number
+          charges_total: number
+          checked_out_at: string
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          paid_total: number
+          reason: string
+          room_total: number
+          stay_id: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance: number
+          charges_total: number
+          checked_out_at: string
+          created_at?: string
+          created_by: string
+          created_by_name?: string | null
+          id?: string
+          paid_total: number
+          reason: string
+          room_total: number
+          stay_id: string
+          tenant_id: string
+        }
+        Update: {
+          balance?: number
+          charges_total?: number
+          checked_out_at?: string
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          paid_total?: number
+          reason?: string
+          room_total?: number
+          stay_id?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ht_stay_reopens_stay_id_fkey"
+            columns: ["stay_id"]
+            isOneToOne: false
+            referencedRelation: "ht_stays"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ht_stay_reopens_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "ht_stay_reopens_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2155,6 +2339,33 @@ export type Database = {
         Args: { p_amount: number; p_months: number; p_reference: string }
         Returns: string
       }
+      cash_move_record: {
+        Args: {
+          p_amount: number
+          p_category?: string
+          p_client_ref?: string
+          p_day?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+        }
+        Returns: string
+      }
+      cash_move_void: {
+        Args: { p_move: string; p_reason: string }
+        Returns: undefined
+      }
+      cash_moves_by_day: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          cash_in: number
+          cash_out: number
+          day: string
+          expenses: number
+          taken_by_owner: number
+          to_bank: number
+        }[]
+      }
       create_tenant: {
         Args: {
           p_full_name: string
@@ -2301,6 +2512,10 @@ export type Database = {
           room_number: string
           stay_id: string
         }[]
+      }
+      ht_reopen_stay: {
+        Args: { p_reason: string; p_stay: string }
+        Returns: undefined
       }
       ht_request_deposit: {
         Args: { p_amount?: number; p_stay: string }
