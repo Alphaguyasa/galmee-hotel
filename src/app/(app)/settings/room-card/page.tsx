@@ -1,17 +1,24 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
 import { ReceiptQr } from "@/components/galmee/receipt-qr";
+import { PaperLang } from "@/components/hotel/paper-lang";
 import { PrintButton } from "@/components/hotel/print-button";
+import type { Locale } from "@/i18n/config";
+import { paperLang } from "@/lib/guest-date";
 import { houseIsEmpty, wifiCode } from "@/lib/house";
 import { getHouse } from "@/server/dal/house";
 import { getSession } from "@/server/dal/session";
 
 /** A card to print and leave in every room: the Wi-Fi with a code the camera reads, breakfast, and when to leave. */
-export default async function RoomCardPage() {
-  const [house, { tenant }, t] = await Promise.all([getHouse(), getSession(), getTranslations("house")]);
+export default async function RoomCardPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
+  const [{ lang }, house, { tenant }, screen, tCommon, screenLang] = await Promise.all([
+    searchParams, getHouse(), getSession(), getTranslations("house"), getTranslations("common"), getLocale() as Promise<Locale>,
+  ]);
   if (houseIsEmpty(house)) notFound();
+  const locale = paperLang(lang, screenLang);
+  const t = await getTranslations({ locale, namespace: "house" });
   const lines: [string, string][] = [];
   if (house.breakfast) lines.push([t("breakfast"), house.breakfast]);
   if (house.leaveBy) lines.push([t("leaveBy"), house.leaveBy]);
@@ -20,9 +27,10 @@ export default async function RoomCardPage() {
     <div className="grid max-w-md grid-cols-1 gap-4">
       <Link href="/settings#house" className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-medium text-primary print:hidden">
         <ChevronLeft className="size-4" aria-hidden />
-        {t("title")}
+        {screen("title")}
       </Link>
-      <article className="grid gap-5 rounded-md border bg-card p-6 text-center">
+      <PaperLang href="/settings/room-card" lang={locale} label={tCommon("language")} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-6 text-center">
         <h1 className="text-2xl font-bold break-words">{tenant.name}</h1>
         {house.wifiName ? (
           <section className="grid gap-2" aria-label="Wi-Fi">
@@ -54,7 +62,7 @@ export default async function RoomCardPage() {
         ) : null}
         {house.notes ? <p className="border-t pt-4 break-words whitespace-pre-line">{house.notes}</p> : null}
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={screen("print")} />
     </div>
   );
 }

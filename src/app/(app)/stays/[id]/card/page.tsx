@@ -2,29 +2,36 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/hotel/paper-lang";
 import { PrintButton } from "@/components/hotel/print-button";
 import type { Locale } from "@/i18n/config";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { guestDate, paperLang } from "@/lib/guest-date";
 import { formatBirr } from "@/lib/money";
 import { getStay, getStayTravel } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 /** The registration card a guest signs at check-in, filled from the stay; what is not known yet is left as a line to write on. */
-export default async function RegistrationCardPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function RegistrationCardPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lang?: string }> }) {
+  const [{ id }, { lang }] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
-  const [stay, travel, { tenant }, t, ts, tr, locale] = await Promise.all([
+  const [stay, travel, { tenant }, tCard, tCommon, screen] = await Promise.all([
     getStay(id),
     getStayTravel(id),
     getSession(),
     getTranslations("regCard"),
-    getTranslations("stay"),
-    getTranslations("register"),
+    getTranslations("common"),
     getLocale() as Promise<Locale>,
   ]);
   if (!stay || stay.status === "cancelled" || stay.status === "no_show") notFound();
-  const date = (iso: string) => `${formatEthiopianDate(iso, locale)} (${iso})`;
+  // The guest signs it, so it is in a language the guest reads.
+  const locale = paperLang(lang, screen);
+  const [t, ts, tr] = await Promise.all([
+    getTranslations({ locale, namespace: "regCard" }),
+    getTranslations({ locale, namespace: "stay" }),
+    getTranslations({ locale, namespace: "register" }),
+  ]);
+  const date = (iso: string) => (locale === "en" ? guestDate(iso, locale) : `${guestDate(iso, locale)} (${iso})`);
   const birr = (n: number) => formatBirr(n, locale);
 
   const guest: [string, string | null][] = [
@@ -53,7 +60,8 @@ export default async function RegistrationCardPage({ params }: { params: Promise
         <ChevronLeft className="size-4" aria-hidden />
         {stay.guestName}
       </Link>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-6 print:border-0 print:p-12">
+      <PaperLang href={`/stays/${id}/card`} lang={locale} label={tCommon("language")} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-6 print:border-0 print:p-12">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           <h1 className="font-semibold">{t("title")}</h1>
@@ -66,7 +74,7 @@ export default async function RegistrationCardPage({ params }: { params: Promise
           <p className="border-t border-foreground pt-1 text-sm">{tr("signature")}</p>
         </div>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={tCard("print")} />
     </div>
   );
 }

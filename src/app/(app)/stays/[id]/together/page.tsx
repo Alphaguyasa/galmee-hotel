@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { PaperLang } from "@/components/hotel/paper-lang";
 import { PrintButton } from "@/components/hotel/print-button";
 import type { Locale } from "@/i18n/config";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { guestDate, paperLang } from "@/lib/guest-date";
 import { groupBill } from "@/lib/group-bill";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/room-board";
@@ -14,22 +15,24 @@ import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 /** One bill for a group: every room this guest has at the same time, what it cost, what was paid, what is still owed. */
-export default async function GroupBillPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function GroupBillPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lang?: string }> }) {
+  const [{ id }, { lang }] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
   const stay = await getStay(id);
   if (!stay || stay.status === "cancelled" || stay.status === "no_show") notFound();
-  const [bills, { tenant }, site, t, ts, locale] = await Promise.all([
+  const [bills, { tenant }, site, tBill, tCommon, screen] = await Promise.all([
     listRoomBills(stay),
     getSession(),
     getSiteSettings(),
     getTranslations("groupBill"),
-    getTranslations("stay"),
+    getTranslations("common"),
     getLocale() as Promise<Locale>,
   ]);
+  const locale = paperLang(lang, screen);
+  const [t, ts] = await Promise.all([getTranslations({ locale, namespace: "groupBill" }), getTranslations({ locale, namespace: "stay" })]);
   const bill = groupBill(bills);
   const birr = (n: number) => formatBirr(n, locale);
-  const day = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
+  const day = (d: string) => guestDate(d, locale, { withEra: false });
   const totals: [string, number][] = [
     [ts("roomTotal"), bill.room],
     [ts("charges"), bill.charges],
@@ -49,7 +52,8 @@ export default async function GroupBillPage({ params }: { params: Promise<{ id: 
         <ChevronLeft className="size-4" aria-hidden />
         {stay.guestName}
       </Link>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-6 print:border-0 print:p-8">
+      <PaperLang href={`/stays/${id}/together`} lang={locale} label={tCommon("language")} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-6 print:border-0 print:p-8">
         <header className="grid gap-1 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           {site?.address || site?.phone ? <p className="num text-sm">{[site.address, site.phone].filter(Boolean).join(" · ")}</p> : null}
@@ -98,9 +102,9 @@ export default async function GroupBillPage({ params }: { params: Promise<{ id: 
         </dl>
         {bill.rooms.some((r) => r.checkOut > addisToday()) ? <p className="text-sm text-muted-foreground">{t("soFar")}</p> : null}
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={tBill("print")} />
       <span className="print:hidden">
-        <ShareTextButton lang={locale} label={t("share")} text={text} />
+        <ShareTextButton lang={screen} label={tBill("share")} text={text} />
       </span>
     </div>
   );

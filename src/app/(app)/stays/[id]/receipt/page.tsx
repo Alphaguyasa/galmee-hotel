@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview } from "@/components/galmee/receipt-preview";
+import { PaperLang } from "@/components/hotel/paper-lang";
 import { PaperSwitch, paperFromParam } from "@/components/hotel/paper-switch";
 import { PrintButton } from "@/components/hotel/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { guestDate, paperLang } from "@/lib/guest-date";
 import { buildFolio, folioText, telegramShareUrl, type FolioLabels } from "@/lib/folio";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -19,18 +20,23 @@ export default async function ReceiptPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ paper?: string }>;
+  searchParams: Promise<{ paper?: string; lang?: string }>;
 }) {
-  const [{ id }, { paper: paperParam }] = await Promise.all([params, searchParams]);
+  const [{ id }, { paper: paperParam, lang: langParam }] = await Promise.all([params, searchParams]);
   const paper = paperFromParam(paperParam);
   if (!uuidParam.safeParse(id).success) notFound();
-  const [stay, { tenant }, t, locale] = await Promise.all([
+  const [stay, { tenant }, ts, tCommon, screen] = await Promise.all([
     getStay(id),
     getSession(),
     getTranslations("stay"),
+    getTranslations("common"),
     getLocale() as Promise<Locale>,
   ]);
   if (!stay) notFound();
+  // The paper is for the guest, the screen for reception.
+  const locale = paperLang(langParam, screen);
+  const t = await getTranslations({ locale, namespace: "stay" });
+  const here = `/stays/${id}/receipt`;
 
   const labels: FolioLabels = {
     title: t("receipt"),
@@ -50,35 +56,38 @@ export default async function ReceiptPage({
     labels,
     {
       birr: (n) => formatBirr(n, locale),
-      date: (d) => formatEthiopianDate(d, locale),
-      shortDate: (d) => formatEthiopianDate(d, locale, { withEra: false }),
+      date: (d) => guestDate(d, locale),
+      shortDate: (d) => guestDate(d, locale, { withEra: false }),
     },
     new Date(),
   );
 
   return (
     <div className={cn("grid gap-4", paper === 80 ? "max-w-md" : "max-w-sm")}>
-      <p className="text-sm text-muted-foreground print:hidden">{t("receiptHint")}</p>
-      <PaperSwitch href={`/stays/${id}/receipt`} paper={paper} label={t("paperWidth")} />
-      <ReceiptPreview
-        paper={paper}
-        tenantName={tenant.name}
-        title={folio.title}
-        dateLabel={folio.dateLabel}
-        details={[folio.number, ...folio.details]}
-        lines={folio.lines}
-        totals={folio.totals}
-        footer={folio.footer}
-      />
+      <p className="text-sm text-muted-foreground print:hidden">{ts("receiptHint")}</p>
+      <PaperSwitch href={locale === screen ? here : `${here}?lang=${locale}`} paper={paper} label={ts("paperWidth")} />
+      <PaperLang href={paper === 80 ? `${here}?paper=80` : here} lang={locale} label={tCommon("language")} />
+      <div lang={locale}>
+        <ReceiptPreview
+          paper={paper}
+          tenantName={tenant.name}
+          title={folio.title}
+          dateLabel={folio.dateLabel}
+          details={[folio.number, ...folio.details]}
+          lines={folio.lines}
+          totals={folio.totals}
+          footer={folio.footer}
+        />
+      </div>
       <div className="grid gap-2 sm:grid-cols-2 print:hidden">
-        <PrintButton label={t("print")} />
+        <PrintButton label={ts("print")} />
         <a
           href={telegramShareUrl(folioText(folio, tenant.name))}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card")}
         >
-          {t("sendTelegram")}
+          {ts("sendTelegram")}
         </a>
       </div>
     </div>

@@ -184,3 +184,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 - [x] All rooms of a group checked in from one sheet: the document once, another number where somebody else answers for a room; works without a network like a single check-in; a room that is refused is named and the others are in
 - [x] Paid rooms of a group closed together, straight to the one bill for all of them; rooms that still owe are named and stay open
+- [x] Texts and papers in the language the guest reads, whatever the screen is in: booking text, welcome text, receipt, bill for all rooms, registration card, room card; in English every day also stands in the guest's own calendar

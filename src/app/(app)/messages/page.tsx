@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { PhoneMessage } from "@/lib/galmee/phone-messages";
 import { comingMessages, lateMessages, MESSAGE_LANGS, owedMessages } from "@/lib/guest-messages";
+import { LANG_NAMES } from "@/lib/guest-date";
 import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { getDeskLists } from "@/server/dal/desk";
@@ -15,7 +16,6 @@ import { getSession } from "@/server/dal/session";
 
 const ABOUT = ["tomorrow", "late", "owed"] as const;
 const NONE = { tomorrow: "noneTomorrow", late: "noneLate", owed: "noneOwed" } as const;
-const LANG_NAMES = { am: "አማርኛ", om: "Afaan Oromoo", en: "English" } as const;
 
 /** Written and ready, sent from the hotel's own phone one tap at a time. */
 export default async function GuestMessagesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

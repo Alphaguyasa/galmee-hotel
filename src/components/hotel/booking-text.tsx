@@ -1,8 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { SendText } from "@/components/galmee/send-text";
+import { GuestText } from "@/components/hotel/guest-text";
 import type { Locale } from "@/i18n/config";
 import { formatClock } from "@/lib/clock";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { guestDate } from "@/lib/guest-date";
 import { formatBirr } from "@/lib/money";
 import type { DepositDTO, DepositSettingsDTO } from "@/server/dal/deposits";
 import type { SiteSettingsDTO } from "@/server/dal/hotel";
@@ -23,29 +23,32 @@ export async function BookingText({
   deposit: DepositDTO | null;
   settings: DepositSettingsDTO | null;
 }) {
-  const [t, locale] = await Promise.all([getTranslations("bookingText"), getLocale() as Promise<Locale>]);
-  const day = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
-  const text = [
-    t("hello", { name: stay.guestName, hotel }),
-    t("days", { from: day(stay.checkIn), to: day(stay.checkOut), nights: stay.nights }),
-    t("room", { type: stay.roomTypeName, total: formatBirr(stay.roomTotal, locale) }),
-    otherRooms > 0 ? t("others", { count: otherRooms }) : null,
-    deposit?.status === "requested" && settings?.telebirrNumber
-      ? t("deposit", { amount: formatBirr(deposit.amount, locale), number: settings.telebirrNumber, code: deposit.code, when: `${day(deposit.expiresAt)} ${formatClock(deposit.expiresAt)}` })
-      : null,
-    deposit?.status === "paid" ? t("depositPaid", { amount: formatBirr(deposit.amount, locale) }) : null,
-    [site?.address, site?.phone].filter(Boolean).join(" · ") || null,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
+  const [screen, tCommon, screenLang] = await Promise.all([getTranslations("bookingText"), getTranslations("common"), getLocale() as Promise<Locale>]);
+  const write = async (locale: Locale) => {
+    const t = await getTranslations({ locale, namespace: "bookingText" });
+    const day = (d: string) => guestDate(d, locale, { withEra: false });
+    return [
+      t("hello", { name: stay.guestName, hotel }),
+      t("days", { from: day(stay.checkIn), to: day(stay.checkOut), nights: stay.nights }),
+      t("room", { type: stay.roomTypeName, total: formatBirr(stay.roomTotal, locale) }),
+      otherRooms > 0 ? t("others", { count: otherRooms }) : null,
+      deposit?.status === "requested" && settings?.telebirrNumber
+        ? t("deposit", { amount: formatBirr(deposit.amount, locale), number: settings.telebirrNumber, code: deposit.code, when: `${day(deposit.expiresAt)} ${formatClock(deposit.expiresAt)}` })
+        : null,
+      deposit?.status === "paid" ? t("depositPaid", { amount: formatBirr(deposit.amount, locale) }) : null,
+      [site?.address, site?.phone].filter(Boolean).join(" · ") || null,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+  };
+  const [am, om, en] = await Promise.all([write("am"), write("om"), write("en")]);
 
   return (
     <section className="grid gap-1 rounded-md border bg-card p-4" aria-labelledby="booking-text">
       <h2 id="booking-text" className="font-semibold">
-        {t("title")}
+        {screen("title")}
       </h2>
-      <p className="text-sm break-words whitespace-pre-line text-muted-foreground">{text}</p>
-      <SendText phone={stay.guestPhone} text={text} lang={locale} />
+      <GuestText texts={{ am, om, en }} phone={stay.guestPhone} lang={screenLang} label={tCommon("language")} />
     </section>
   );
 }
