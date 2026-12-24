@@ -40,7 +40,7 @@ export default async function StatementPage({
   const marks = await getStatementMarks(id);
   const [guest, statement, { tenant }, t, locale] = await Promise.all([
     getGuest(id),
-    getStatement(id, (line) => !countsForCustomer(marks?.get(line))),
+    getStatement(id, (line) => !countsForCustomer(marks.get(line))),
     getSession(),
     getTranslations("statement"),
     getLocale() as Promise<Locale>,

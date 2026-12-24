@@ -828,7 +828,6 @@
   "lostFound": {
     "title": "Lost and found",
     "intro": "Things guests left behind. Log each one, tell the guest once, and close it when it is collected. Items held 30 days can be given away by the owner or a manager.",
-    "notYet": "Lost and found is not switched on yet.",
     "addTitle": "Log a found item",
     "what": "What was found",
     "where": "Where",

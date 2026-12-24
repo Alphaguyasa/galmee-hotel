@@ -11,7 +11,7 @@ import { getSession } from "@/server/dal/session";
 /** A card to print and leave in every room: the Wi-Fi with a code the camera reads, breakfast, and when to leave. */
 export default async function RoomCardPage() {
   const [house, { tenant }, t] = await Promise.all([getHouse(), getSession(), getTranslations("house")]);
-  if (!house || houseIsEmpty(house)) notFound();
+  if (houseIsEmpty(house)) notFound();
   const lines: [string, string][] = [];
   if (house.breakfast) lines.push([t("breakfast"), house.breakfast]);
   if (house.leaveBy) lines.push([t("leaveBy"), house.leaveBy]);

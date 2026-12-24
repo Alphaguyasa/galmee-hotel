@@ -208,36 +208,34 @@ export default async function SettingsPage() {
         )}
       </section>
 
-      {house ? (
-        <section id="house" className="grid scroll-mt-20 gap-3" aria-labelledby="house-title">
-          <h2 id="house-title" className="text-lg font-semibold">{tHouse("title")}</h2>
-          <p className="text-sm text-muted-foreground">{tHouse("intro")}</p>
-          <ActionForm action={saveHouseAction} submitLabel={tHouse("save")} doneLabel={tHouse("saved")}>
-            {(
-              [
-                ["wifiName", house.wifiName, 32],
-                ["wifiPassword", house.wifiPassword, 63],
-                ["breakfast", house.breakfast, 80],
-                ["leaveBy", house.leaveBy, 40],
-              ] as const
-            ).map(([name, value, max]) => (
-              <div key={name} className="grid gap-2">
-                <Label htmlFor={name}>{tHouse(name)}</Label>
-                <Input id={name} name={name} defaultValue={value ?? ""} maxLength={max} autoComplete="off" autoCapitalize="none" spellCheck={false} />
-              </div>
-            ))}
-            <div className="grid gap-2">
-              <Label htmlFor="houseNotes">{tHouse("notes")}</Label>
-              <textarea id="houseNotes" name="notes" defaultValue={house.notes ?? ""} maxLength={400} rows={3} className="w-full rounded-md border border-input bg-card p-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+      <section id="house" className="grid scroll-mt-20 gap-3" aria-labelledby="house-title">
+        <h2 id="house-title" className="text-lg font-semibold">{tHouse("title")}</h2>
+        <p className="text-sm text-muted-foreground">{tHouse("intro")}</p>
+        <ActionForm action={saveHouseAction} submitLabel={tHouse("save")} doneLabel={tHouse("saved")}>
+          {(
+            [
+              ["wifiName", house.wifiName, 32],
+              ["wifiPassword", house.wifiPassword, 63],
+              ["breakfast", house.breakfast, 80],
+              ["leaveBy", house.leaveBy, 40],
+            ] as const
+          ).map(([name, value, max]) => (
+            <div key={name} className="grid gap-2">
+              <Label htmlFor={name}>{tHouse(name)}</Label>
+              <Input id={name} name={name} defaultValue={value ?? ""} maxLength={max} autoComplete="off" autoCapitalize="none" spellCheck={false} />
             </div>
-          </ActionForm>
-          {houseIsEmpty(house) ? null : (
-            <Link href="/settings/room-card" className="inline-flex min-h-12 items-center text-primary underline underline-offset-4">
-              {tHouse("card")}
-            </Link>
-          )}
-        </section>
-      ) : null}
+          ))}
+          <div className="grid gap-2">
+            <Label htmlFor="houseNotes">{tHouse("notes")}</Label>
+            <textarea id="houseNotes" name="notes" defaultValue={house.notes ?? ""} maxLength={400} rows={3} className="w-full rounded-md border border-input bg-card p-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+          </div>
+        </ActionForm>
+        {houseIsEmpty(house) ? null : (
+          <Link href="/settings/room-card" className="inline-flex min-h-12 items-center text-primary underline underline-offset-4">
+            {tHouse("card")}
+          </Link>
+        )}
+      </section>
 
       <section className="grid gap-3" aria-labelledby="kitchen">
         <h2 id="kitchen" className="text-lg font-semibold">{t("kitchen")}</h2>

@@ -19,10 +19,9 @@ export type LostItemDTO = {
 export type StayChoiceDTO = { id: string; label: string };
 
 /**
- * Items held now, then those closed in the last 30 days. `enabled` is false while the lost-and-found table is not
- * in the database, so the page can say so instead of failing.
+ * Items held now, then those closed in the last 30 days.
  */
-export async function listLostItems(today: string): Promise<{ enabled: boolean; items: LostItemDTO[] }> {
+export async function listLostItems(today: string): Promise<LostItemDTO[]> {
   await getSession();
   const supabase = await createClient();
   const since = `${addDays(today, -30)}T00:00:00+03:00`;
@@ -32,7 +31,7 @@ export async function listLostItems(today: string): Promise<{ enabled: boolean; 
     .or(`status.eq.held,closed_at.gte.${since}`)
     .order("found_on", { ascending: false })
     .limit(300);
-  if (error) return { enabled: false, items: [] };
+  if (error) throw new Error("lost_found_failed");
   const stayIds = [...new Set(data.map((r) => r.stay_id).filter((x): x is string => Boolean(x)))];
   const stays = stayIds.length
     ? await supabase.from("ht_stays").select("id, room_id, customers(name, phone, telegram_chat_id), ht_rooms(number)").in("id", stayIds)
@@ -66,7 +65,7 @@ export async function listLostItems(today: string): Promise<{ enabled: boolean; 
   }));
   // Held first (newest found first), then closed (newest closed first).
   items.sort((a, b) => Number(b.status === "held") - Number(a.status === "held") || (b.closedAt ?? b.foundOn).localeCompare(a.closedAt ?? a.foundOn));
-  return { enabled: true, items };
+  return items;
 }
 
 /** Stays of the last two weeks and today's guests, to say whose the item probably is. */
@@ -80,7 +79,7 @@ export async function recentStayChoices(today: string): Promise<StayChoiceDTO[]>
     .lte("check_in", today)
     .order("check_out", { ascending: false })
     .limit(200);
-  if (error) return [];
+  if (error) throw new Error("lost_found_failed");
   return data.map((s) => {
     const c = s.customers as { name: string } | null;
     const room = s.ht_rooms as { number: string } | null;

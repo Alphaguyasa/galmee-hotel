@@ -96,7 +96,7 @@ export default async function GuestPage({ params, searchParams }: { params: Prom
             </thead>
             <tbody className="divide-y">
               {[...statement.lines].reverse().map((l) => {
-                const mark = marks?.get(l.id);
+                const mark = marks.get(l.id);
                 const undone = mark?.kind === "voided" || mark?.kind === "correction" ? mark : null;
                 return (
                 <tr key={l.id} className={undone ? "text-muted-foreground" : undefined}>

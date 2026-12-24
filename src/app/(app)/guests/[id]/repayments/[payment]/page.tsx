@@ -9,7 +9,7 @@ import { voidStrings } from "@/lib/galmee/repayment-void";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/room-board";
 import { getGuest } from "@/server/dal/hotel";
-import { getRepayment, getStatementMarks } from "@/server/dal/repayment-voids";
+import { getRepayment } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -17,10 +17,10 @@ import { uuidParam } from "@/server/validation";
 export default async function RepaymentPage({ params }: { params: Promise<{ id: string; payment: string }> }) {
   const { id, payment } = await params;
   if (!uuidParam.safeParse(id).success || !uuidParam.safeParse(payment).success) notFound();
-  const [guest, repayment, marks, { profile }, t, tStay, locale] = await Promise.all([
-    getGuest(id), getRepayment(id, payment), getStatementMarks(id), getSession(), getTranslations("statement"), getTranslations("stay"), getLocale() as Promise<Locale>,
+  const [guest, repayment, { profile }, t, tStay, locale] = await Promise.all([
+    getGuest(id), getRepayment(id, payment), getSession(), getTranslations("statement"), getTranslations("stay"), getLocale() as Promise<Locale>,
   ]);
-  if (!guest || !repayment || !marks) notFound();
+  if (!guest || !repayment) notFound();
   if (profile.role !== "owner" && profile.role !== "manager") redirect(`/guests/${id}`);
   const s = voidStrings(locale);
   const method = tStay.has(`methods.${repayment.method}`) ? tStay(`methods.${repayment.method}`) : repayment.method;

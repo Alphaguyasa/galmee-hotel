@@ -67,10 +67,10 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const open = stay.status === "reserved" || stay.status === "in_house";
   const rooms = await listRooms();
   const changes = await listStayChanges(id, rooms);
-  const longer = changes.enabled && stay.status === "in_house" ? oneMoreNight(stay.checkOut, today, await nextArrivalInRoom(stay)) : null;
+  const longer = stay.status === "in_house" ? oneMoreNight(stay.checkOut, today, await nextArrivalInRoom(stay)) : null;
   const reopens = await listStayReopens(id);
   // Only on the day of the check-out; later the nights cannot be told apart any more. The database checks the same.
-  const canReopen = canManage && reopens !== null && stay.status === "checked_out" && stay.checkedOutAt !== null && addisToday(new Date(stay.checkedOutAt)) === today;
+  const canReopen = canManage && stay.status === "checked_out" && stay.checkedOutAt !== null && addisToday(new Date(stay.checkedOutAt)) === today;
   const siblings = open ? await listSiblingStays(stay) : [];
   const suggestions = canCheckIn ? await getRegisterSuggestions() : null;
 
@@ -180,7 +180,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
         </section>
       ) : null}
 
-      {changes.enabled && open ? (
+      {open ? (
         <details className="rounded-md border bg-card">
           <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{t("changeTitle")}</summary>
           <div className="border-t p-4">
@@ -213,18 +213,18 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
 
       {canReopen ? <ReopenStay stay={stay.id} /> : null}
 
-      {changes.rows.length > 0 || reopens?.length ? (
+      {changes.length > 0 || reopens.length > 0 ? (
         <section className="grid gap-2" aria-labelledby="changes">
           <h2 id="changes" className="text-lg font-semibold">{t("changesTitle")}</h2>
           <ul className="divide-y rounded-md border bg-card text-sm">
-            {(reopens ?? []).map((r) => (
+            {reopens.map((r) => (
               <li key={r.id} className="grid gap-0.5 p-3">
                 <span className="break-words">{t("reopened", { reason: r.reason })}</span>
                 {r.balance > 0 ? <span>{t("reopenedDebt", { amount: birr(r.balance) })}</span> : null}
                 <span className="text-muted-foreground">{[r.by, `${day(r.at)} ${formatClock(r.at)}`].filter(Boolean).join(" · ")}</span>
               </li>
             ))}
-            {changes.rows.map((c) => (
+            {changes.map((c) => (
               <li key={c.id} className="grid gap-0.5 p-3">
                 {c.checkIn ? <span>{t("checkIn")}: {day(c.checkIn.from)} → {day(c.checkIn.to)}</span> : null}
                 {c.checkOut ? <span>{t("checkOut")}: {day(c.checkOut.from)} → {day(c.checkOut.to)}</span> : null}

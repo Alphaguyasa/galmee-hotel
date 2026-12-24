@@ -1,5 +1,4 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EarningStay } from "@/lib/room-earnings";
 import type { RoomBill } from "@/lib/group-bill";
 import { usualCharges, type UsualCharge } from "@/lib/usual-charges";
@@ -125,12 +124,11 @@ export type StayDetailDTO = {
   totals: { nights: number; room: number; charges: number; paid: number; balance: number };
   charges: { id: string; kind: string; description: string | null; amount: number; reversible: boolean; createdAt: string }[];
   payments: StayPayment[];
-  /** Whether a payment recorded by mistake can be taken back on this database. */
   checkedOutAt: string | null;
   customerId: string;
 };
 
-/** Payments of a stay with how they were paid. The columns for taking one back may not be on this database yet. */
+/** Payments of a stay with how they were paid. */
 async function readStayPayments(stay: string): Promise<StayPaymentRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -146,8 +144,7 @@ async function readStayPayments(stay: string): Promise<StayPaymentRow[]> {
 
 /** Owner and managers: takes back a payment recorded by mistake while the stay is open. */
 export async function reversePayment(payment: string, reason: string): Promise<MutationResult> {
-  const db = (await createClient()) as unknown as SupabaseClient;
-  const { error } = await db.rpc("ht_reverse_payment", { p_payment: payment, p_reason: reason });
+  const { error } = await (await createClient()).rpc("ht_reverse_payment", { p_payment: payment, p_reason: reason });
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 
@@ -349,6 +346,7 @@ export const getRegisterSuggestions = cache(async (): Promise<RegisterSuggestion
     .not("checked_in_at", "is", null)
     .order("checked_in_at", { ascending: false })
     .limit(80);
+  // read-ok: only the values offered while typing.
   if (error) return { comingFrom: [], goingTo: [], purpose: [] };
   return recentDistinct(data ?? []);
 });
