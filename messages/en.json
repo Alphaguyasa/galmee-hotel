@@ -949,7 +949,8 @@
     "allPaid": "All paid",
     "call": "Call {name}",
     "staysMoney": "Stays",
-    "oldBalance": "Old balance"
+    "oldBalance": "Old balance",
+    "print": "Print the list"
   },
   "regCard": {
     "link": "Registration card",

@@ -186,3 +186,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Paid rooms of a group closed together, straight to the one bill for all of them; rooms that still owe are named and stay open
 - [x] Texts and papers in the language the guest reads, whatever the screen is in: booking text, welcome text, receipt, bill for all rooms, registration card, room card; in English every day also stands in the guest's own calendar
 - [x] A proforma from rooms that are booked already, for the office that pays: its name, the days, rooms of one kind on one line
+- [x] The desk list of the day on paper (who leaves and owes, who comes, phone numbers), for the shift and for when the power is out

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft, LogIn, LogOut, MessageSquareText, Phone, Wallet } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
+import { PrintButton } from "@/components/hotel/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -15,11 +16,11 @@ import { getSession } from "@/server/dal/session";
 /** Reception's list for today: who leaves and what they owe, who arrives, who comes tomorrow. */
 export default async function DeskPage() {
   const today = addisToday();
-  const [{ profile }, lists, t, tm, locale] = await Promise.all([getSession(), getDeskLists(today), getTranslations("desk"), getTranslations("guestMessages"), getLocale() as Promise<Locale>]);
+  const [{ profile, tenant }, lists, t, tm, locale] = await Promise.all([getSession(), getDeskLists(today), getTranslations("desk"), getTranslations("guestMessages"), getLocale() as Promise<Locale>]);
   const birr = (n: number) => formatBirr(n, locale);
 
   const row = (s: DeskStayDTO & { late?: number }, kind: "leaving" | "arriving") => (
-    <li key={s.id} className="flex items-stretch">
+    <li key={s.id} className="flex items-stretch break-inside-avoid">
       <Link href={`/stays/${s.id}`} prefetch={false} className="flex min-h-16 min-w-0 flex-1 items-start gap-3 p-3 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
         <span className="num grid h-10 min-w-12 shrink-0 place-items-center rounded-md border-2 border-primary px-1 font-bold text-primary">
           <span className="sr-only">{t("room")} </span>
@@ -29,6 +30,7 @@ export default async function DeskPage() {
           <span className="font-semibold break-words">{s.guest}</span>
           <span className="text-sm text-muted-foreground">
             {t("people", { count: s.people })}
+            {s.phone ? <span className="num hidden print:inline"> · {s.phone}</span> : null}
             {kind === "arriving" ? ` · ${t("untilDay", { day: formatEthiopianDate(s.checkOut, locale, { withEra: false }) })}` : null}
           </span>
           {kind === "leaving" && s.balance !== null ? (
@@ -42,7 +44,7 @@ export default async function DeskPage() {
         </span>
       </Link>
       {s.phone ? (
-        <a href={`tel:${s.phone}`} className="grid w-14 shrink-0 place-items-center border-l text-primary hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" aria-label={t("call", { name: s.guest })}>
+        <a href={`tel:${s.phone}`} className="print:hidden grid w-14 shrink-0 place-items-center border-l text-primary hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" aria-label={t("call", { name: s.guest })}>
           <Phone className="size-5" aria-hidden />
         </a>
       ) : null}
@@ -51,19 +53,20 @@ export default async function DeskPage() {
   const sheet = "divide-y rounded-md border bg-card";
 
   return (
-    <div className="grid max-w-xl gap-6">
+    <div className="grid max-w-xl gap-6 print:max-w-none print:p-8">
       <div className="grid gap-1">
-        <Link href="/" className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-medium text-primary">
+        <Link href="/" className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-medium text-primary print:hidden">
           <ChevronLeft className="size-4" aria-hidden />
           {t("back")}
         </Link>
+        <p className="hidden font-bold print:block">{tenant.name}</p>
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <p className="num text-sm text-muted-foreground">{formatEthiopianDate(today, locale)}</p>
-        <Link href="/desk/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 w-fit bg-card")}>
+        <Link href="/desk/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 w-fit bg-card print:hidden")}>
           <Wallet aria-hidden />
           {profile.role === "staff" ? cashDayStrings(locale).linkMine : cashDayStrings(locale).link}
         </Link>
-        <Link href="/messages" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 h-auto min-h-11 w-fit bg-card whitespace-normal")}>
+        <Link href="/messages" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "mt-2 h-auto min-h-11 w-fit bg-card whitespace-normal print:hidden")}>
           <MessageSquareText aria-hidden />
           {tm("link")}
         </Link>
@@ -83,6 +86,7 @@ export default async function DeskPage() {
           <ul className={sheet}>{lists.tomorrow.map((s) => row({ ...s, dirty: false }, "arriving"))}</ul>
         </section>
       ) : null}
+      <PrintButton label={t("print")} />
     </div>
   );
 }

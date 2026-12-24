@@ -949,7 +949,8 @@
     "allPaid": "ሙሉ ተከፍሏል",
     "call": "ለ{name} ደውል",
     "staysMoney": "ቆይታ",
-    "oldBalance": "የቆየ ዕዳ"
+    "oldBalance": "የቆየ ዕዳ",
+    "print": "ዝርዝሩን አትም"
   },
   "regCard": {
     "link": "የእንግዳ መመዝገቢያ ካርድ",

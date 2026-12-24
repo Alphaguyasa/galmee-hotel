@@ -949,7 +949,8 @@
     "allPaid": "Guutuun kaffalameera",
     "call": "{name}f bilbili",
     "staysMoney": "Turtii",
-    "oldBalance": "Liqii duraa"
+    "oldBalance": "Liqii duraa",
+    "print": "Tarree maxxansi"
   },
   "regCard": {
     "link": "Kaardii galmee keessummaa",
