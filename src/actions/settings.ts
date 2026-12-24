@@ -6,7 +6,8 @@ import type { ActionState } from "@/actions/stays";
 import { checkSeason } from "@/lib/rate-plans";
 import * as hotel from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
-import { formToObject, ratePlanPriceSchema, ratePlanSchema, ratePlanSeasonSchema, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
+import { roomNumbers } from "@/lib/room-numbers";
+import { editRoomSchema, editRoomTypeSchema, formToObject, ratePlanPriceSchema, ratePlanSchema, ratePlanSeasonSchema, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
 
 // RLS already limits these writes to owners and managers; this returns a clear message first.
 async function requireManager(): Promise<boolean> {
@@ -95,8 +96,31 @@ export async function makeRatePlanDefaultAction(plan: string): Promise<void> {
 export async function addRoomAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (!(await requireManager())) return { error: "not_allowed" };
   const parsed = roomSchema.safeParse(formToObject(formData, ["number", "roomType", "floor"]));
+  const numbers = parsed.success ? roomNumbers(parsed.data.number) : null;
+  if (!parsed.success || !numbers) return { error: "form" };
+  const result = await hotel.addRooms({ numbers, roomType: parsed.data.roomType, floor: parsed.data.floor });
+  if (!result.ok) return { error: result.error };
+  refresh();
+  return { done: true };
+}
+
+/** A room typed wrong, moved to another kind or floor. Stays keep the price they were booked at. */
+export async function editRoomAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = editRoomSchema.safeParse(formToObject(formData, ["room", "number", "roomType", "floor"]));
   if (!parsed.success) return { error: "form" };
-  const result = await hotel.addRoom(parsed.data);
+  const result = await hotel.editRoom(parsed.data);
+  if (!result.ok) return { error: result.error };
+  refresh();
+  return { done: true };
+}
+
+/** The name, how many it sleeps, and what the website says about it. */
+export async function editRoomTypeAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = editRoomTypeSchema.safeParse(formToObject(formData, ["roomType", "name", "capacity", "description"]));
+  if (!parsed.success) return { error: "form" };
+  const result = await hotel.editRoomType(parsed.data);
   if (!result.ok) return { error: result.error };
   refresh();
   return { done: true };

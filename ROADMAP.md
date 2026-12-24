@@ -187,3 +187,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Texts and papers in the language the guest reads, whatever the screen is in: booking text, welcome text, receipt, bill for all rooms, registration card, room card, statement of account; in English every day also stands in the guest's own calendar
 - [x] A proforma from rooms that are booked already, for the office that pays: its name, the days, rooms of one kind on one line
 - [x] The desk list of the day on paper (who leaves and owes, who comes, phone numbers), for the shift and for when the power is out
+- [x] Setting up in minutes: a whole floor of rooms typed in one go ("101-110, 201"), shown before it is saved; a room or a kind of room typed wrong is corrected (number, floor, kind, name, beds), and each kind has its text on the website

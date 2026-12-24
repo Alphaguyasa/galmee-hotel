@@ -319,7 +319,8 @@
     "reason_required": "Choose or write a reason.",
     "pick_rooms": "Tick at least one room, 30 at the most, with 1 to 20 people in each.",
     "part_paid": "The money for some of the rooms was recorded, but not for all. What is shown now is what is still owed.",
-    "wifi": "The Wi-Fi password needs a network name and 8 to 63 characters."
+    "wifi": "The Wi-Fi password needs a network name and 8 to 63 characters.",
+    "type_exists": "A room type with that name already exists."
   },
   "guests": {
     "title": "Guest register",
@@ -433,7 +434,17 @@
     "kitchenIntro": "Each morning at 6:00, when anyone stayed the night, the breakfast list goes to this Telegram chat.",
     "kitchenTelegram": "Kitchen Telegram chat ID (leave empty to stop)",
     "kitchenSave": "Save kitchen chat",
-    "kitchenSaved": "Kitchen chat saved."
+    "kitchenSaved": "Kitchen chat saved.",
+    "roomNumbers": "Room number, or several",
+    "roomNumbersHint": "Several at once: 101-110, 201, 203",
+    "roomNumbersWrong": "Write it like 101-110, 201, 203 (at most 100 rooms at once).",
+    "roomsToAdd": "{count} rooms: {rooms}.",
+    "roomsThere": "Already there: {rooms}.",
+    "change": "Change",
+    "changeType": "Change the name, beds or description",
+    "saveChange": "Save the change",
+    "changed": "Changed.",
+    "typeAbout": "About this room, for your website (optional)"
   },
   "site": {
     "rooms": "Rooms",

@@ -319,7 +319,8 @@
     "reason_required": "Sababa filadhu ykn barreessi.",
     "pick_rooms": "Yoo xiqqaate kutaa tokko, yoo baay'ate 30 filadhaa; tokkoon tokkoon isaaniitti nama 1 hanga 20.",
     "part_paid": "Kaffaltiin kutaalee muraasaa galmaa'eera, kan hundaa garuu miti. Amma kan mul'atu kan hafe dha.",
-    "wifi": "Jechi darbii Wi-Fi maqaa networkii fi qubee 8 hanga 63 barbaada."
+    "wifi": "Jechi darbii Wi-Fi maqaa networkii fi qubee 8 hanga 63 barbaada.",
+    "type_exists": "Gosti kutaa maqaa kanaan duraan jira."
   },
   "guests": {
     "title": "Galmee keessummootaa",
@@ -433,7 +434,17 @@
     "kitchenIntro": "Ganama hunda sa'aatii 6:00 (ganama 12), yoo namni bule jiraate, tarreen ciree chaatii Telegram kanatti ergama.",
     "kitchenTelegram": "ID chaatii Telegram kushiinaa (dhaabuuf duwwaa dhiisi)",
     "kitchenSave": "Chaatii kushiinaa olkaa'i",
-    "kitchenSaved": "Chaatiin kushiinaa olkaa'ameera."
+    "kitchenSaved": "Chaatiin kushiinaa olkaa'ameera.",
+    "roomNumbers": "Lakkoofsa kutaa, ykn hedduu",
+    "roomNumbersHint": "Hedduu al tokkotti: 101-110, 201, 203",
+    "roomNumbersWrong": "Akkanatti barreessi: 101-110, 201, 203 (al tokkotti kutaalee 100 qofa).",
+    "roomsToAdd": "Kutaalee {count}: {rooms}.",
+    "roomsThere": "Duraan jiru: {rooms}.",
+    "change": "Jijjiiri",
+    "changeType": "Maqaa, hanga qabatu ykn ibsa jijjiiri",
+    "saveChange": "Jijjiirama olkaa'i",
+    "changed": "Jijjiirameera.",
+    "typeAbout": "Waa'ee kutaa kanaa, marsariitii keessaniif (filannoo)"
   },
   "site": {
     "rooms": "Kutaalee",

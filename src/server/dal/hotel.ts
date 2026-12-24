@@ -408,19 +408,19 @@ export async function loadDemoData(): Promise<MutationResult> {
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 
-export type RoomTypeDTO = { id: string; name: string; capacity: number; rate: number | null };
+export type RoomTypeDTO = { id: string; name: string; description: string | null; capacity: number; rate: number | null };
 
 export const listRoomTypes = cache(async (): Promise<RoomTypeDTO[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("ht_room_types")
-    .select("id, name, capacity, sort_order, ht_rate_plans(nightly_rate, is_default, active)")
+    .select("id, name, description, capacity, sort_order, ht_rate_plans(nightly_rate, is_default, active)")
     .order("sort_order")
     .order("name");
   if (error) throw new Error("types_unavailable");
   return (data ?? []).map((t) => {
     const plan = t.ht_rate_plans.find((p) => p.is_default && p.active);
-    return { id: t.id, name: t.name, capacity: t.capacity, rate: plan ? Number(plan.nightly_rate) : null };
+    return { id: t.id, name: t.name, description: t.description, capacity: t.capacity, rate: plan ? Number(plan.nightly_rate) : null };
   });
 });
 
@@ -560,13 +560,54 @@ export async function makeRatePlanDefault(plan: string): Promise<MutationResult>
   return { ok: true, data: undefined };
 }
 
-export async function addRoom(input: { number: string; roomType: string; floor?: string }): Promise<MutationResult> {
+/** Adds the rooms that are not there yet; when all are, nothing is written. */
+export async function addRooms(input: { numbers: string[]; roomType: string; floor?: string }): Promise<MutationResult> {
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("ht_rooms")
-    .insert({ number: input.number, room_type_id: input.roomType, floor: input.floor });
+  const { data: there, error: failed } = await supabase.from("ht_rooms").select("number").in("number", input.numbers);
+  if (failed) return fail(failed.message);
+  const known = new Set(there.map((r) => r.number));
+  const fresh = input.numbers.filter((n) => !known.has(n));
+  if (fresh.length === 0) return { ok: false, error: "room_exists" };
+  const { error } = await supabase.from("ht_rooms").insert(fresh.map((number) => ({ number, room_type_id: input.roomType, floor: input.floor })));
   if (error?.code === "23505") return { ok: false, error: "room_exists" };
   return error ? fail(error.message) : { ok: true, data: undefined };
+}
+
+export type RoomSettingDTO = { id: string; number: string; floor: string | null; typeId: string; typeName: string; inService: boolean };
+
+/** Rooms as the settings show them, 9 before 10. */
+export async function listRoomSettings(): Promise<RoomSettingDTO[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("ht_rooms").select("id, number, floor, in_service, room_type_id, ht_room_types(name)").order("number");
+  if (error) throw new Error("rooms_unavailable");
+  return data
+    .map((r) => ({ id: r.id, number: r.number, floor: r.floor, typeId: r.room_type_id, typeName: r.ht_room_types?.name ?? "", inService: r.in_service }))
+    .sort((a, b) => a.number.localeCompare(b.number, "en", { numeric: true }));
+}
+
+/** A change nobody is allowed to make touches no row and gives no error, so the row is asked back. */
+export async function editRoom(input: { room: string; number: string; roomType: string; floor: string }): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_rooms")
+    .update({ number: input.number, room_type_id: input.roomType, floor: input.floor || null })
+    .eq("id", input.room)
+    .select("id");
+  if (error?.code === "23505") return { ok: false, error: "room_exists" };
+  if (error) return fail(error.message);
+  return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+}
+
+export async function editRoomType(input: { roomType: string; name: string; capacity: number; description: string }): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("ht_room_types")
+    .update({ name: input.name, capacity: input.capacity, description: input.description || null })
+    .eq("id", input.roomType)
+    .select("id");
+  if (error?.code === "23505") return { ok: false, error: "type_exists" };
+  if (error) return fail(error.message);
+  return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
 }
 
 export async function setRoomInService(room: string, inService: boolean): Promise<MutationResult> {

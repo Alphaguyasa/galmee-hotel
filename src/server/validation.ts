@@ -163,10 +163,16 @@ export const ratePlanPriceSchema = z.object({
   rate: typed(z.coerce.number().min(0).max(10_000_000)),
 });
 
-export const roomSchema = z.object({
-  number: z.string().trim().min(1).max(12),
+/** One number or several ("101-110, 201"), read by `roomNumbers`. */
+export const roomSchema = z.object({ number: z.string().trim().min(1).max(300), roomType: uuid, floor: optionalText(20) });
+
+export const editRoomSchema = z.object({ room: uuid, number: z.string().trim().min(1).max(12), roomType: uuid, floor: z.string().trim().max(20) });
+
+export const editRoomTypeSchema = z.object({
   roomType: uuid,
-  floor: optionalText(20),
+  name: z.string().trim().min(1).max(80),
+  capacity: z.coerce.number().int().min(1).max(20),
+  description: z.string().trim().max(400),
 });
 
 export const bookingRequestSchema = z

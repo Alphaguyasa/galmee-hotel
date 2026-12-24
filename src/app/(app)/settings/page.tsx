@@ -3,10 +3,11 @@ import { redirect } from "next/navigation";
 import { Tags, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { saveDepositSettingsAction, saveKitchenTelegramAction } from "@/actions/deposits";
-import { addRoomAction, addRoomTypeAction, saveSiteAction, setRateAction, setRoomServiceAction } from "@/actions/settings";
+import { addRoomTypeAction, editRoomAction, editRoomTypeAction, saveSiteAction, setRateAction, setRoomServiceAction } from "@/actions/settings";
 import { saveHouseAction } from "@/actions/house";
 import { ActionForm } from "@/components/hotel/action-form";
-import { SelectField } from "@/components/hotel/fields";
+import { selectClass } from "@/components/hotel/fields";
+import { RoomAddForm } from "@/components/hotel/room-add-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,7 +16,7 @@ import { formatBirr } from "@/lib/money";
 import { houseIsEmpty } from "@/lib/house";
 import { getHouse } from "@/server/dal/house";
 import { getDepositSettings } from "@/server/dal/deposits";
-import { getSiteSettings, listRooms, listRoomTypes } from "@/server/dal/hotel";
+import { getSiteSettings, listRoomSettings, listRoomTypes } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 
 export default async function SettingsPage() {
@@ -23,7 +24,7 @@ export default async function SettingsPage() {
   if (profile.role === "staff") redirect("/");
   const [types, rooms, site, deposits, house, tHouse, t, tDeposit, tErrors, locale] = await Promise.all([
     listRoomTypes(),
-    listRooms(),
+    listRoomSettings(),
     getSiteSettings(),
     getDepositSettings(),
     getHouse(),
@@ -70,6 +71,24 @@ export default async function SettingsPage() {
                   <Input id={`rate-${type.id}`} name="rate" inputMode="decimal" defaultValue={type.rate ?? ""} required />
                 </div>
               </ActionForm>
+              <details>
+                <summary className="flex min-h-12 w-fit cursor-pointer items-center text-sm font-semibold text-primary underline underline-offset-4">{t("changeType")}</summary>
+                <ActionForm key={`${type.name}|${type.capacity}|${type.description}`} action={editRoomTypeAction} submitLabel={t("saveChange")} doneLabel={t("changed")} variant="outline">
+                  <input type="hidden" name="roomType" value={type.id} />
+                  <div className="grid gap-2">
+                    <Label htmlFor={`name-${type.id}`}>{t("typeName")}</Label>
+                    <Input id={`name-${type.id}`} name="name" defaultValue={type.name} autoComplete="off" required maxLength={80} />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor={`sleeps-${type.id}`}>{t("capacity")}</Label>
+                    <Input id={`sleeps-${type.id}`} name="capacity" type="number" inputMode="numeric" min={1} max={20} defaultValue={type.capacity} required />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor={`about-${type.id}`}>{t("typeAbout")}</Label>
+                    <textarea id={`about-${type.id}`} name="description" defaultValue={type.description ?? ""} maxLength={400} rows={3} className="w-full rounded-md border border-input bg-card p-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                  </div>
+                </ActionForm>
+              </details>
             </li>
           ))}
         </ul>
@@ -97,34 +116,50 @@ export default async function SettingsPage() {
         {types.length === 0 ? (
           <p className="text-muted-foreground">{t("addTypeFirst")}</p>
         ) : (
-          <ActionForm action={addRoomAction} submitLabel={t("addRoomAction")}>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-2">
-                <Label htmlFor="roomNumber">{t("roomNumber")}</Label>
-                <Input id="roomNumber" name="number" autoComplete="off" required maxLength={12} />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="floor">{t("floor")}</Label>
-                <Input id="floor" name="floor" autoComplete="off" maxLength={20} />
-              </div>
-            </div>
-            <SelectField name="roomType" label={t("roomType")} options={types.map((type) => ({ value: type.id, label: type.name }))} />
-          </ActionForm>
+          <RoomAddForm types={types.map(({ id, name }) => ({ id, name }))} taken={rooms.map((r) => r.number)} />
         )}
         {rooms.length > 0 ? (
           <ul className="divide-y rounded-md border bg-card">
             {rooms.map((room) => (
-              <li key={room.id} className="flex items-center justify-between gap-3 p-2 pl-3">
-                <span>
-                  <span className="num font-semibold">{room.number}</span>{" "}
-                  <span className="text-sm text-muted-foreground">{room.typeName}</span>
-                  {room.inService ? null : <span className="ml-2 text-sm text-destructive">{t("outOfService")}</span>}
-                </span>
-                <form action={setRoomServiceAction.bind(null, room.id, !room.inService)}>
-                  <Button type="submit" variant="ghost" size="sm" className="h-12">
-                    {room.inService ? t("takeOut") : t("putBack")}
-                  </Button>
-                </form>
+              <li key={room.id}>
+                <details>
+                  <summary className="flex min-h-14 cursor-pointer flex-wrap items-center gap-x-2 px-3 py-2">
+                    <span className="num font-semibold">{room.number}</span>
+                    <span className="text-sm text-muted-foreground">{[room.typeName, room.floor].filter(Boolean).join(" · ")}</span>
+                    {room.inService ? null : <span className="text-sm text-destructive">{t("outOfService")}</span>}
+                    <span className="ml-auto text-sm font-semibold text-primary underline underline-offset-4">{t("change")}</span>
+                  </summary>
+                  <div className="grid gap-3 border-t p-3">
+                    <ActionForm key={`${room.number}|${room.floor}|${room.typeId}`} action={editRoomAction} submitLabel={t("saveChange")} doneLabel={t("changed")} variant="outline">
+                      <input type="hidden" name="room" value={room.id} />
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="grid gap-2">
+                          <Label htmlFor={`number-${room.id}`}>{t("roomNumber")}</Label>
+                          <Input id={`number-${room.id}`} name="number" defaultValue={room.number} autoComplete="off" required maxLength={12} className="num" />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor={`floor-${room.id}`}>{t("floor")}</Label>
+                          <Input id={`floor-${room.id}`} name="floor" defaultValue={room.floor ?? ""} autoComplete="off" maxLength={20} />
+                        </div>
+                      </div>
+                      <div className="grid gap-2">
+                        <Label htmlFor={`type-${room.id}`}>{t("roomType")}</Label>
+                        <select id={`type-${room.id}`} name="roomType" defaultValue={room.typeId} className={selectClass}>
+                          {types.map((type) => (
+                            <option key={type.id} value={type.id}>
+                              {type.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </ActionForm>
+                    <form action={setRoomServiceAction.bind(null, room.id, !room.inService)}>
+                      <Button type="submit" variant="ghost" className="h-auto min-h-12 px-0 underline underline-offset-4">
+                        {room.inService ? t("takeOut") : t("putBack")}
+                      </Button>
+                    </form>
+                  </div>
+                </details>
               </li>
             ))}
           </ul>
