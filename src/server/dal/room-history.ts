@@ -5,7 +5,7 @@ import { addisToday } from "@/lib/room-board";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 
-export type RoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean };
+export type RoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean; toFix: string | null };
 export type RoomGuestDTO = RoomSpan & { guest: string; status: string };
 
 const COLUMNS = "id, room_id, status, check_in, check_out, checked_in_at, checked_out_at, customers(name)";
@@ -15,7 +15,7 @@ export async function getRoomHistory(id: string): Promise<{ room: RoomDTO; guest
   await getSession();
   const supabase = await createClient();
   const [room, now, left] = await Promise.all([
-    supabase.from("ht_rooms").select("id, number, in_service, housekeeping, ht_room_types(name)").eq("id", id).maybeSingle(),
+    supabase.from("ht_rooms").select("id, number, in_service, housekeeping, notes, ht_room_types(name)").eq("id", id).maybeSingle(),
     readPages((a, b) => supabase.from("ht_stays").select(COLUMNS).eq("room_id", id).in("status", ["reserved", "in_house", "checked_out"]).order("id").range(a, b), 20_000),
     readPages((a, b) => supabase.from("ht_stay_changes").select("stay_id, new_room_id").eq("old_room_id", id).neq("new_room_id", id).order("id").range(a, b), 20_000),
   ]);
@@ -37,7 +37,7 @@ export async function getRoomHistory(id: string): Promise<{ room: RoomDTO; guest
     (at) => addisToday(new Date(at)),
   );
   return {
-    room: { id: room.data.id, number: room.data.number, typeName: room.data.ht_room_types?.name ?? "", inService: room.data.in_service, dirty: room.data.housekeeping === "dirty" },
+    room: { id: room.data.id, number: room.data.number, typeName: room.data.ht_room_types?.name ?? "", inService: room.data.in_service, dirty: room.data.housekeeping === "dirty", toFix: room.data.notes?.trim() || null },
     guests: spans.map((s) => {
       const stay = byId.get(s.stayId);
       // In another room by now: for this room the guest has left.

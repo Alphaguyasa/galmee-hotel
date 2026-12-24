@@ -18,7 +18,7 @@ import { readPages } from "@/lib/read-pages";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
 
-export type BoardRoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean };
+export type BoardRoomDTO = { id: string; number: string; typeName: string; inService: boolean; dirty: boolean; toFix: string | null };
 export type BoardStayDTO = {
   id: string;
   roomId: string;
@@ -39,7 +39,7 @@ export const listRooms = cache(async (): Promise<BoardRoomDTO[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("ht_rooms")
-    .select("id, number, in_service, housekeeping, ht_room_types(name)")
+    .select("id, number, in_service, housekeeping, notes, ht_room_types(name)")
     .order("number");
   if (error) throw new Error("rooms_unavailable");
   return (data ?? []).map((r) => ({
@@ -48,6 +48,7 @@ export const listRooms = cache(async (): Promise<BoardRoomDTO[]> => {
     typeName: r.ht_room_types?.name ?? "",
     inService: r.in_service,
     dirty: r.housekeeping === "dirty",
+    toFix: r.notes?.trim() || null,
   }));
 });
 
@@ -606,6 +607,14 @@ export async function editRoomType(input: { roomType: string; name: string; capa
     .eq("id", input.roomType)
     .select("id");
   if (error?.code === "23505") return { ok: false, error: "type_exists" };
+  if (error) return fail(error.message);
+  return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+}
+
+/** What has to be repaired in a room; empty when it is done. */
+export async function setRoomToFix(input: { room: string; toFix: string; inService: boolean }): Promise<MutationResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("ht_rooms").update({ notes: input.toFix || null, in_service: input.inService }).eq("id", input.room).select("id");
   if (error) return fail(error.message);
   return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
 }

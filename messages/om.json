@@ -871,7 +871,8 @@
     "empty": "Har'a kutaan qulqullina barbaadu hin jiru.",
     "print": "Tarree maxxansi",
     "back": "Gara kutaaleetti deebi'i",
-    "link": "Tarree qulqullinaa"
+    "link": "Tarree qulqullinaa",
+    "toFix": "Kan suphaman"
   },
   "lostFound": {
     "title": "Meeshaalee badan",
@@ -989,7 +990,15 @@
     "before": "Keessummoota duraanii",
     "noneBefore": "Keessummaan duraanii hin jiru.",
     "moved": "achiis gara kutaa biraa darbe",
-    "showEarlier": "Keessummoota duraanii {count} hunda agarsiisi"
+    "showEarlier": "Keessummoota duraanii {count} hunda agarsiisi",
+    "toFix": "Kan suphamu: {what}",
+    "toFixTitle": "Waan suphamu",
+    "toFixWhat": "Maaltu suphamuu qaba",
+    "toFixHint": "Hanga dirree kana duwwaa gootanitti guyyaa hunda tarree qulqullinaa irratti ni mul'ata.",
+    "toFixClosed": "Hanga suphamutti kutaan kun eenyufuu hin kireeffamu",
+    "toFixSave": "Olkaa'i",
+    "toFixSaved": "Olkaa'ameera.",
+    "toFixComing": "Keessummaan itti aanu kutaa kanatti {date} irraa qabameera."
   },
   "freeRooms": {
     "back": "Gabatee kutaalee",

@@ -7,7 +7,7 @@ import { checkSeason } from "@/lib/rate-plans";
 import * as hotel from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { roomNumbers } from "@/lib/room-numbers";
-import { editRoomSchema, editRoomTypeSchema, formToObject, ratePlanPriceSchema, ratePlanSchema, ratePlanSeasonSchema, rateSchema, roomSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
+import { editRoomSchema, editRoomTypeSchema, formToObject, ratePlanPriceSchema, ratePlanSchema, ratePlanSeasonSchema, rateSchema, roomSchema, roomToFixSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
 
 // RLS already limits these writes to owners and managers; this returns a clear message first.
 async function requireManager(): Promise<boolean> {
@@ -112,6 +112,17 @@ export async function editRoomAction(_prev: ActionState, formData: FormData): Pr
   const result = await hotel.editRoom(parsed.data);
   if (!result.ok) return { error: result.error };
   refresh();
+  return { done: true };
+}
+
+export async function roomToFixAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = roomToFixSchema.safeParse({ ...formToObject(formData, ["room", "toFix"]), closed: formData.get("closed") ?? "off" });
+  if (!parsed.success) return { error: "form" };
+  const { room, toFix, closed } = parsed.data;
+  const result = await hotel.setRoomToFix({ room, toFix, inService: !closed });
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
   return { done: true };
 }
 

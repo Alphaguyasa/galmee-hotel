@@ -871,7 +871,8 @@
     "empty": "No rooms need cleaning today.",
     "print": "Print sheet",
     "back": "Back to rooms",
-    "link": "Housekeeping sheet"
+    "link": "Housekeeping sheet",
+    "toFix": "To repair"
   },
   "lostFound": {
     "title": "Lost and found",
@@ -989,7 +990,15 @@
     "before": "Earlier guests",
     "noneBefore": "No earlier guests.",
     "moved": "then moved to another room",
-    "showEarlier": "Show all {count} earlier guests"
+    "showEarlier": "Show all {count} earlier guests",
+    "toFix": "To fix: {what}",
+    "toFixTitle": "Something to repair",
+    "toFixWhat": "What has to be repaired",
+    "toFixHint": "It stands on the housekeeping sheet every day until you empty this field.",
+    "toFixClosed": "Rent the room out to nobody until it is done",
+    "toFixSave": "Save",
+    "toFixSaved": "Saved.",
+    "toFixComing": "The next guest is booked in this room from {date}."
   },
   "freeRooms": {
     "back": "Room board",

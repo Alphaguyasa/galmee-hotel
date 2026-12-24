@@ -168,6 +168,8 @@ export const roomSchema = z.object({ number: z.string().trim().min(1).max(300), 
 
 export const editRoomSchema = z.object({ room: uuid, number: z.string().trim().min(1).max(12), roomType: uuid, floor: z.string().trim().max(20) });
 
+export const roomToFixSchema = z.object({ room: uuid, toFix: z.string().trim().max(400), closed: z.string().transform((v) => v === "on") });
+
 export const editRoomTypeSchema = z.object({
   roomType: uuid,
   name: z.string().trim().min(1).max(80),

@@ -9,6 +9,11 @@ export type HkRow = { roomId: string; number: string; typeName: string; task: Hk
 
 const ORDER: Record<HkTask, number> = { readyForArrival: 0, afterDeparture: 1, clean: 2, stayover: 3 };
 
+/** Rooms with something to repair, those out of service too: the sheet goes round the house every day. */
+export function roomsToFix<R extends { number: string; toFix: string | null }>(rooms: readonly R[]): { number: string; toFix: string }[] {
+  return rooms.flatMap((r) => (r.toFix ? [{ number: r.number, toFix: r.toFix }] : [])).sort((a, b) => a.number.localeCompare(b.number, "en", { numeric: true }));
+}
+
 export function housekeepingSheet(rooms: HkRoom[], stays: HkStay[], today: string): HkRow[] {
   const live = stays.filter((s) => s.status === "reserved" || s.status === "in_house" || s.status === "checked_out");
   const rows: HkRow[] = [];

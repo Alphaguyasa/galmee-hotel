@@ -6,7 +6,7 @@ import { PrintButton } from "@/components/hotel/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
-import { housekeepingSheet } from "@/lib/housekeeping";
+import { housekeepingSheet, roomsToFix } from "@/lib/housekeeping";
 import { addisToday } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { listBoardStays, listRooms } from "@/server/dal/hotel";
@@ -31,6 +31,7 @@ export default async function HousekeepingPage({ searchParams }: { searchParams:
     qty: r.dirty ? t("dirtyMark") : "",
     amount: r.task === "afterDeparture" && !r.departed ? t("afterDepartureWaiting") : t(`task.${r.task}`),
   }));
+  const broken = roomsToFix(rooms);
   const count = (task: string) => rows.filter((r) => r.task === task).length;
 
   return (
@@ -54,6 +55,18 @@ export default async function HousekeepingPage({ searchParams }: { searchParams:
           { label: t("totals.stayover"), amount: String(count("stayover")) },
           { label: t("totals.all"), amount: String(rows.length) },
         ]}
+        extra={
+          broken.length > 0 ? (
+            <div className="grid gap-0.5">
+              <p className="font-bold">{t("toFix")}</p>
+              {broken.map((r) => (
+                <p key={r.number} className="break-words">
+                  <span className="num font-bold">{r.number}</span> {r.toFix}
+                </p>
+              ))}
+            </div>
+          ) : undefined
+        }
         footer={rows.length === 0 ? t("empty") : undefined}
       />
       <div className="flex flex-wrap gap-2 print:hidden">

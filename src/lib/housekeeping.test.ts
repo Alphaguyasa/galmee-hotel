@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { housekeepingSheet, type HkRoom, type HkStay } from "./housekeeping";
+import { housekeepingSheet, roomsToFix, type HkRoom, type HkStay } from "./housekeeping";
 
 const room = (id: string, dirty = false, inService = true): HkRoom => ({ id, number: id, typeName: "Double", inService, dirty });
 const stay = (roomId: string, checkIn: string, checkOut: string, status: string): HkStay => ({ roomId, checkIn, checkOut, status });
@@ -29,5 +29,12 @@ describe("housekeepingSheet", () => {
     expect(rows.find((r) => r.number === "101")?.departed).toBe(true);
     expect(rows.find((r) => r.number === "110")?.departed).toBe(false);
     expect(rows.some((r) => r.number === "107")).toBe(false);
+  });
+});
+
+describe("rooms to repair", () => {
+  it("lists those with a note, by room number", () => {
+    const rooms = [{ number: "12", toFix: "Tap leaks" }, { number: "3", toFix: null }, { number: "7", toFix: "No light" }];
+    expect(roomsToFix(rooms)).toEqual([{ number: "7", toFix: "No light" }, { number: "12", toFix: "Tap leaks" }]);
   });
 });

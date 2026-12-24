@@ -188,3 +188,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] A proforma from rooms that are booked already, for the office that pays: its name, the days, rooms of one kind on one line
 - [x] The desk list of the day on paper (who leaves and owes, who comes, phone numbers), for the shift and for when the power is out
 - [x] Setting up in minutes: a whole floor of rooms typed in one go ("101-110, 201"), shown before it is saved; a room or a kind of room typed wrong is corrected (number, floor, kind, name, beds), and each kind has its text on the website
+- [x] Something to repair in a room: written on the room's page, closed for guests if need be, and on the housekeeping sheet every day until it is done
