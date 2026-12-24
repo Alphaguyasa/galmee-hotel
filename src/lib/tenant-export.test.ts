@@ -56,6 +56,19 @@ const data: TenantExportInput = {
     { id: "pay1", created_at: "2026-11-05T06:20:00Z", customer_id: "c1", amount: 1950, method: "telebirr", reference: null, ref_table: "ht_stays", ref_id: "s1", user_id: "u2" },
   ]),
   ledger: table([]),
+  repaymentVoids: table([{ id: "v1", payment_id: "pay9", customer_id: "c2", amount: "300", reason: "typed twice", created_by_name: "Hana M.", created_at: "2026-11-06T06:20:00Z" }]),
+  stayChanges: table([
+    { id: "sc1", stay_id: "s1", changed_at: "2026-11-03T12:00:00Z", changed_by: "u2", old_check_in: "2026-11-03", new_check_in: "2026-11-03", old_check_out: "2026-11-04", new_check_out: "2026-11-05", old_room_id: "r1", new_room_id: "r1", old_rate: 950, new_rate: 900 },
+  ]),
+  stayReopens: table([
+    { id: "ro1", stay_id: "s1", reason: "wrong room", checked_out_at: "2026-11-04T06:00:00Z", room_total: 900, charges_total: 0, paid_total: 900, balance: 0, created_by_name: "Hana M.", created_at: "2026-11-04T06:05:00Z" },
+  ]),
+  deposits: table([
+    { id: "d1", stay_id: "s1", ref_code: "DEP-ABC123", amount: 900, status: "paid", pay_txn_ref: "CK12", payment_id: "pay1", created_by: "u1", created_at: "2026-11-02T09:05:00Z", decided_at: "2026-11-02T10:00:00Z", decided_by: "u2" },
+  ]),
+  lostFound: table([
+    { id: "lf1", stay_id: null, found_on: "2026-11-05", found_by: "u1", place: "Room 101", description: "Phone charger", status: "held", closed_at: null, closed_by: null, close_note: null, created_at: "2026-11-05T08:00:00Z" },
+  ]),
   staff: table([
     { user_id: "u1", full_name: "Hana M." },
     { user_id: "u2", full_name: "Abebe D." },
@@ -69,7 +82,7 @@ describe("tenantExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
       "About", "Stays", "Extra charges", "Stay payments", "Website requests", "Night reports", "Rooms", "Room types", "Rates", "Guests",
-      "Payments", "Credit ledger",
+      "Payments", "Credit ledger", "Payments taken back", "Changed stays", "Check-outs undone", "Deposits", "Lost and found",
     ]);
     const about = sheet("About");
     expect(about[1]).toEqual(["Hotel", "Lake View Guesthouse"]);
@@ -106,6 +119,14 @@ describe("tenantExportSheets", () => {
     expect(sheet("Night reports")[1]).toEqual(["2026-11-03", "2026-11-03T21:00:00Z", "Abebe D.", "na1"]);
     expect(sheet("Rooms")[1].slice(0, 7)).toEqual(["101", "r1", "1", "Double", "t1", "Needs cleaning", "Yes"]);
     expect(sheet("Rates")[1].slice(2, 7)).toEqual(["Double", "t1", 900, "Yes", "No"]);
+  });
+
+  it("has what was changed, undone, asked in advance and found, with names instead of ids", () => {
+    expect(sheet("Payments taken back")[1]).toEqual(["v1", "2026-11-06T06:20:00Z", "Hana M.", "Sara K.", "c2", 300, "pay9", "typed twice"]);
+    expect(sheet("Changed stays")[1].slice(2)).toEqual(["Tola B.", "2026-11-03T12:00:00Z", "Abebe D.", "2026-11-03", "2026-11-03", "2026-11-04", "2026-11-05", "101", "101", 950, 900]);
+    expect(sheet("Check-outs undone")[1].slice(2, 8)).toEqual(["101", "Tola B.", "2026-11-04T06:00:00Z", "2026-11-04T06:05:00Z", "Hana M.", "wrong room"]);
+    expect(sheet("Deposits")[1].slice(2, 7)).toEqual(["101", "Tola B.", "DEP-ABC123", 900, "Paid"]);
+    expect(sheet("Lost and found")[1].slice(1, 9)).toEqual(["2026-11-05", "Hana M.", "Room 101", "Phone charger", "Kept", null, null, null]);
   });
 
   it("gives each guest their balance, 0 when they owe nothing", () => {

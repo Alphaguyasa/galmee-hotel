@@ -539,7 +539,12 @@
       "ratePlans": "ዋጋዎች",
       "customers": "እንግዶች",
       "payments": "ክፍያዎች",
-      "ledger": "የዱቤ መዝገብ"
+      "ledger": "የዱቤ መዝገብ",
+      "stayChanges": "የተቀየሩ ቆይታዎች",
+      "stayReopens": "የተመለሱ መውጫዎች",
+      "deposits": "ቅድመ ክፍያዎች",
+      "lostFound": "የጠፉ ዕቃዎች",
+      "repaymentVoids": "የተመለሱ ክፍያዎች"
     },
     "requestStatus": {
       "new": "አዲስ",
@@ -616,7 +621,28 @@
       "type": "ዓይነት",
       "due": "የሚከፈልበት ቀን",
       "reversesPayment": "የሚመልሰው ክፍያ መለያ",
-      "reason": "ምክንያት"
+      "reason": "ምክንያት",
+      "seasonFrom": "ወቅቱ ከ",
+      "seasonTo": "ወቅቱ እስከ",
+      "undoneAt": "የተመለሰበት ጊዜ",
+      "undoneBy": "የመለሰው",
+      "changedAt": "የተቀየረበት ጊዜ",
+      "changedBy": "የቀየረው",
+      "oldCheckIn": "የቀድሞ መግቢያ ቀን",
+      "newCheckIn": "አዲስ መግቢያ ቀን",
+      "oldCheckOut": "የቀድሞ መውጫ ቀን",
+      "newCheckOut": "አዲስ መውጫ ቀን",
+      "oldRoom": "የቀድሞ ክፍል",
+      "newRoom": "አዲስ ክፍል",
+      "oldRate": "የቀድሞ ዋጋ (ብር)",
+      "newRate": "አዲስ ዋጋ (ብር)",
+      "askedBy": "የጠየቀው",
+      "decidedAt": "የተወሰነበት ጊዜ",
+      "decidedBy": "የወሰነው",
+      "txnRef": "የግብይት ቁጥር",
+      "foundOn": "የተገኘበት ቀን",
+      "foundBy": "ያገኘው",
+      "place": "ቦታ"
     },
     "about": {
       "field": "ርዕስ",
@@ -632,6 +658,17 @@
       "sheet": "ሉህ",
       "rows": "ረድፎች",
       "truncated": "የመጀመሪያዎቹ {cap} ረድፎች ብቻ፤ ሙሉ ቅጂ ይጠይቁ"
+    },
+    "depositStatus": {
+      "requested": "ተጠይቋል",
+      "paid": "ተከፍሏል",
+      "expired": "በጊዜው አልተከፈለም",
+      "cancelled": "ተሰርዟል"
+    },
+    "foundStatus": {
+      "held": "ተቀምጧል",
+      "returned": "ተመልሷል",
+      "disposed": "ተሰጥቷል ወይም ተጥሏል"
     }
   },
   "guestImport": {

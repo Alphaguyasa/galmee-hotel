@@ -539,7 +539,12 @@
       "ratePlans": "Rates",
       "customers": "Guests",
       "payments": "Payments",
-      "ledger": "Credit ledger"
+      "ledger": "Credit ledger",
+      "stayChanges": "Changed stays",
+      "stayReopens": "Check-outs undone",
+      "deposits": "Deposits",
+      "lostFound": "Lost and found",
+      "repaymentVoids": "Payments taken back"
     },
     "requestStatus": {
       "new": "New",
@@ -616,7 +621,28 @@
       "type": "Type",
       "due": "Due date",
       "reversesPayment": "Takes back payment ID",
-      "reason": "Reason"
+      "reason": "Reason",
+      "seasonFrom": "Season from",
+      "seasonTo": "Season to",
+      "undoneAt": "Undone at",
+      "undoneBy": "Undone by",
+      "changedAt": "Changed at",
+      "changedBy": "Changed by",
+      "oldCheckIn": "Arrival before",
+      "newCheckIn": "Arrival after",
+      "oldCheckOut": "Departure before",
+      "newCheckOut": "Departure after",
+      "oldRoom": "Room before",
+      "newRoom": "Room after",
+      "oldRate": "Rate before (birr)",
+      "newRate": "Rate after (birr)",
+      "askedBy": "Asked by",
+      "decidedAt": "Decided at",
+      "decidedBy": "Decided by",
+      "txnRef": "Transaction number",
+      "foundOn": "Found on",
+      "foundBy": "Found by",
+      "place": "Place"
     },
     "about": {
       "field": "Item",
@@ -632,6 +658,17 @@
       "sheet": "Sheet",
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
+    },
+    "depositStatus": {
+      "requested": "Asked for",
+      "paid": "Paid",
+      "expired": "Not paid in time",
+      "cancelled": "Cancelled"
+    },
+    "foundStatus": {
+      "held": "Kept",
+      "returned": "Given back",
+      "disposed": "Given away or thrown out"
     }
   },
   "guestImport": {

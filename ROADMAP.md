@@ -178,3 +178,4 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+- [x] The owner's copy of everything also has the stays that were changed, check-outs undone, deposits, payments taken back, things left behind and the dates of season rates

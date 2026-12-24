@@ -539,7 +539,12 @@
       "ratePlans": "Gatiiwwan",
       "customers": "Keessummoota",
       "payments": "Kaffaltiiwwan",
-      "ledger": "Galmee liqii"
+      "ledger": "Galmee liqii",
+      "stayChanges": "Turtii jijjiirame",
+      "stayReopens": "Ba'umsa deebi'e",
+      "deposits": "Kaffaltii duraa",
+      "lostFound": "Meeshaalee badan",
+      "repaymentVoids": "Kaffaltii deebi'e"
     },
     "requestStatus": {
       "new": "Haaraa",
@@ -616,7 +621,28 @@
       "type": "Gosa",
       "due": "Guyyaa kaffalamu",
       "reversesPayment": "Eenyummaa kaffaltii deebisu",
-      "reason": "Sababa"
+      "reason": "Sababa",
+      "seasonFrom": "Waqtiin irraa",
+      "seasonTo": "Waqtiin hanga",
+      "undoneAt": "Yeroo deebi'e",
+      "undoneBy": "Kan deebise",
+      "changedAt": "Yeroo jijjiirame",
+      "changedBy": "Kan jijjiire",
+      "oldCheckIn": "Guyyaa seensaa duraanii",
+      "newCheckIn": "Guyyaa seensaa haaraa",
+      "oldCheckOut": "Guyyaa ba'umsaa duraanii",
+      "newCheckOut": "Guyyaa ba'umsaa haaraa",
+      "oldRoom": "Kutaa duraanii",
+      "newRoom": "Kutaa haaraa",
+      "oldRate": "Gatii duraanii (birrii)",
+      "newRate": "Gatii haaraa (birrii)",
+      "askedBy": "Kan gaafate",
+      "decidedAt": "Yeroo murtaa'e",
+      "decidedBy": "Kan murteesse",
+      "txnRef": "Lakkoofsa daldalaa",
+      "foundOn": "Guyyaa argame",
+      "foundBy": "Kan argate",
+      "place": "Bakka"
     },
     "about": {
       "field": "Wanta",
@@ -632,6 +658,17 @@
       "sheet": "Waraqaa",
       "rows": "Tarreewwan",
       "truncated": "Tarree {cap} jalqabaa qofa; garagalcha guutuu gaafadhu"
+    },
+    "depositStatus": {
+      "requested": "Gaafatameera",
+      "paid": "Kaffalameera",
+      "expired": "Yeroon hin kaffalamne",
+      "cancelled": "Haqameera"
+    },
+    "foundStatus": {
+      "held": "Kaa'ameera",
+      "returned": "Deebi'eera",
+      "disposed": "Kennameera ykn gatameera"
     }
   },
   "guestImport": {

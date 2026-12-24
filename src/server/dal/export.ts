@@ -19,7 +19,12 @@ type Table =
   | "customer_balances"
   | "payments"
   | "credit_ledger"
-  | "profiles";
+  | "profiles"
+  | "repayment_voids"
+  | "ht_stay_changes"
+  | "ht_stay_reopens"
+  | "ht_booking_deposits"
+  | "ht_lost_found";
 
 type Query = {
   order(column: string): Query;
@@ -42,6 +47,11 @@ export type TenantExportDTO = {
   balances: ExportTable;
   payments: ExportTable;
   ledger: ExportTable;
+  stayChanges: ExportTable;
+  stayReopens: ExportTable;
+  deposits: ExportTable;
+  lostFound: ExportTable;
+  repaymentVoids: ExportTable;
   staff: ExportTable;
 };
 
@@ -79,7 +89,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [stays, charges, stayPayments, requests, nightAudits, rooms, roomTypes, ratePlans, customers, balances, payments, ledger, staff] =
+    const [stays, charges, stayPayments, requests, nightAudits, rooms, roomTypes, ratePlans, customers, balances, payments, ledger, staff, repaymentVoids, stayChanges, stayReopens, deposits, lostFound] =
       await Promise.all([
         readAll(
           "ht_stays",
@@ -102,6 +112,15 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("payments", "id, created_at, customer_id, amount, method, reference, ref_table, ref_id, user_id", "created_at"),
         readAll("credit_ledger", "id, created_at, customer_id, type, amount, due_date, note", "created_at"),
         readAll("profiles", "user_id, full_name", "user_id"),
+        readAll("repayment_voids", "id, payment_id, customer_id, amount, reason, created_by_name, created_at", "created_at"),
+        readAll(
+          "ht_stay_changes",
+          "id, stay_id, changed_at, changed_by, old_check_in, new_check_in, old_check_out, new_check_out, old_room_id, new_room_id, old_rate, new_rate",
+          "changed_at",
+        ),
+        readAll("ht_stay_reopens", "id, stay_id, reason, checked_out_at, room_total, charges_total, paid_total, balance, created_by_name, created_at", "created_at"),
+        readAll("ht_booking_deposits", "id, stay_id, ref_code, amount, status, pay_txn_ref, payment_id, created_by, created_at, decided_at, decided_by", "created_at"),
+        readAll("ht_lost_found", "id, stay_id, found_on, found_by, place, description, status, closed_at, closed_by, close_note, created_at", "created_at"),
       ]);
     return {
       ok: true,
@@ -120,6 +139,11 @@ export async function exportTenantData(): Promise<ExportResult> {
         payments,
         ledger,
         staff,
+        repaymentVoids,
+        stayChanges,
+        stayReopens,
+        deposits,
+        lostFound,
       },
     };
   } catch {

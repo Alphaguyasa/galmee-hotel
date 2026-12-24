@@ -17,10 +17,15 @@ export type TenantExportInput = {
   balances: Table;
   payments: Table;
   ledger: Table;
+  stayChanges: Table;
+  stayReopens: Table;
+  deposits: Table;
+  lostFound: Table;
+  repaymentVoids: Table;
   staff: Table;
 };
 
-/** Translator for keys under `export` (sheet.*, col.*, about.*, requestStatus.*, housekeeping.*, yes, no). */
+/** Translator for keys under `export` (sheet.*, col.*, about.*, requestStatus.*, depositStatus.*, foundStatus.*, housekeeping.*, yes, no). */
 export type ExportT = (key: string, values?: Record<string, string | number>) => string;
 
 /** Labels the app already shows on screen: stay status, payment method, charge kind, booking source, ID type. */
@@ -78,6 +83,8 @@ export function tenantExportSheets(
   const source = label(labels.source);
   const idType = label(labels.idType);
   const requestStatus = label((code) => t(`requestStatus.${code}`));
+  const depositStatus = label((code) => t(`depositStatus.${code}`));
+  const foundStatus = label((code) => t(`foundStatus.${code}`));
   const housekeeping = label((code) => t(`housekeeping.${code}`));
   const head = (...keys: string[]) => keys.map((k) => t(`col.${k}`));
   // Charges and payments carry the stay's room and guest so each line reads on its own.
@@ -174,10 +181,10 @@ export function tenantExportSheets(
       key: "ratePlans",
       table: data.ratePlans,
       rows: [
-        head("id", "name", "roomType", "roomTypeId", "nightlyRate", "isDefault", "active", "created"),
+        head("id", "name", "roomType", "roomTypeId", "nightlyRate", "isDefault", "active", "seasonFrom", "seasonTo", "created"),
         ...data.ratePlans.rows.map((r) => [
           text(r.id), text(r.name), lookup(roomTypes, r.room_type_id, "name"), text(r.room_type_id), money(r.nightly_rate), yesNo(r.is_default),
-          yesNo(r.active), text(r.created_at),
+          yesNo(r.active), text(r.season_from), text(r.season_to), text(r.created_at),
         ]),
       ],
     },
@@ -214,6 +221,61 @@ export function tenantExportSheets(
         ...data.ledger.rows.map((r) => [
           text(r.id), text(r.created_at), lookup(customers, r.customer_id, "name"), text(r.customer_id), text(r.type), money(r.amount),
           text(r.due_date), text(r.note),
+        ]),
+      ],
+    },
+    {
+      key: "repaymentVoids",
+      table: data.repaymentVoids,
+      rows: [
+        head("id", "undoneAt", "undoneBy", "customer", "customerId", "amount", "paymentId", "reason"),
+        ...data.repaymentVoids.rows.map((r) => [
+          text(r.id), text(r.created_at), text(r.created_by_name), lookup(customers, r.customer_id, "name"), text(r.customer_id), money(r.amount),
+          text(r.payment_id), text(r.reason),
+        ]),
+      ],
+    },
+    {
+      key: "stayChanges",
+      table: data.stayChanges,
+      rows: [
+        head("id", "stayId", "guest", "changedAt", "changedBy", "oldCheckIn", "newCheckIn", "oldCheckOut", "newCheckOut", "oldRoom", "newRoom", "oldRate", "newRate"),
+        ...data.stayChanges.rows.map((r) => [
+          text(r.id), text(r.stay_id), stayGuest(r.stay_id), text(r.changed_at), lookup(staff, r.changed_by, "full_name"), text(r.old_check_in), text(r.new_check_in),
+          text(r.old_check_out), text(r.new_check_out), lookup(rooms, r.old_room_id, "number"), lookup(rooms, r.new_room_id, "number"), money(r.old_rate), money(r.new_rate),
+        ]),
+      ],
+    },
+    {
+      key: "stayReopens",
+      table: data.stayReopens,
+      rows: [
+        head("id", "stayId", "room", "guest", "checkedOutAt", "undoneAt", "undoneBy", "reason", "roomTotal", "chargesTotal", "paidTotal", "balance"),
+        ...data.stayReopens.rows.map((r) => [
+          text(r.id), text(r.stay_id), stayRoom(r.stay_id), stayGuest(r.stay_id), text(r.checked_out_at), text(r.created_at), text(r.created_by_name), text(r.reason),
+          money(r.room_total), money(r.charges_total), money(r.paid_total), money(r.balance),
+        ]),
+      ],
+    },
+    {
+      key: "deposits",
+      table: data.deposits,
+      rows: [
+        head("id", "stayId", "room", "guest", "reference", "amount", "status", "created", "askedBy", "decidedAt", "decidedBy", "txnRef", "paymentId"),
+        ...data.deposits.rows.map((r) => [
+          text(r.id), text(r.stay_id), stayRoom(r.stay_id), stayGuest(r.stay_id), text(r.ref_code), money(r.amount), depositStatus(r.status), text(r.created_at),
+          lookup(staff, r.created_by, "full_name"), text(r.decided_at), lookup(staff, r.decided_by, "full_name"), text(r.pay_txn_ref), text(r.payment_id),
+        ]),
+      ],
+    },
+    {
+      key: "lostFound",
+      table: data.lostFound,
+      rows: [
+        head("id", "foundOn", "foundBy", "place", "description", "status", "stayId", "room", "guest", "closedAt", "closedBy", "notes"),
+        ...data.lostFound.rows.map((r) => [
+          text(r.id), text(r.found_on), lookup(staff, r.found_by, "full_name"), text(r.place), text(r.description), foundStatus(r.status), text(r.stay_id),
+          stayRoom(r.stay_id), stayGuest(r.stay_id), text(r.closed_at), lookup(staff, r.closed_by, "full_name"), text(r.close_note),
         ]),
       ],
     },
