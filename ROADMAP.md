@@ -179,3 +179,8 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
 - [x] The owner's copy of everything also has the stays that were changed, check-outs undone, deposits, payments taken back, things left behind and the dates of season rates
+
+## M-group: a group at the desk
+
+- [x] All rooms of a group checked in from one sheet: the document once, another number where somebody else answers for a room; works without a network like a single check-in; a room that is refused is named and the others are in
+- [x] Paid rooms of a group closed together, straight to the one bill for all of them; rooms that still owe are named and stay open

@@ -104,6 +104,8 @@ export const payTogetherSchema = z.object({
   clientRef: uuid,
 });
 
+export const leaveTogetherSchema = z.object({ stay: uuid, rooms: z.array(uuid).min(1).max(31) });
+
 export const reopenStaySchema = z.object({ stay: uuid, reason: z.string().trim().min(3).max(200) });
 export const reversePaymentSchema = z.object({ stay: uuid, payment: uuid, reason: z.string().trim().min(3).max(200) });
 

@@ -1093,5 +1093,20 @@
     "noneLate": "Keessummoonni eegaman hundi dhufaniiru.",
     "noneOwed": "Namni liqii qabu hin jiru.",
     "fromOwed": "Warra liqii qabaniif barreessi"
+  },
+  "together": {
+    "arriveLink": "Kutaalee {count} al tokkotti galchi",
+    "arriveTitle": "Kutaalee walitti galchuu",
+    "arriveIntro": "Galmeen keessummootaa kutaa tokkoon tokkoof sarara tokko qabaata, hundi maqaa {name}tiin. Suuraan eenyummeessaa fuula kutaa sanaa irratti dabalamuu danda'a.",
+    "rooms": "Kutaalee",
+    "ownHint": "Yoo eenyummeessaan olii gahaa ta'e lakkoofsa duwwaa dhiisi.",
+    "ownId": "Lakkoofsa eenyummaa, yoo namni biraa kutaa kanaaf itti gaafatamaa ta'e",
+    "arriveSave": "{count, plural, =0 {Galchi} other {Kutaa # galchi}}",
+    "in": "Galeera",
+    "waiting": "Bilbila kana irra eega",
+    "back": "Gara keessummaatti deebi'i",
+    "leaveTitle": "Kutaalee walitti baasuu",
+    "unsettled": "Herregni hin cufamne, kutaa {rooms}: dura kaffaltii fudhadhu, ykn kutaa sana bani.",
+    "leaveSave": "{count, plural, =0 {Baasi} other {Kutaa # baasi}}"
   }
 }

@@ -1093,5 +1093,20 @@
     "noneLate": "Every expected guest has come.",
     "noneOwed": "Nobody owes anything.",
     "fromOwed": "Write to those who owe"
+  },
+  "together": {
+    "arriveLink": "Check in {count} rooms at once",
+    "arriveTitle": "Check in rooms together",
+    "arriveIntro": "The guest register gets a line for every room, all under the name {name}. An ID photo can be added on each room's own page.",
+    "rooms": "Rooms",
+    "ownHint": "Leave the number empty where the document above counts.",
+    "ownId": "ID number, if somebody else answers for this room",
+    "arriveSave": "{count, plural, =0 {Check in} one {Check in # room} other {Check in # rooms}}",
+    "in": "Checked in",
+    "waiting": "Waits on this phone",
+    "back": "Back to the guest",
+    "leaveTitle": "Check out rooms together",
+    "unsettled": "Not settled yet, room {rooms}: take the payment first, or open the room.",
+    "leaveSave": "{count, plural, =0 {Check out} one {Check out # room} other {Check out # rooms}}"
   }
 }

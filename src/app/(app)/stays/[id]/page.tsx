@@ -17,7 +17,9 @@ import { ChargeFields } from "@/components/hotel/charge-fields";
 import { PayFields } from "@/components/hotel/pay-fields";
 import { DepositPanel } from "@/components/hotel/deposit-panel";
 import { PayTogether } from "@/components/hotel/pay-together";
+import { LeaveTogether } from "@/components/hotel/leave-together";
 import { MoneyForm } from "@/components/hotel/money-form";
+import { RegisterFields } from "@/components/hotel/register-fields";
 import { ReopenStay } from "@/components/hotel/reopen-stay";
 import { UndoPayment } from "@/components/hotel/undo-payment";
 import { WelcomeText } from "@/components/hotel/welcome-text";
@@ -31,6 +33,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatClock } from "@/lib/clock";
 import { formatBirr } from "@/lib/money";
 import { addDays, addisToday } from "@/lib/room-board";
+import { dueToLeave, roomsArriving, roomsLeaving } from "@/lib/rooms-together";
 import { oneMoreNight } from "@/lib/stay-longer";
 import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
@@ -41,16 +44,15 @@ import { getRegisterSuggestions, getSiteSettings, getStay, hadOtherRooms, listRo
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
-const ID_TYPES = ["kebele", "national", "passport", "driving", "other"] as const;
-
 export default async function StayPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [stay, { profile, tenant }, t, tCard, locale] = await Promise.all([
+  const [stay, { profile, tenant }, t, tCard, tTogether, locale] = await Promise.all([
     getStay(id),
     getSession(),
     getTranslations("stay"),
     getTranslations("regCard"),
+    getTranslations("together"),
     getLocale() as Promise<Locale>,
   ]);
   if (!stay) notFound();
@@ -72,6 +74,9 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   // Only on the day of the check-out; later the nights cannot be told apart any more. The database checks the same.
   const canReopen = canManage && stay.status === "checked_out" && stay.checkedOutAt !== null && addisToday(new Date(stay.checkedOutAt)) === today;
   const siblings = open ? await listSiblingStays(stay) : [];
+  const all = [{ id: stay.id, roomNumber: stay.roomNumber, checkIn: stay.checkIn, checkOut: stay.checkOut, status: stay.status, balance: totals.balance }, ...siblings];
+  const arriving = roomsArriving(all, today);
+  const { ready, unsettled } = roomsLeaving(all);
   const suggestions = canCheckIn ? await getRegisterSuggestions() : null;
 
   return (
@@ -136,6 +141,20 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
               <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{t("togetherTitle")}</summary>
               <div className="border-t p-4">
                 <PayTogether rooms={[{ id: stay.id, balance: totals.balance }, ...siblings.map((s) => ({ id: s.id, balance: s.balance }))]} />
+              </div>
+            </details>
+          ) : null}
+          {arriving.length > 1 ? (
+            <Link href={`/stays/${stay.id}/arrive`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+              {tTogether("arriveLink", { count: arriving.length })}
+            </Link>
+          ) : null}
+          {ready.length + unsettled.length > 1 ? (
+            <details className="rounded-md border bg-card">
+              <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{tTogether("leaveTitle")}</summary>
+              <div className="grid gap-3 border-t p-4">
+                {unsettled.length > 0 ? <p className="text-sm">{tTogether("unsettled", { rooms: unsettled.map((r) => r.roomNumber).join(", ") })}</p> : null}
+                {ready.length > 0 ? <LeaveTogether key={ready.map((r) => r.id).join()} stay={stay.id} ready={ready.map(({ id, roomNumber }) => ({ id, roomNumber }))} due={dueToLeave(ready, today)} /> : null}
               </div>
             </details>
           ) : null}
@@ -282,22 +301,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
           <h2 id="checkin" className="text-lg font-semibold">{t("checkInTitle")}</h2>
           <CheckInForm submitLabel={t("checkInAction")}>
             <input type="hidden" name="stay" value={stay.id} />
-            <SelectField name="idType" label={t("idType")} defaultValue="kebele" options={ID_TYPES.map((v) => ({ value: v, label: t(`idTypes.${v}`) }))} />
-            <div className="grid gap-2">
-              <Label htmlFor="idNumber">{t("idNumber")}</Label>
-              <Input id="idNumber" name="idNumber" autoComplete="off" required minLength={2} maxLength={40} />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="nationality">{t("nationality")}</Label>
-              <Input id="nationality" name="nationality" autoComplete="off" maxLength={60} defaultValue={stay.nationality ?? t("nationalityDefault")} />
-            </div>
-            <fieldset className="grid gap-3 rounded-lg border border-border p-3">
-              <legend className="px-1 text-sm font-medium">{t("registerTitle")}</legend>
-              <p className="text-sm text-muted-foreground">{t("registerHint")}</p>
-              <SuggestInput name="comingFrom" label={t("comingFrom")} options={suggestions.comingFrom} />
-              <SuggestInput name="goingTo" label={t("goingTo")} options={suggestions.goingTo} />
-              <SuggestInput name="purpose" label={t("purpose")} options={suggestions.purpose} />
-            </fieldset>
+            <RegisterFields nationality={stay.nationality} suggestions={suggestions} />
             <IdPhotoField tenant={tenant.id} stay={stay.id} />
           </CheckInForm>
         </section>
@@ -395,24 +399,6 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
             </label>
           </ActionForm>
         </section>
-      ) : null}
-    </div>
-  );
-}
-
-/** Plain text input with the hotel's recent values offered as browser suggestions. */
-function SuggestInput({ name, label, options }: { name: string; label: string; options: string[] }) {
-  const listId = `${name}-recent`;
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <Input id={name} name={name} autoComplete="off" maxLength={80} list={options.length ? listId : undefined} />
-      {options.length ? (
-        <datalist id={listId}>
-          {options.map((o) => (
-            <option key={o} value={o} />
-          ))}
-        </datalist>
       ) : null}
     </div>
   );
