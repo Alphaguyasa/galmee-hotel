@@ -4,16 +4,19 @@ import { ChevronLeft } from "lucide-react";
 import { ProformaMaker } from "@/components/galmee/proforma-maker";
 import type { Locale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
+import { roomLines } from "@/lib/booking-proforma";
 import { askedDays, offers } from "@/lib/free-rooms";
 import { isoToEth } from "@/lib/galmee/eth-calendar";
 import { newProforma, proformaNumber, proformaStrings } from "@/lib/galmee/proforma";
 import { addDays, addisToday } from "@/lib/room-board";
-import { listBoardStays, listOfferRooms, listRatePlans, getSiteSettings, listUsualCharges } from "@/server/dal/hotel";
+import { listBoardStays, listOfferRooms, listRatePlans, getSiteSettings, getStay, listRoomBills, listUsualCharges } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { uuidParam } from "@/server/validation";
 
-/** A proforma for an office or an NGO: from the days asked for on "Free rooms", or empty. */
-export default async function ProformaPage({ searchParams }: { searchParams: Promise<{ checkIn?: string; checkOut?: string }> }) {
+/** A proforma for an office or an NGO: from the days asked for on "Free rooms", from rooms that are booked (`stay`), or empty. */
+export default async function ProformaPage({ searchParams }: { searchParams: Promise<{ checkIn?: string; checkOut?: string; stay?: string }> }) {
   const params = await searchParams;
+  const stay = uuidParam.safeParse(params.stay).success ? await getStay(params.stay!) : null;
   const today = addisToday();
   const { checkIn, checkOut } = askedDays(params.checkIn, params.checkOut, today, addDays);
   const nights = daysBetween(checkOut, checkIn);
@@ -31,20 +34,22 @@ export default async function ProformaPage({ searchParams }: { searchParams: Pro
   const list = offers(types, rooms, stays, rates, checkIn, checkOut).filter((o) => o.nightly !== null);
   const day = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
   const s = proformaStrings(locale);
+  const booked = stay ? await listRoomBills(stay) : [];
   const start = newProforma({
-    source: asked ? `rooms:${checkIn}:${checkOut}` : "",
+    source: stay ? `stay:${stay.id}` : asked ? `rooms:${checkIn}:${checkOut}` : "",
     number: proformaNumber(isoToEth(today), 1),
+    customer: stay?.guestName,
     lang: locale,
-    about: asked ? `${day(checkIn)} – ${day(checkOut)}` : "",
-    lines: asked ? list.filter((o) => o.free.length > 0).map((o) => ({ name: `${o.typeName}, ${t("nights", { count: nights })}`, qty: "1", price: String(o.total) })) : undefined,
+    about: stay ? `${day(stay.checkIn)} – ${day(stay.checkOut)}` : asked ? `${day(checkIn)} – ${day(checkOut)}` : "",
+    lines: stay ? roomLines(booked).map((l) => ({ name: `${l.roomTypeName}, ${t("nights", { count: l.nights })}`, qty: String(l.rooms), price: String(l.perRoom) })) : asked ? list.filter((o) => o.free.length > 0).map((o) => ({ name: `${o.typeName}, ${t("nights", { count: nights })}`, qty: "1", price: String(o.total) })) : undefined,
   });
 
   return (
     <div className="grid max-w-2xl grid-cols-1 gap-5 print:max-w-none">
       <div className="grid gap-1 print:hidden">
-        <Link href="/rooms/free" className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-medium text-primary">
+        <Link href={stay ? `/stays/${stay.id}` : "/rooms/free"} className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-medium text-primary">
           <ChevronLeft className="size-4" aria-hidden />
-          {t("title")}
+          {stay ? stay.guestName : t("title")}
         </Link>
         <h1 className="text-[1.5625rem] leading-tight font-bold">{s.title}</h1>
         <p className="text-muted-foreground">{s.intro}</p>

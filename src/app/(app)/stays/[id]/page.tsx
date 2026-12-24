@@ -34,6 +34,7 @@ import { formatClock } from "@/lib/clock";
 import { formatBirr } from "@/lib/money";
 import { addDays, addisToday } from "@/lib/room-board";
 import { dueToLeave, roomsArriving, roomsLeaving } from "@/lib/rooms-together";
+import { proformaStrings } from "@/lib/galmee/proforma";
 import { oneMoreNight } from "@/lib/stay-longer";
 import { cn } from "@/lib/utils";
 import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
@@ -168,6 +169,11 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       {open ? (
         <Link href={`/stays/new?with=${stay.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
           {t("anotherRoom")}
+        </Link>
+      ) : null}
+      {open ? (
+        <Link href={`/proforma?stay=${stay.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 bg-card whitespace-normal")}>
+          {proformaStrings(locale).title}
         </Link>
       ) : null}
 
