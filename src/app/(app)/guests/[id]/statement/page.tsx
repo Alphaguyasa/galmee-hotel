@@ -2,10 +2,12 @@ import Link from "next/link";
 import { EthDayField } from "@/components/galmee/eth-day-field";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { PaperLang } from "@/components/hotel/paper-lang";
 import { PrintButton } from "@/components/hotel/print-button";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { guestDate, paperLang } from "@/lib/guest-date";
 import { formatBirr } from "@/lib/money";
 import { currentEthiopianMonth, ethiopianMonthDates, shiftEthiopianMonth } from "@/lib/report-range";
 import { addisToday } from "@/lib/room-board";
@@ -26,7 +28,7 @@ export default async function StatementPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ from?: string; to?: string }>;
+  searchParams: Promise<{ from?: string; to?: string; lang?: string }>;
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
@@ -38,14 +40,18 @@ export default async function StatementPage({
 
   // The guest is not given a payment written down by mistake together with the line that takes it back.
   const marks = await getStatementMarks(id);
-  const [guest, statement, { tenant }, t, locale] = await Promise.all([
+  const [guest, statement, { tenant }, t, tCommon, screen] = await Promise.all([
     getGuest(id),
     getStatement(id, (line) => !countsForCustomer(marks.get(line))),
     getSession(),
     getTranslations("statement"),
+    getTranslations("common"),
     getLocale() as Promise<Locale>,
   ]);
   if (!guest) notFound();
+  // The paper is for the company, the buttons are for reception.
+  const locale = paperLang(query.lang, screen);
+  const p = await getTranslations({ locale, namespace: "statement" });
 
   const addisDay = (at: string) => addisToday(new Date(at));
   const period = statementPeriod(statement.lines, from, to, addisDay);
@@ -62,10 +68,13 @@ export default async function StatementPage({
     const q = new URLSearchParams();
     if (f) q.set("from", f);
     if (tt) q.set("to", tt);
+    if (locale !== screen) q.set("lang", locale);
     const s = q.toString();
     return `/guests/${id}/statement${s ? `?${s}` : ""}`;
   };
-  const periodLabel = from || to ? t("period", { from: from ? eth(from) : t("start"), to: eth(to || today) }) : t("allTime");
+  const both = (d: string) => guestDate(d, locale, { withEra: false });
+  const periodLabel = from || to ? p("period", { from: from ? both(from) : p("start"), to: both(to || today) }) : p("allTime");
+  const chosen = new URLSearchParams([...(from ? [["from", from]] : []), ...(to ? [["to", to]] : [])]).toString();
 
   return (
     <div className="grid gap-4">
@@ -97,16 +106,19 @@ export default async function StatementPage({
           </Link>
         </nav>
         <form className="grid max-w-md gap-3" action={`/guests/${id}/statement`}>
-          <EthDayField name="from" label={t("from")} lang={locale} defaultValue={from} max={today} today={today} required={false} />
-          <EthDayField name="to" label={t("to")} lang={locale} defaultValue={to} max={today} today={today} required={false} />
+          {locale !== screen ? <input type="hidden" name="lang" value={locale} /> : null}
+          <EthDayField name="from" label={t("from")} lang={screen} defaultValue={from} max={today} today={today} required={false} />
+          <EthDayField name="to" label={t("to")} lang={screen} defaultValue={to} max={today} today={today} required={false} />
           <Button type="submit" variant="outline" className="justify-self-start bg-card">
             {t("show")}
           </Button>
         </form>
+        <PaperLang href={`/guests/${id}/statement${chosen ? `?${chosen}` : ""}`} lang={locale} label={tCommon("language")} />
         <PrintButton label={t("print")} />
       </div>
 
       <section
+        lang={locale}
         className="statement-a4 grid max-w-3xl gap-4 rounded-lg border border-border bg-card p-4 print:max-w-none print:rounded-none print:border-0 print:p-0"
         aria-labelledby="statement-title"
       >
@@ -114,14 +126,14 @@ export default async function StatementPage({
           <div>
             <p className="text-lg font-semibold">{tenant.name}</p>
             <h2 id="statement-title" className="font-semibold">
-              {t("printTitle")}
+              {p("printTitle")}
             </h2>
           </div>
           <div className="text-sm sm:text-right">
             <p className="font-semibold">{guest.name}</p>
             {guest.phone ? <p className="num">{guest.phone}</p> : null}
             <p>{periodLabel}</p>
-            <p className="text-muted-foreground print:text-black">{t("printedOn", { date: formatEthiopianDate(today, locale) })}</p>
+            <p className="text-muted-foreground print:text-black">{p("printedOn", { date: guestDate(today, locale) })}</p>
           </div>
         </header>
 
@@ -129,18 +141,18 @@ export default async function StatementPage({
           <table className="w-full min-w-[30rem] border-collapse text-sm print:min-w-0 print:text-[10pt]">
             <thead>
               <tr className="border-b-2 border-foreground text-left align-bottom">
-                <th scope="col" className="p-1.5">{t("date")}</th>
-                <th scope="col" className="p-1.5">{t("details")}</th>
-                <th scope="col" className="p-1.5 text-right">{t("charged")}</th>
-                <th scope="col" className="p-1.5 text-right">{t("paid")}</th>
-                <th scope="col" className="p-1.5 text-right">{t("balance")}</th>
+                <th scope="col" className="p-1.5">{p("date")}</th>
+                <th scope="col" className="p-1.5">{p("details")}</th>
+                <th scope="col" className="p-1.5 text-right">{p("charged")}</th>
+                <th scope="col" className="p-1.5 text-right">{p("paid")}</th>
+                <th scope="col" className="p-1.5 text-right">{p("balance")}</th>
               </tr>
             </thead>
             <tbody>
               {from ? (
                 <tr className="border-b border-border">
                   <td className="p-1.5" />
-                  <td className="min-w-[11rem] p-1.5 italic">{t("opening")}</td>
+                  <td className="min-w-[11rem] p-1.5 italic">{p("opening")}</td>
                   <td className="p-1.5" />
                   <td className="p-1.5" />
                   <td className="num p-1.5 text-right whitespace-nowrap">{birr(period.opening)}</td>
@@ -149,7 +161,7 @@ export default async function StatementPage({
               {period.lines.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="p-3 text-center text-muted-foreground">
-                    {t("empty")}
+                    {p("empty")}
                   </td>
                 </tr>
               ) : (
@@ -160,12 +172,12 @@ export default async function StatementPage({
                       <td className="num p-1.5 whitespace-nowrap">{eth(addisDay(l.at))}</td>
                       <td className="min-w-[11rem] p-1.5">
                         {l.reopened
-                          ? t("reopened")
+                          ? p("reopened")
                           : l.type === "repayment"
-                          ? t("payment")
+                          ? p("payment")
                           : stay
-                            ? t("stayLine", { room: stay.roomNumber, from: eth(stay.checkIn), to: eth(stay.checkOut) })
-                            : t("credit")}
+                            ? p("stayLine", { room: stay.roomNumber, from: eth(stay.checkIn), to: eth(stay.checkOut) })
+                            : p("credit")}
                       </td>
                       <td className="num p-1.5 text-right whitespace-nowrap">{l.type === "debt" ? birr(l.amount) : ""}</td>
                       <td className="num p-1.5 text-right whitespace-nowrap">{l.type === "repayment" ? birr(l.amount) : ""}</td>
@@ -178,7 +190,7 @@ export default async function StatementPage({
             <tfoot>
               <tr className="border-t-2 border-foreground font-semibold">
                 <td className="p-1.5" />
-                <td className="p-1.5">{t("totals")}</td>
+                <td className="p-1.5">{p("totals")}</td>
                 <td className="num p-1.5 text-right whitespace-nowrap">{birr(period.charged)}</td>
                 <td className="num p-1.5 text-right whitespace-nowrap">{birr(period.paid)}</td>
                 <td className="num p-1.5 text-right whitespace-nowrap">{birr(period.closing)}</td>
@@ -188,14 +200,14 @@ export default async function StatementPage({
         </div>
 
         <p className="text-base font-semibold">
-          {period.closing > 0 ? t("due", { amount: birr(period.closing) }) : t("settled")}
+          {period.closing > 0 ? p("due", { amount: birr(period.closing) }) : p("settled")}
         </p>
         {to && to < today && statement.balance !== period.closing ? (
-          <p className="text-sm">{t("nowOwes", { amount: birr(statement.balance) })}</p>
+          <p className="text-sm">{p("nowOwes", { amount: birr(statement.balance) })}</p>
         ) : null}
         <div className="mt-8 grid grid-cols-2 gap-8 text-sm">
-          <p className="border-t border-foreground pt-1">{t("signHotel")}</p>
-          <p className="border-t border-foreground pt-1">{t("signGuest")}</p>
+          <p className="border-t border-foreground pt-1">{p("signHotel")}</p>
+          <p className="border-t border-foreground pt-1">{p("signGuest")}</p>
         </div>
       </section>
     </div>
