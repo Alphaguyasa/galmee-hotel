@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { Fragment, startTransition, useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ActionState } from "@/actions/stays";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,6 @@ export function ActionForm({
 }) {
   const t = useTranslations("errors");
   const [state, formAction, pending] = useActionState(steady(action), undefined);
-  const ref = useRef<HTMLFormElement>(null);
   // Made here, not in the page: a page kept on the phone would send the same reference for a second, different entry.
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [seen, setSeen] = useState(state);
@@ -32,12 +31,8 @@ export function ActionForm({
     setSeen(state);
     if (state?.done) setClientRef(crypto.randomUUID());
   }
-  useEffect(() => {
-    if (state?.done) ref.current?.reset();
-  }, [state]);
   return (
     <form
-      ref={ref}
       className={className ?? "grid gap-3"}
       onSubmit={(e) => {
         // Not `action={...}`: React would empty the form after a refused save (a room already taken, a wrong phone).
@@ -47,7 +42,9 @@ export function ActionForm({
         startTransition(() => formAction(data));
       }}
     >
-      {children}
+      {/* Made anew after a save, not `form.reset()`: that puts a list React controls (the days) on its first line while the
+          value kept beside it stays the old one. */}
+      <Fragment key={clientRef}>{children}</Fragment>
       {state?.error ? (
         <p role="alert" className="text-sm text-destructive">
           {t(state.error)}
