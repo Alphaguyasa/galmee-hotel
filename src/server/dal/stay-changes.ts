@@ -29,6 +29,7 @@ export async function listStayChanges(stay: string, rooms: { id: string; number:
   if (error) return { enabled: false, rows: [] };
   const ids = [...new Set(data.flatMap((c) => (c.changed_by ? [c.changed_by] : [])))];
   const people = ids.length ? await supabase.from("profiles").select("user_id, full_name").in("user_id", ids) : null;
+  // read-ok: only the names beside the figures; a line without one stays right.
   const names = new Map((people?.data ?? []).map((p) => [p.user_id, p.full_name]));
   const numbers = new Map(rooms.map((r) => [r.id, r.number]));
   const changed = <T>(from: T, to: T) => (from === to ? null : { from, to });

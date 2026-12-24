@@ -185,6 +185,7 @@ export async function listSiblingStays(stay: Pick<StayDetailDTO, "id" | "custome
 /** For a closed stay: did the guest have another room on the same days? Then the bill for all of them is offered. */
 export async function hadOtherRooms(stay: Pick<StayDetailDTO, "id" | "customerId" | "checkIn" | "checkOut">): Promise<boolean> {
   const supabase = await createClient();
+  // read-ok: only offers the bill for all rooms.
   const { data } = await supabase
     .from("ht_stays")
     .select("id")
@@ -372,6 +373,7 @@ export async function nextArrivalInRoom(stay: Pick<StayDetailDTO, "id" | "roomId
 /** The extras charged most often lately, for one-tap buttons. A convenience: when it cannot be read there are no buttons. */
 export async function listUsualCharges(): Promise<UsualCharge[]> {
   const supabase = await createClient();
+  // read-ok: only suggestions of what is charged often.
   const { data } = await supabase.from("ht_stay_charges").select("id, kind, description, amount, reverses_id").order("created_at", { ascending: false }).limit(400);
   return usualCharges((data ?? []).map((c) => ({ id: c.id, kind: c.kind, description: c.description, amount: Number(c.amount), reversesId: c.reverses_id })));
 }
@@ -604,9 +606,11 @@ export async function findGuests(q: string): Promise<(GuestRowDTO & { lastStay: 
   // Phones are kept as 09..., so what comes after +251 or the first zero is what they share.
   const digits = term.replace(/\D/g, "").replace(/^(251|0)/, "");
   const [column, pattern] = digits.length >= 5 ? (["phone", `%${digits}%`] as const) : (["name", `%${term}%`] as const);
+  // read-ok: a help while typing; the guest can always be written in.
   const { data } = await supabase.from("customer_balances").select("customer_id, name, phone, balance").ilike(column, pattern).order("name").order("customer_id").limit(5);
   const guests = (data ?? []).flatMap((g) => (g.customer_id ? [{ id: g.customer_id, name: g.name ?? "", phone: g.phone, balance: Number(g.balance ?? 0) }] : []));
   if (guests.length === 0) return [];
+  // read-ok: only the last time beside the name.
   const { data: stays } = await supabase
     .from("ht_stays")
     .select("customer_id, check_in")

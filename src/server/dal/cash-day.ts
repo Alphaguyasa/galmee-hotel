@@ -34,6 +34,7 @@ export async function getCashDay(day: string): Promise<{ cash: CashDay; names: M
   const back = (undone.data ?? []).map((r) => ({
     userId: r.created_by, amount: Number(r.amount), method: r.payments?.method ?? "other", current: true,
   }));
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   // A repayment written down by mistake and taken back: that money never came in.
   const taken = rows.filter((p) => p.ref_table !== "repayment_voids");
@@ -63,6 +64,7 @@ export async function listMoney(from: string, to: string): Promise<MoneyRow[] | 
     supabase.from("profiles").select("user_id, full_name"),
   ]);
   if (paid.capped || undone.capped) throw new Error("money_too_many_payments");
+  // read-ok: only the names beside the figures; a line without one stays right.
   const names = new Map((people.data ?? []).map((p) => [p.user_id, p.full_name]));
   const who = (id: string | null) => (id && names.get(id)) || null;
   return [

@@ -59,6 +59,7 @@ export async function getDeskLists(today: string): Promise<DeskLists<DeskStayDTO
     ),
     comingIds.length ? supabase.from("ht_booking_deposits").select("stay_id, amount").eq("status", "paid").in("stay_id", comingIds.slice(0, 200)) : null,
   ]);
+  if (deposits?.error) throw new Error("desk_deposits_failed");
   const paid = new Map((deposits?.data ?? []).map((d) => [d.stay_id, Number(d.amount)]));
   const withDeposit = <T extends DeskStayDTO>(s: T): T => ({ ...s, depositPaid: paid.get(s.id) ?? null });
   return {

@@ -35,6 +35,7 @@ export const getPublicSite = cache(async (slug: string): Promise<PublicSiteDTO |
   if (e1 || e2) throw new Error("site_unavailable");
   const today = addisToday();
   // Season rates (named, with dates). If they cannot be read the page still shows the usual rates.
+  // read-ok: see above: the usual rates are shown then.
   const { data: seasonPlans } = await supabase
     .from("ht_rate_plans")
     .select("room_type_id, name, nightly_rate, season_from, season_to")

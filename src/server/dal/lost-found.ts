@@ -38,6 +38,7 @@ export async function listLostItems(today: string): Promise<{ enabled: boolean; 
     ? await supabase.from("ht_stays").select("id, room_id, customers(name, phone, telegram_chat_id), ht_rooms(number)").in("id", stayIds)
     : { data: [], error: null };
   const byId = new Map(
+    // read-ok: the thing found is listed with or without its guest.
     (stays.data ?? []).map((s) => {
       const c = s.customers as { name: string; phone: string | null; telegram_chat_id: string | null } | null;
       const room = s.ht_rooms as { number: string } | null;
@@ -117,6 +118,7 @@ export async function closeLostItem(id: string, outcome: "returned" | "disposed"
 /** The stored item's description, for composing the message on the server. */
 export async function lostItemDescription(id: string): Promise<string | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("ht_lost_found").select("description").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("ht_lost_found").select("description").eq("id", id).maybeSingle();
+  if (error) throw new Error("lost_item_failed");
   return data?.description ?? null;
 }
