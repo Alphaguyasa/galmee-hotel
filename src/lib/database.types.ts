@@ -1573,6 +1573,80 @@ export type Database = {
           },
         ]
       }
+      ht_waitlist: {
+        Row: {
+          adults: number
+          check_in: string
+          check_out: string
+          closed_as: string | null
+          closed_at: string | null
+          closed_by: string | null
+          created_at: string
+          created_by: string
+          guest_name: string
+          guest_phone: string | null
+          id: string
+          note: string | null
+          room_type_id: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          adults?: number
+          check_in: string
+          check_out: string
+          closed_as?: string | null
+          closed_at?: string | null
+          closed_by?: string | null
+          created_at?: string
+          created_by?: string
+          guest_name: string
+          guest_phone?: string | null
+          id?: string
+          note?: string | null
+          room_type_id?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          adults?: number
+          check_in?: string
+          check_out?: string
+          closed_as?: string | null
+          closed_at?: string | null
+          closed_by?: string | null
+          created_at?: string
+          created_by?: string
+          guest_name?: string
+          guest_phone?: string | null
+          id?: string
+          note?: string | null
+          room_type_id?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ht_waitlist_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "ht_waitlist_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ht_waitlist_tenant_id_room_type_id_fkey"
+            columns: ["tenant_id", "room_type_id"]
+            isOneToOne: false
+            referencedRelation: "ht_room_types"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       items: {
         Row: {
           active: boolean
@@ -2676,6 +2750,10 @@ export type Database = {
         Args: { p_room: string; p_state: string }
         Returns: undefined
       }
+      ht_set_people: {
+        Args: { p_adults: number; p_children: number; p_stay: string }
+        Returns: undefined
+      }
       ht_stay_totals: {
         Args: { p_stay: string }
         Returns: {
@@ -2693,6 +2771,10 @@ export type Database = {
           p_oldest_at?: string
           p_pending: number
         }
+        Returns: undefined
+      }
+      ht_waitlist_close: {
+        Args: { p_as: string; p_id: string }
         Returns: undefined
       }
       receive_stock: {
