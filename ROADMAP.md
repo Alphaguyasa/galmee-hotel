@@ -36,7 +36,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] ID photos deleted a year after checkout
 - [x] Breakfast list for the kitchen: who slept here last night, room by room, adults and children, who leaves today; any past morning; 58 or 80 mm print
 - [x] Housekeeping sheet for the cleaners (room board → Housekeeping sheet): today's rooms most urgent first (needed for an arrival, guest leaving today, dirty, stay-over to tidy), no guest names, 58 or 80 mm print
-- [ ] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night (Setup has the kitchen chat and the list is queued each morning; it leaves once the Telegram sender is switched on)
+- [x] Breakfast list sent to the kitchen's Telegram at 6:00 each morning when anyone stayed the night (the kitchen chat is set in Setup)
 
 Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover it.
 
@@ -97,9 +97,10 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 
 ## M3: Notifications
 
-- [ ] Telegram to reception for each website booking request
+- [x] Telegram to reception for each website booking request
 - [ ] SMS confirmation to guest (one template, sent on confirm; no scheduling)
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
