@@ -10,9 +10,6 @@ import { getSession } from "./session";
  * People waiting for a room (`ht_waitlist`) and the number of people on a stay (`ht_set_people`).
  */
 type Failure = { message: string; code?: string } | null;
-type Row = { id: string; guest_name: string; guest_phone: string | null; room_type_id: string | null; check_in: string; check_out: string; adults: number; note: string | null; created_at: string };
-type Rows = PromiseLike<{ data: Row[] | null; error: Failure }>;
-type Insert = Omit<Row, "id" | "created_at">;
 const unknownTable = (e: Failure) => e?.code === "PGRST205" || e?.code === "42P01";
 const COLUMNS = "id, guest_name, guest_phone, room_type_id, check_in, check_out, adults, note, created_at";
 
