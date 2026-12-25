@@ -176,6 +176,7 @@
     "description": "Note (optional)",
     "reverse": "Undo",
     "cancelTitle": "Cancel this reservation",
+    "cancelPaid": "{amount} is paid for this reservation. If the money goes back to the guest, the owner or a manager takes the payment back first, under “{title}”: after cancelling that is no longer possible. If the hotel keeps it, just cancel.",
     "cancelAction": "Cancel reservation",
     "noShow": "The guest did not arrive",
     "receipt": "Receipt",

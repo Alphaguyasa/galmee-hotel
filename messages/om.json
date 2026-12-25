@@ -176,6 +176,7 @@
     "description": "Yaadannoo (yoo jiraate)",
     "reverse": "Deebisi",
     "cancelTitle": "Qabiinsa kana haqi",
+    "cancelPaid": "Qabiinsa kanaaf {amount} kaffalameera. Maallaqni keessummaaf yoo deebi'e, abbaan qabeenyaa ykn hoogganaan dura kaffaltii sana “{title}” jalatti haa deebisu: erga haqamee booda hin danda'amu. Hoteelichi yoo hambifate kallattiin haqaa.",
     "cancelAction": "Qabiinsa haqi",
     "noShow": "Keessummaan hin dhufne",
     "receipt": "Nagahee",

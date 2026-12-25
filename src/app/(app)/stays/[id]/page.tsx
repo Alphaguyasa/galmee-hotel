@@ -78,6 +78,8 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   // Only on the day of the check-out; later the nights cannot be told apart any more. The database checks the same.
   const canReopen = canManage && stay.status === "checked_out" && stay.checkedOutAt !== null && addisToday(new Date(stay.checkedOutAt)) === today;
   const siblings = open ? await listSiblingStays(stay) : [];
+  // Paid ahead and not taken back. Once the reservation is cancelled the database takes no payment back any more.
+  const kept = stay.payments.filter((p) => !p.undone).reduce((n, p) => n + Math.round(p.amount * 100), 0) / 100;
   const all = [{ id: stay.id, roomNumber: stay.roomNumber, checkIn: stay.checkIn, checkOut: stay.checkOut, status: stay.status, balance: totals.balance }, ...siblings];
   const arriving = roomsArriving(all, today);
   const { ready, unsettled } = roomsLeaving(all);
@@ -417,6 +419,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
       {stay.status === "reserved" ? (
         <section className="grid gap-2" aria-labelledby="cancel">
           <h2 id="cancel" className="text-lg font-semibold">{t("cancelTitle")}</h2>
+          {kept > 0 ? <p className="rounded-md border border-warn/40 bg-warn/10 p-3 text-sm">{t("cancelPaid", { amount: birr(kept), title: t("paymentsTitle") })}</p> : null}
           <ActionForm action={cancelStayAction} submitLabel={t("cancelAction")} variant="destructive">
             <input type="hidden" name="stay" value={stay.id} />
             <label className="flex min-h-12 items-center gap-3">
