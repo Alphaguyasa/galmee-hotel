@@ -323,7 +323,8 @@ export async function createStay(input: {
   const supabase = await createClient();
   if (input.checkInNow) {
     const last = (await guestsStillIn([input.room])).get(input.room);
-    if (last) return { ok: false, error: "room_in_use", who: last.guest };
+    // The same request again after a lost answer: the guest in the room is this one, and the database gives the stay back.
+    if (last && last.clientRef !== input.clientRef) return { ok: false, error: "room_in_use", who: last.guest };
   }
   if (!input.customer && input.guestPhone && input.guestName) {
     // `ht_create_stay` takes whoever has this phone: the bill and the register would name somebody else.
@@ -382,15 +383,15 @@ export async function nextArrivalInRoom(stay: Pick<StayDetailDTO, "id" | "roomId
   return data?.[0]?.check_in ?? null;
 }
 
-export type StillIn = { stay: string; guest: string; checkOut: string };
+export type StillIn = { stay: string; guest: string; checkOut: string; /** The request that made the stay. */ clientRef: string | null };
 
 /** Who is still in these rooms, by room. The booking calendar lets the next guest in at noon, whether the last one left or not. */
 export async function guestsStillIn(rooms: string[]): Promise<Map<string, StillIn>> {
   if (rooms.length === 0) return new Map();
   const supabase = await createClient();
-  const { data, error } = await supabase.from("ht_stays").select("id, room_id, check_out, customers(name)").in("room_id", rooms).eq("status", "in_house").limit(200);
+  const { data, error } = await supabase.from("ht_stays").select("id, room_id, check_out, client_ref, customers(name)").in("room_id", rooms).eq("status", "in_house").limit(200);
   if (error) throw new Error("stays_unavailable");
-  return new Map(data.map((s) => [s.room_id, { stay: s.id, guest: s.customers?.name ?? "", checkOut: s.check_out }]));
+  return new Map(data.map((s) => [s.room_id, { stay: s.id, guest: s.customers?.name ?? "", checkOut: s.check_out, clientRef: s.client_ref }]));
 }
 
 /** The extras charged most often lately, for one-tap buttons. A convenience: when it cannot be read there are no buttons. */
