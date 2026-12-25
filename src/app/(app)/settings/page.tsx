@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Tags, Users } from "lucide-react";
+import { Send, Tags, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { saveDepositSettingsAction, saveKitchenTelegramAction } from "@/actions/deposits";
 import { addRoomTypeAction, editRoomAction, editRoomTypeAction, saveSiteAction, setRateAction, setRoomServiceAction } from "@/actions/settings";
@@ -34,6 +34,7 @@ export default async function SettingsPage() {
     getTranslations("errors"),
     getLocale() as Promise<Locale>,
   ]);
+  const tTelegram = await getTranslations("telegram");
   return (
     <div className="grid max-w-xl gap-6">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
@@ -43,6 +44,10 @@ export default async function SettingsPage() {
       >
         <Users aria-hidden className="size-5" />
         {t("staffLink")}
+      </Link>
+      <Link href="/telegram" prefetch={false} className="inline-flex min-h-12 items-center gap-2 rounded-md border border-border bg-card px-4 py-3 font-semibold">
+        <Send aria-hidden className="size-5" />
+        {tTelegram("link")}
       </Link>
       <Link
         href="/settings/rates"
