@@ -285,6 +285,7 @@
     "rate_override_not_allowed": "Only an owner or manager can change the room price.",
     "rate_not_found": "This room type has no price yet.",
     "guest_required": "Enter the guest name.",
+    "phone_of_other": "This phone is already written for {who}. Is it the same person? Then write the name exactly like that. Somebody else? Give another phone or leave it empty.",
     "bad_status": "This stay has changed. Refresh and try again.",
     "balance_due": "The bill is not fully paid. Take the full amount or ask a manager.",
     "overpayment": "That is more than the guest owes.",

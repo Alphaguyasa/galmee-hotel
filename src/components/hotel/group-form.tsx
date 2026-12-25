@@ -125,7 +125,7 @@ export function GroupForm({ offers, checkIn, checkOut }: { offers: Offer[]; chec
       </p>
       {state?.error ? (
         <p role="alert" className="text-sm text-destructive">
-          {tErr(state.error)}
+          {tErr(state.error, { who: state.who ?? "" })}
         </p>
       ) : null}
       <Button type="submit" size="lg" disabled={pending || chosen.length === 0} aria-busy={pending}>

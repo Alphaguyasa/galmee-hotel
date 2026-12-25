@@ -17,7 +17,7 @@ import {
 } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean } | undefined;
+export type ActionState = { error?: string; /** The name an error speaks of. */ who?: string; done?: boolean } | undefined;
 
 // Server Actions are public endpoints: every one checks the login, validates, and the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -38,7 +38,7 @@ export async function createStayAction(_prev: ActionState, formData: FormData): 
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "guestPhone" ? "phone" : "form" };
 
   const result = await hotel.createStay(parsed.data);
-  if (!result.ok) return { error: result.error };
+  if (!result.ok) return { error: result.error, who: "who" in result ? result.who : undefined };
   revalidatePath("/");
   revalidatePath("/requests");
   // Came from the waiting list: the room is booked, whatever becomes of the line.

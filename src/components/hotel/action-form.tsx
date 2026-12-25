@@ -47,7 +47,7 @@ export function ActionForm({
       <Fragment key={clientRef}>{children}</Fragment>
       {state?.error ? (
         <p role="alert" className="text-sm text-destructive">
-          {t(state.error)}
+          {t(state.error, { who: state.who ?? "" })}
         </p>
       ) : null}
       {state?.done && doneLabel ? (

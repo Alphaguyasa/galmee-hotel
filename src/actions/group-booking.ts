@@ -8,7 +8,7 @@ import { getUserId } from "@/server/dal/session";
 import { roomRef } from "@/server/room-ref";
 import { groupBookingSchema, uuidParam } from "@/server/validation";
 
-export type GroupState = { error?: string; done?: boolean; result?: GroupResult } | undefined;
+export type GroupState = { error?: string; /** The name an error speaks of. */ who?: string; done?: boolean; result?: GroupResult } | undefined;
 
 /** Books every ticked room for one guest. A room taken in the meantime is named; the others stay booked. */
 export async function bookGroupAction(_prev: GroupState, formData: FormData): Promise<GroupState> {
@@ -26,6 +26,8 @@ export async function bookGroupAction(_prev: GroupState, formData: FormData): Pr
   // One after the other: the first booking finds or adds the guest, the others go on the same guest.
   for (const { room, adults } of rooms) {
     const res = await hotel.createStay({ ...booking, room, adults, children: 0, checkInNow: false, clientRef: roomRef(clientRef, room), customer });
+    // The same guest for every room, so the same answer: nothing is booked yet.
+    if (!res.ok && "who" in res) return { error: res.error, who: res.who };
     if (!res.ok) {
       result.refused.push({ room, error: res.error });
       continue;

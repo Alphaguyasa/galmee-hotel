@@ -15,6 +15,7 @@ import { occupancyForecast, yearAgo, type ForecastStay, type OccupancyForecast }
 import { ethiopianYearRange, heatYear, type HeatYear } from "@/lib/heat-calendar";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
 import { readPages } from "@/lib/read-pages";
+import { sameName } from "@/lib/same-name";
 import { pendingSyncNotice, type PendingSyncDTO } from "@/lib/sync-beacon";
 import { groupRatePlans, type RoomTypeRatesDTO } from "@/lib/rate-plans";
 
@@ -300,6 +301,8 @@ export async function getStayTravel(id: string): Promise<{ comingFrom: string | 
   return { comingFrom: data?.coming_from ?? null, goingTo: data?.going_to ?? null, purpose: data?.purpose ?? null };
 }
 
+export type StayResult = MutationResult<string> | { ok: false; error: "phone_of_other"; who: string };
+
 export async function createStay(input: {
   room: string;
   guestName: string;
@@ -316,8 +319,14 @@ export async function createStay(input: {
   request?: string;
   /** Another room for a guest already in the book. */
   customer?: string;
-}): Promise<MutationResult<string>> {
+}): Promise<StayResult> {
   const supabase = await createClient();
+  if (!input.customer && input.guestPhone && input.guestName) {
+    // `ht_create_stay` takes whoever has this phone: the bill and the register would name somebody else.
+    // read-ok: the check only asks once more; without it the database decides as before.
+    const { data: owner } = await supabase.from("customers").select("name").eq("phone", input.guestPhone).order("created_at").limit(1);
+    if (owner?.[0] && !sameName(owner[0].name, input.guestName)) return { ok: false, error: "phone_of_other", who: owner[0].name };
+  }
   const { data, error } = await supabase.rpc("ht_create_stay", {
     p_room: input.room,
     p_check_in: input.checkIn,
