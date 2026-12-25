@@ -62,7 +62,8 @@ export async function importGuestsAction(_prev: ImportState, formData: FormData)
   if (typeof csv !== "string" || csv.trim() === "") return { error: "errorEmpty" };
   if (csv.length > MAX_IMPORT_CHARS) return { error: "errorTooBig" };
 
-  const plan = planImport(csv, await hotel.listGuestPhones());
+  const known = await hotel.listKnownGuests();
+  const plan = planImport(csv, known.phones, known.namesWithoutPhone);
   if (plan.rows.length === 0) return { error: "errorNothing" };
   const added = await hotel.addGuests(plan.rows);
   if (added === null) return { error: "errorSave" };

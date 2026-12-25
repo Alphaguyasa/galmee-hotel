@@ -1087,11 +1087,11 @@ export async function recordRepayment(input: {
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 
-/** Every phone number already on a guest of this hotel (RLS limits it to the caller's hotel). */
-export async function listGuestPhones(): Promise<string[]> {
+/** What an import must not add again: the phones of this hotel's guests, and the names of those without one. */
+export async function listKnownGuests(): Promise<{ phones: string[]; namesWithoutPhone: string[] }> {
   const supabase = await createClient();
-  const { rows } = await readPages((from, to) => supabase.from("customers").select("phone").not("phone", "is", null).order("id").range(from, to), 100_000);
-  return rows.flatMap((r) => (r.phone ? [r.phone] : []));
+  const { rows } = await readPages((from, to) => supabase.from("customers").select("name, phone").order("id").range(from, to), 100_000);
+  return { phones: rows.flatMap((r) => (r.phone ? [r.phone] : [])), namesWithoutPhone: rows.flatMap((r) => (r.phone ? [] : [r.name])) };
 }
 
 /** Adds many guests in one insert; all or nothing. Returns how many were added, or null on error. */

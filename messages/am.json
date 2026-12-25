@@ -712,6 +712,7 @@
     "problem_creditLimit": "የዱቤ ገደቡ ቁጥር አይደለም",
     "problem_duplicateInFile": "ከቀደመ መስመር ጋር አንድ አይነት ስልክ ቁጥር",
     "problem_alreadyACustomer": "በዚህ ስልክ ቁጥር እንግዳ አስቀድሞ አለ",
+    "problem_alreadyByName": "በዚህ ስም ስልክ የሌለው እንግዳ አስቀድሞ አለ",
     "tooMany": "የመጀመሪያዎቹ {max} እንግዶች ብቻ ይገባሉ። የቀሩትን በሌላ ፋይል ያስገቡ።",
     "noPhoneColumn": "የስልክ ዓምድ አልተገኘም፤ እንግዶቹ ያለ ስልክ ቁጥር ይገባሉ።",
     "add": "{count} እንግዶችን አስገባ",

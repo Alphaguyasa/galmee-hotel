@@ -712,6 +712,7 @@
     "problem_creditLimit": "credit limit is not a number",
     "problem_duplicateInFile": "same phone number as an earlier line",
     "problem_alreadyACustomer": "already a guest with this phone number",
+    "problem_alreadyByName": "already a guest with this name, without a phone number",
     "tooMany": "Only the first {max} guests are added. Import the rest in a second file.",
     "noPhoneColumn": "No phone column was found, so guests are added without phone numbers.",
     "add": "{count, plural, =1 {Add 1 guest} other {Add # guests}}",

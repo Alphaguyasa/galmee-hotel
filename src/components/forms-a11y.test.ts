@@ -42,7 +42,7 @@ const cases: [string, () => ReactElement][] = [
   ["MoneyForm", () => createElement(MoneyForm, { rpc: "ht_pay_stay", submitLabel: "Record payment", doneLabel: "Saved" } as Props<typeof MoneyForm>, amountField())],
   ["CheckInForm", () => createElement(CheckInForm, { submitLabel: "Check in" } as Props<typeof CheckInForm>, amountField())],
   ["LostItemForm", () => createElement(LostItemForm, { stays: [{ id: "s1", label: "Room 101 · Abebe" }] })],
-  ["GuestImportForm", () => createElement(GuestImportForm, { existingPhones: ["251911000000"] })],
+  ["GuestImportForm", () => createElement(GuestImportForm, { known: { phones: ["251911000000"], namesWithoutPhone: [] } })],
 ];
 
 const render = (el: ReactElement, lang: (typeof LANGS)[number]) =>

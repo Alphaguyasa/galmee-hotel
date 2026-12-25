@@ -12,12 +12,12 @@ import { MAX_IMPORT_CHARS, MAX_IMPORT_ROWS, planImport } from "@/lib/guest-impor
 import { steady } from "@/lib/galmee/steady";
 
 /** Pick a CSV file, see which rows will be added and which are skipped (and why), then add them. */
-export function GuestImportForm({ existingPhones }: { existingPhones: string[] }) {
+export function GuestImportForm({ known }: { known: { phones: string[]; namesWithoutPhone: string[] } }) {
   const t = useTranslations("guestImport");
   const [state, formAction, pending] = useActionState(steady(importGuestsAction), undefined);
   const [csv, setCsv] = useState("");
   const [fileError, setFileError] = useState<string | null>(null);
-  const plan = useMemo(() => (csv ? planImport(csv, existingPhones) : null), [csv, existingPhones]);
+  const plan = useMemo(() => (csv ? planImport(csv, known.phones, known.namesWithoutPhone) : null), [csv, known]);
 
   async function onFile(file: File | undefined) {
     setFileError(null);
