@@ -136,6 +136,10 @@
     "paid": "Kaffalame",
     "balance": "Haftee",
     "checkInTitle": "Seensa",
+    "stillIn": "{guest} ammas kutaa {room} keessa jiru (hanga {date} qabame)",
+    "stillInHint": "Dura keessummaa sana baasaa, ykn keessummaa kanaaf “{change}” jalatti kutaa biraa kennaa.",
+    "stillInOpen": "Turtii sana bani",
+    "lateIn": "{date} irraa qabame: herregni guyyaa sanaa kaasee halkan hunda lakkaa'a. Keessummaan halkan hin bulleef yoo hin kaffalle, dura guyyaa seensaa “{change}” jalatti jijjiiraa.",
     "checkInAction": "Keessummaa galchi",
     "idType": "Gosa eenyummaa",
     "idTypes": {
@@ -282,6 +286,7 @@
     "bad_dates": "Ba'umsi seensa booda ta'uu qaba.",
     "check_in_today_only": "Turtii har'a jalqabu qofatu amma galuu danda'a.",
     "too_early": "Turtiin kun guyyaa booda jalqaba. Guyyaa seensaa galchi.",
+    "room_in_use": "{who} ammas kutaa kana keessa jiru. Dura isaan baasaa ykn kutaa biraa filadhaa.",
     "rate_override_not_allowed": "Gatii kutaa kan jijjiiru abbaa qabeenyaa ykn hoogganaa qofa.",
     "rate_not_found": "Gosa kutaa kanaaf gatiin hin galmoofne.",
     "guest_required": "Maqaa keessummaa galchi.",

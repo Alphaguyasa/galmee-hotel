@@ -156,14 +156,14 @@ export async function payStay(input: { stay: string; amount: number; method: Pay
   return error ? fail(error.message) : { ok: true, data: undefined };
 }
 
-export type SiblingStayDTO = { id: string; roomNumber: string; checkIn: string; checkOut: string; status: string; balance: number };
+export type SiblingStayDTO = { id: string; roomId: string; roomNumber: string; checkIn: string; checkOut: string; status: string; balance: number };
 
 /** Other rooms the same guest has at the same time: a family or a group on one name. */
 export async function listSiblingStays(stay: Pick<StayDetailDTO, "id" | "customerId" | "checkIn" | "checkOut">): Promise<SiblingStayDTO[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("ht_stays")
-    .select("id, check_in, check_out, status, ht_rooms(number)")
+    .select("id, room_id, check_in, check_out, status, ht_rooms(number)")
     .eq("customer_id", stay.customerId)
     .neq("id", stay.id)
     .in("status", ["reserved", "in_house"])
@@ -176,7 +176,7 @@ export async function listSiblingStays(stay: Pick<StayDetailDTO, "id" | "custome
     data.map(async (s) => {
       const { data: totals, error: failed } = await supabase.rpc("ht_stay_totals", { p_stay: s.id });
       if (failed || !totals?.[0]) throw new Error("stay_unavailable");
-      return { id: s.id, roomNumber: s.ht_rooms?.number ?? "", checkIn: s.check_in, checkOut: s.check_out, status: s.status, balance: Number(totals[0].balance) };
+      return { id: s.id, roomId: s.room_id, roomNumber: s.ht_rooms?.number ?? "", checkIn: s.check_in, checkOut: s.check_out, status: s.status, balance: Number(totals[0].balance) };
     }),
   );
 }
@@ -301,7 +301,7 @@ export async function getStayTravel(id: string): Promise<{ comingFrom: string | 
   return { comingFrom: data?.coming_from ?? null, goingTo: data?.going_to ?? null, purpose: data?.purpose ?? null };
 }
 
-export type StayResult = MutationResult<string> | { ok: false; error: "phone_of_other"; who: string };
+export type StayResult = MutationResult<string> | { ok: false; error: "phone_of_other" | "room_in_use"; who: string };
 
 export async function createStay(input: {
   room: string;
@@ -321,6 +321,10 @@ export async function createStay(input: {
   customer?: string;
 }): Promise<StayResult> {
   const supabase = await createClient();
+  if (input.checkInNow) {
+    const last = (await guestsStillIn([input.room])).get(input.room);
+    if (last) return { ok: false, error: "room_in_use", who: last.guest };
+  }
   if (!input.customer && input.guestPhone && input.guestName) {
     // `ht_create_stay` takes whoever has this phone: the bill and the register would name somebody else.
     // read-ok: the check only asks once more; without it the database decides as before.
@@ -376,6 +380,17 @@ export async function nextArrivalInRoom(stay: Pick<StayDetailDTO, "id" | "roomId
     .limit(1);
   if (error) throw new Error("stays_unavailable");
   return data?.[0]?.check_in ?? null;
+}
+
+export type StillIn = { stay: string; guest: string; checkOut: string };
+
+/** Who is still in these rooms, by room. The booking calendar lets the next guest in at noon, whether the last one left or not. */
+export async function guestsStillIn(rooms: string[]): Promise<Map<string, StillIn>> {
+  if (rooms.length === 0) return new Map();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("ht_stays").select("id, room_id, check_out, customers(name)").in("room_id", rooms).eq("status", "in_house").limit(200);
+  if (error) throw new Error("stays_unavailable");
+  return new Map(data.map((s) => [s.room_id, { stay: s.id, guest: s.customers?.name ?? "", checkOut: s.check_out }]));
 }
 
 /** The extras charged most often lately, for one-tap buttons. A convenience: when it cannot be read there are no buttons. */

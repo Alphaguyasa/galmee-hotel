@@ -136,6 +136,10 @@
     "paid": "Paid",
     "balance": "Balance",
     "checkInTitle": "Check in",
+    "stillIn": "{guest} is still in room {room} (booked until {date})",
+    "stillInHint": "Check that guest out first, or give this one another room under “{change}”.",
+    "stillInOpen": "Open that stay",
+    "lateIn": "Booked from {date}: the bill counts every night from that day. If the guest does not pay for the nights missed, move the arrival first, under “{change}”.",
     "checkInAction": "Check in guest",
     "idType": "ID type",
     "idTypes": {
@@ -282,6 +286,7 @@
     "bad_dates": "Check-out must be after check-in.",
     "check_in_today_only": "Only stays starting today can be checked in now.",
     "too_early": "This stay starts on a later day. Check in on the arrival day.",
+    "room_in_use": "{who} is still in this room. Check that guest out first or choose another room.",
     "rate_override_not_allowed": "Only an owner or manager can change the room price.",
     "rate_not_found": "This room type has no price yet.",
     "guest_required": "Enter the guest name.",

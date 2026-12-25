@@ -42,7 +42,7 @@ import { getDepositSettings, getStayDeposit } from "@/server/dal/deposits";
 import { getHouse } from "@/server/dal/house";
 import { listStayChanges } from "@/server/dal/stay-changes";
 import { listStayReopens } from "@/server/dal/stay-reopens";
-import { getRegisterSuggestions, getSiteSettings, getStay, hadOtherRooms, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
+import { getRegisterSuggestions, getSiteSettings, getStay, guestsStillIn, hadOtherRooms, listRooms, listSiblingStays, listUsualCharges, nextArrivalInRoom } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { hasWaitlist } from "@/server/dal/waitlist";
 import { uuidParam } from "@/server/validation";
@@ -67,6 +67,7 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
   const { totals } = stay;
   const canCheckIn = stay.status === "reserved" && stay.checkIn <= today;
   const house = stay.status === "in_house" ? await getHouse() : null;
+  const stillIn = canCheckIn ? (await guestsStillIn([stay.roomId])).get(stay.roomId) : undefined;
   const usual = stay.status === "in_house" ? await listUsualCharges() : [];
   const [deposit, depositSettings, site] = stay.status === "reserved" ? await Promise.all([getStayDeposit(id), getDepositSettings(), getSiteSettings()]) : [null, null, null];
   const open = stay.status === "reserved" || stay.status === "in_house";
@@ -324,9 +325,22 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
 
       {canManage && stay.hasIdPhoto ? <IdPhotoView stay={stay.id} guestName={stay.guestName} /> : null}
 
-      {canCheckIn && suggestions ? (
+      {canCheckIn && stillIn ? (
+        <section className="grid gap-2 rounded-md border border-warn/40 bg-warn/10 p-3 md:max-w-md" aria-labelledby="still-in">
+          <h2 id="still-in" className="font-semibold">{t("stillIn", { guest: stillIn.guest, room: stay.roomNumber, date: day(stillIn.checkOut) })}</h2>
+          <p className="text-sm">{t("stillInHint", { change: t("changeTitle") })}</p>
+          <Link href={`/stays/${stillIn.stay}`} prefetch={false} className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline underline-offset-4">
+            {t("stillInOpen")}
+          </Link>
+        </section>
+      ) : null}
+
+      {canCheckIn && !stillIn && suggestions ? (
         <section className="grid gap-2" aria-labelledby="checkin">
           <h2 id="checkin" className="text-lg font-semibold">{t("checkInTitle")}</h2>
+          {stay.checkIn < today ? (
+            <p className="rounded-md border border-warn/40 bg-warn/10 p-3 text-sm">{t("lateIn", { date: day(stay.checkIn), change: t("changeTitle") })}</p>
+          ) : null}
           <CheckInForm submitLabel={t("checkInAction")}>
             <input type="hidden" name="stay" value={stay.id} />
             <RegisterFields nationality={stay.nationality} suggestions={suggestions} />
