@@ -555,7 +555,8 @@
       "stayReopens": "Ba'umsa deebi'e",
       "deposits": "Kaffaltii duraa",
       "lostFound": "Meeshaalee badan",
-      "repaymentVoids": "Kaffaltii deebi'e"
+      "repaymentVoids": "Kaffaltii deebi'e",
+      "waitlist": "Eegattoota"
     },
     "requestStatus": {
       "new": "Haaraa",
@@ -680,6 +681,11 @@
       "held": "Kaa'ameera",
       "returned": "Deebi'eera",
       "disposed": "Kennameera ykn gatameera"
+    },
+    "waitStatus": {
+      "waiting": "Eegaa jira",
+      "booked": "Kutaa argate",
+      "gone": "Bakka biraa deeme"
     }
   },
   "guestImport": {

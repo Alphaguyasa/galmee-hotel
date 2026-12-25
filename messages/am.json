@@ -555,7 +555,8 @@
       "stayReopens": "የተመለሱ መውጫዎች",
       "deposits": "ቅድመ ክፍያዎች",
       "lostFound": "የጠፉ ዕቃዎች",
-      "repaymentVoids": "የተመለሱ ክፍያዎች"
+      "repaymentVoids": "የተመለሱ ክፍያዎች",
+      "waitlist": "ተጠባባቂዎች"
     },
     "requestStatus": {
       "new": "አዲስ",
@@ -680,6 +681,11 @@
       "held": "ተቀምጧል",
       "returned": "ተመልሷል",
       "disposed": "ተሰጥቷል ወይም ተጥሏል"
+    },
+    "waitStatus": {
+      "waiting": "እየጠበቀ",
+      "booked": "ክፍል አግኝቷል",
+      "gone": "ሌላ ቦታ ሄዷል"
     }
   },
   "guestImport": {

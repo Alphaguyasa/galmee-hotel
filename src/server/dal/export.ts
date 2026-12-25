@@ -24,7 +24,8 @@ type Table =
   | "ht_stay_changes"
   | "ht_stay_reopens"
   | "ht_booking_deposits"
-  | "ht_lost_found";
+  | "ht_lost_found"
+  | "ht_waitlist";
 
 type Query = {
   order(column: string): Query;
@@ -51,6 +52,7 @@ export type TenantExportDTO = {
   stayReopens: ExportTable;
   deposits: ExportTable;
   lostFound: ExportTable;
+  waitlist: ExportTable;
   repaymentVoids: ExportTable;
   staff: ExportTable;
 };
@@ -89,7 +91,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [stays, charges, stayPayments, requests, nightAudits, rooms, roomTypes, ratePlans, customers, balances, payments, ledger, staff, repaymentVoids, stayChanges, stayReopens, deposits, lostFound] =
+    const [stays, charges, stayPayments, requests, nightAudits, rooms, roomTypes, ratePlans, customers, balances, payments, ledger, staff, repaymentVoids, stayChanges, stayReopens, deposits, lostFound, waitlist] =
       await Promise.all([
         readAll(
           "ht_stays",
@@ -121,6 +123,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("ht_stay_reopens", "id, stay_id, reason, checked_out_at, room_total, charges_total, paid_total, balance, created_by_name, created_at", "created_at"),
         readAll("ht_booking_deposits", "id, stay_id, ref_code, amount, status, pay_txn_ref, payment_id, created_by, created_at, decided_at, decided_by", "created_at"),
         readAll("ht_lost_found", "id, stay_id, found_on, found_by, place, description, status, closed_at, closed_by, close_note, created_at", "created_at"),
+        readAll("ht_waitlist", "id, guest_name, guest_phone, check_in, check_out, room_type_id, adults, note, closed_as, closed_at, closed_by, created_by, created_at", "created_at"),
       ]);
     return {
       ok: true,
@@ -144,6 +147,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         stayReopens,
         deposits,
         lostFound,
+        waitlist,
       },
     };
   } catch {

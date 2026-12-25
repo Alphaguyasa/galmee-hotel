@@ -555,7 +555,8 @@
       "stayReopens": "Check-outs undone",
       "deposits": "Deposits",
       "lostFound": "Lost and found",
-      "repaymentVoids": "Payments taken back"
+      "repaymentVoids": "Payments taken back",
+      "waitlist": "Waiting list"
     },
     "requestStatus": {
       "new": "New",
@@ -680,6 +681,11 @@
       "held": "Kept",
       "returned": "Given back",
       "disposed": "Given away or thrown out"
+    },
+    "waitStatus": {
+      "waiting": "Waiting",
+      "booked": "Got a room",
+      "gone": "Gone elsewhere"
     }
   },
   "guestImport": {

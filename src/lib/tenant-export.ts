@@ -21,6 +21,7 @@ export type TenantExportInput = {
   stayReopens: Table;
   deposits: Table;
   lostFound: Table;
+  waitlist: Table;
   repaymentVoids: Table;
   staff: Table;
 };
@@ -276,6 +277,17 @@ export function tenantExportSheets(
         ...data.lostFound.rows.map((r) => [
           text(r.id), text(r.found_on), lookup(staff, r.found_by, "full_name"), text(r.place), text(r.description), foundStatus(r.status), text(r.stay_id),
           stayRoom(r.stay_id), stayGuest(r.stay_id), text(r.closed_at), lookup(staff, r.closed_by, "full_name"), text(r.close_note),
+        ]),
+      ],
+    },
+    {
+      key: "waitlist",
+      table: data.waitlist,
+      rows: [
+        head("id", "created", "guestName", "phone", "checkIn", "checkOut", "roomType", "adults", "notes", "status", "addedBy", "closedAt", "closedBy"),
+        ...data.waitlist.rows.map((r) => [
+          text(r.id), text(r.created_at), text(r.guest_name), text(r.guest_phone), text(r.check_in), text(r.check_out), lookup(roomTypes, r.room_type_id, "name"), num(r.adults),
+          text(r.note), t(`waitStatus.${r.closed_as ?? "waiting"}`), lookup(staff, r.created_by, "full_name"), text(r.closed_at), lookup(staff, r.closed_by, "full_name"),
         ]),
       ],
     },

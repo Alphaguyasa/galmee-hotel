@@ -66,6 +66,7 @@ const data: TenantExportInput = {
   deposits: table([
     { id: "d1", stay_id: "s1", ref_code: "DEP-ABC123", amount: 900, status: "paid", pay_txn_ref: "CK12", payment_id: "pay1", created_by: "u1", created_at: "2026-11-02T09:05:00Z", decided_at: "2026-11-02T10:00:00Z", decided_by: "u2" },
   ]),
+  waitlist: table([{ id: "wl1", guest_name: "Meron", guest_phone: "0911000009", check_in: "2026-12-10", check_out: "2026-12-12", room_type_id: null, adults: 2, note: null, closed_as: null, closed_at: null, closed_by: null, created_by: "u1", created_at: "2026-11-06T08:00:00Z" }]),
   lostFound: table([
     { id: "lf1", stay_id: null, found_on: "2026-11-05", found_by: "u1", place: "Room 101", description: "Phone charger", status: "held", closed_at: null, closed_by: null, close_note: null, created_at: "2026-11-05T08:00:00Z" },
   ]),
@@ -82,7 +83,7 @@ describe("tenantExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
       "About", "Stays", "Extra charges", "Stay payments", "Website requests", "Night reports", "Rooms", "Room types", "Rates", "Guests",
-      "Payments", "Credit ledger", "Payments taken back", "Changed stays", "Check-outs undone", "Deposits", "Lost and found",
+      "Payments", "Credit ledger", "Payments taken back", "Changed stays", "Check-outs undone", "Deposits", "Lost and found", "Waiting list",
     ]);
     const about = sheet("About");
     expect(about[1]).toEqual(["Hotel", "Lake View Guesthouse"]);
@@ -126,6 +127,7 @@ describe("tenantExportSheets", () => {
     expect(sheet("Changed stays")[1].slice(2)).toEqual(["Tola B.", "2026-11-03T12:00:00Z", "Abebe D.", "2026-11-03", "2026-11-03", "2026-11-04", "2026-11-05", "101", "101", 950, 900]);
     expect(sheet("Check-outs undone")[1].slice(2, 8)).toEqual(["101", "Tola B.", "2026-11-04T06:00:00Z", "2026-11-04T06:05:00Z", "Hana M.", "wrong room"]);
     expect(sheet("Deposits")[1].slice(2, 7)).toEqual(["101", "Tola B.", "DEP-ABC123", 900, "Paid"]);
+    expect(sheet("Waiting list")[1].slice(2, 10)).toEqual(["Meron", "0911000009", "2026-12-10", "2026-12-12", null, 2, null, "Waiting"]);
     expect(sheet("Lost and found")[1].slice(1, 9)).toEqual(["2026-11-05", "Hana M.", "Room 101", "Phone charger", "Kept", null, null, null]);
   });
 
