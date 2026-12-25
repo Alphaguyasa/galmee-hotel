@@ -171,7 +171,9 @@ export async function listSiblingStays(stay: Pick<StayDetailDTO, "id" | "custome
     .lt("check_in", stay.checkOut)
     .gt("check_out", stay.checkIn)
     .order("check_in")
-    .limit(30);
+    .order("id")
+    // More rooms than one guest or company books at a time: a room missing here is not checked in or paid with the others.
+    .limit(200);
   if (error) throw new Error("stay_unavailable");
   return Promise.all(
     data.map(async (s) => {
@@ -209,7 +211,8 @@ export async function listRoomBills(stay: Pick<StayDetailDTO, "customerId" | "ch
     .lt("check_in", stay.checkOut)
     .gt("check_out", stay.checkIn)
     .order("check_in")
-    .limit(60);
+    .order("id")
+    .limit(200);
   if (error) throw new Error("stay_unavailable");
   return Promise.all(
     data.map(async (s) => {
