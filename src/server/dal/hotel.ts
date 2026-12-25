@@ -1041,8 +1041,13 @@ export async function recordRepayment(input: {
   clientRef: string;
 }): Promise<MutationResult> {
   const { balance } = await getStatement(input.customer);
-  if (input.amount > balance) return { ok: false, error: "overpayment" };
   const supabase = await createClient();
+  if (input.amount > balance) {
+    // Sent again because the first answer was lost: it is written down already, and that is why less is owed now.
+    const { data: sent, error } = await supabase.from("payments").select("id").eq("client_ref", input.clientRef).limit(1);
+    if (error) return fail(error.message);
+    return sent.length ? { ok: true, data: undefined } : { ok: false, error: "overpayment" };
+  }
   const { error } = await supabase.rpc("record_repayment", {
     p_customer: input.customer,
     p_amount: input.amount,
