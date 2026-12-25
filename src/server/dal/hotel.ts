@@ -1,4 +1,5 @@
 import "server-only";
+import { phoneSearch } from "@/lib/phone";
 import type { EarningStay } from "@/lib/room-earnings";
 import type { RoomBill } from "@/lib/group-bill";
 import { usualCharges, type UsualCharge } from "@/lib/usual-charges";
@@ -661,7 +662,7 @@ export async function searchGuests(q: string, { owing = false, all = false } = {
   const term = q.replace(/[,()*%\\:"]/g, " ").trim();
   const { rows, capped } = await readPages((from, to) => {
     let query = supabase.from("customer_balances").select("customer_id, name, phone, balance");
-    if (term) query = query.or(`name.ilike.*${term}*,phone.ilike.*${term}*`);
+    if (term) query = query.or(`name.ilike.*${term}*,phone.ilike.*${phoneSearch(term) ?? term}*`);
     if (owing) query = query.gt("balance", 0).order("balance", { ascending: false });
     return query.order("name").order("customer_id").range(from, to);
   }, owing || all ? 20_000 : GUESTS_SHOWN);
