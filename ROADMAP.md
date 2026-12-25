@@ -104,7 +104,7 @@ Not planned for now: bar/restaurant stock. Extra charges (food, laundry) cover i
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee Hotel Demo" with data: A 20-room guesthouse, 3 room types, 2 weeks of stays
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] 5-minute demo path works on a phone in airplane mode for the main action ([docs/DEMO.md](docs/DEMO.md)): the stay opens from the saved copy, a payment waits on the phone, stays visible with the balance it will leave after a reload, and is sent once when the internet is back
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
