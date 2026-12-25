@@ -63,7 +63,7 @@ export default async function RequestsPage() {
                 const text = reply(r, answers.get(r.id));
                 return text ? <SendText phone={r.phone} text={text} lang={locale} /> : null;
               })()}
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
                 <Link href={`/stays/new?request=${r.id}`} prefetch={false} className={buttonVariants()}>
                   {t("confirm")}
                 </Link>

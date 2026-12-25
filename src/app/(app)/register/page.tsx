@@ -49,7 +49,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
             {t("show")}
           </Button>
         </form>
-        <nav className="flex gap-2" aria-label={t("night")}>
+        <nav className="flex flex-wrap gap-2" aria-label={t("night")}>
           <Link href={`/register?date=${addDays(day, -1)}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
             {t("previous")}
           </Link>
