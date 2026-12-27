@@ -7,6 +7,7 @@ import { PayFields } from "@/components/hotel/pay-fields";
 import { Button } from "@/components/ui/button";
 import { steadily } from "@/lib/galmee/steady";
 import { owedTogether, splitPayment, type RoomOwing } from "@/lib/pay-together";
+import { typedNumber } from "@/lib/galmee/typed-number";
 
 /** One payment for all rooms of a guest, this room first. */
 export function PayTogether({ rooms }: { rooms: RoomOwing[] }) {
@@ -20,7 +21,7 @@ export function PayTogether({ rooms }: { rooms: RoomOwing[] }) {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    const amount = Number(data.amount);
+    const amount = typedNumber(String(data.amount)) ?? NaN;
     const parts = splitPayment(amount, rooms);
     if (!parts) return setState({ error: amount > owed ? "overpayment" : "bad_amount" });
     start(

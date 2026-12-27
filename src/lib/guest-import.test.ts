@@ -111,3 +111,7 @@ describe("planImport hotel headers", () => {
     }
   });
 });
+
+it("reads a limit with a decimal comma", () => {
+  expect(JSON.stringify(planImport('Name,Phone,Credit limit\nAbay Travel,0911000001,"2500,50"\n', []))).toContain("2500.5");
+});
