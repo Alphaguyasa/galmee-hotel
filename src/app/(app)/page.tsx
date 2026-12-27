@@ -68,7 +68,7 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
   const navClass = cn(buttonVariants({ variant: "outline", size: "icon" }), "bg-card");
 
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-4 pb-16 md:pb-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="num text-[1.5625rem] leading-tight font-bold">{formatEthiopianDate(from, locale)}</h1>
         <div className="flex items-center gap-2">
