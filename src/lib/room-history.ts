@@ -5,6 +5,7 @@ export type RoomMove = { stayId: string; at: string; from: string; to: string };
 /** `from` is the first night, `to` the day the room was left (or will be). */
 export type RoomSpan = { stayId: string; from: string; to: string };
 
+const DAY = 86_400_000;
 const later = (a: string, b: string) => (a > b ? a : b);
 
 /**
@@ -31,10 +32,13 @@ export function roomSpans(room: string, stays: readonly HistoryStay[], moves: re
   return spans.sort((a, b) => (a.from === b.from ? (a.to < b.to ? 1 : -1) : a.from < b.from ? 1 : -1));
 }
 
+/** A guest in the house past the planned day still has the room: for "who was here" and the nights slept, up to `today` and tonight. */
+export const withStillHere = <G extends RoomSpan & { status: string }>(spans: readonly G[], today: string): G[] =>
+  spans.map((g) => (g.status === "in_house" && g.to < today ? { ...g, to: new Date(Date.parse(today) + DAY).toISOString().slice(0, 10) } : g));
+
 /** Whether the guest had the room on that date: any time from the day he came to the day he left, both counted. */
 export const hadRoomOn = (span: RoomSpan, date: string) => span.from <= date && date <= span.to;
 
-const DAY = 86_400_000;
 /** Nights the room was slept in from `from` up to and without `to`. */
 export function nightsBetween(spans: readonly RoomSpan[], from: string, to: string): number {
   return spans.reduce((n, s) => {

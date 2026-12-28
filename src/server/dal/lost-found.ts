@@ -75,7 +75,7 @@ export async function recentStayChoices(today: string): Promise<StayChoiceDTO[]>
     .from("ht_stays")
     .select("id, check_out, customers(name), ht_rooms(number)")
     .in("status", ["in_house", "checked_out"])
-    .gte("check_out", addDays(today, -14))
+    .or(`check_out.gte.${addDays(today, -14)},status.eq.in_house`)
     .lte("check_in", today)
     .order("check_out", { ascending: false })
     .limit(200);

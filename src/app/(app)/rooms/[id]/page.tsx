@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { addDays, addisToday } from "@/lib/room-board";
-import { hadRoomOn, nightsBetween } from "@/lib/room-history";
+import { hadRoomOn, nightsBetween, withStillHere } from "@/lib/room-history";
 import { cn } from "@/lib/utils";
 import { getRoomHistory, type RoomGuestDTO } from "@/server/dal/room-history";
 import { getSession } from "@/server/dal/session";
@@ -36,7 +36,8 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
   const coming = guests.filter((g) => g.status === "reserved").reverse();
   const before = guests.filter((g) => g.status === "checked_out" || g.status === "moved");
   const shown = query.all === "1" ? before : before.slice(0, SHOWN);
-  const slept = nightsBetween(guests.filter((g) => g.status !== "reserved"), addDays(today, -DAYS), today);
+  const were = withStillHere(guests, today).filter((g) => g.status !== "reserved");
+  const slept = nightsBetween(were, addDays(today, -DAYS), today);
 
   const list = (rows: RoomGuestDTO[]) => (
     <ListSheet>
@@ -101,7 +102,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
 
       {on ? (
         <>
-          {section("on", t("onDay", { date: eth(on) }), guests.filter((g) => g.status !== "reserved" && hadRoomOn(g, on)), t("nobodyOn"))}
+          {section("on", t("onDay", { date: eth(on) }), guests.filter((g) => were.some((w) => w.stayId === g.stayId && w.from === g.from && hadRoomOn(w, on))), t("nobodyOn"))}
           <Link href={`/rooms/${room.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>{t("showAllGuests")}</Link>
         </>
       ) : (
