@@ -51,7 +51,7 @@ const data: TenantExportInput = {
     { id: "c1", name: "Tola B.", phone: "0911000000", credit_limit: 0, notes: null, created_at: "2026-11-02T09:00:00Z" },
     { id: "c2", name: "Sara K.", phone: null, credit_limit: 5000, notes: null, created_at: "2026-11-02T10:00:00Z" },
   ]),
-  balances: table([{ customer_id: "c2", balance: 300.456, oldest_debt_at: "2026-11-04T10:00:00Z" }]),
+  balances: table([{ customer_id: "c2", balance: 300.456 }]),
   payments: table([
     { id: "pay1", created_at: "2026-11-05T06:20:00Z", customer_id: "c1", amount: 1950, method: "telebirr", reference: null, ref_table: "ht_stays", ref_id: "s1", user_id: "u2" },
   ]),
@@ -135,7 +135,14 @@ describe("tenantExportSheets", () => {
     const guests = sheet("Guests");
     expect(guests[1][4]).toBe(0);
     expect(guests[2][4]).toBe(300.46);
-    expect(guests[2][5]).toBe("2026-11-04T10:00:00Z");
+    // The oldest debt still open, not the first one ever.
+    expect(guests[2][5]).toBeNull();
+    const ledger = table([
+      { id: "g1", created_at: "2026-10-01T10:00:00Z", customer_id: "c2", type: "debt", amount: 500, ref_table: "ht_stays" },
+      { id: "g2", created_at: "2026-10-02T10:00:00Z", customer_id: "c2", type: "repayment", amount: 500, ref_table: "payments" },
+      { id: "g3", created_at: "2026-11-04T10:00:00Z", customer_id: "c2", type: "debt", amount: 300.46, ref_table: "ht_stays" },
+    ]);
+    expect(tenantExportSheets({ ...data, ledger }, t, labels, "2026-11-30T12:00:00Z", 50000).find((s) => s.name === "Guests")!.rows[2][5]).toBe("2026-11-04T10:00:00Z");
   });
 
   it("builds a workbook from the sheets (a zip that starts with PK)", () => {
