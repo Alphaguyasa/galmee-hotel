@@ -75,7 +75,8 @@ export async function listBoardStays(from: string, days: number, today: string):
         .select("id, room_id, check_in, check_out, status, customers(name)")
         .in("status", ["reserved", "in_house", "checked_out"])
         .lt("check_in", rangeEnd)
-        .gt("check_out", rangeStart)
+        // Whoever leaves on the first day is on the lists of that day; a guest who should have left long ago is still here.
+        .or(`check_out.gte.${rangeStart},status.eq.in_house`)
         .order("check_in")
         .order("id")
         .range(from, to),

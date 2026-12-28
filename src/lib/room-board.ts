@@ -56,7 +56,16 @@ export function placeStays<T extends BoardStay>(stays: T[], windowStart: string,
 
 export type BoardStatus = "reserved" | "in_house" | "checked_out";
 
-export type SummaryStay = { checkIn: string; checkOut: string; status: BoardStatus };
+export type SummaryStay = { roomId: string; checkIn: string; checkOut: string; status: BoardStatus };
+
+/** In the house although the day of leaving has passed: nobody checked the guest out, so the room is not free. */
+const overdue = (s: { checkOut: string; status: BoardStatus }, today: string) => s.status === "in_house" && s.checkOut < today;
+
+/** For the board: an overdue guest keeps the room up to tonight, unless somebody else is written in for tonight. */
+export function keepOverdue<T extends SummaryStay>(stays: T[], today: string): T[] {
+  const tonight = new Set(stays.filter((s) => s.status !== "checked_out" && s.checkIn <= today && s.checkOut > today).map((s) => s.roomId));
+  return stays.map((s) => (overdue(s, today) ? { ...s, checkOut: tonight.has(s.roomId) ? today : addDays(today, 1) } : s));
+}
 
 export type BoardSummary = { inHouse: number; arrivals: number; dueOut: number; freeTonight: number };
 
@@ -65,16 +74,16 @@ export function boardSummary(stays: SummaryStay[], today: string, roomsInService
   let inHouse = 0;
   let arrivals = 0;
   let dueOut = 0;
-  let takenTonight = 0;
+  const takenTonight = new Set<string>();
   for (const s of stays) {
     if (s.status === "in_house") {
       inHouse += 1;
       if (s.checkOut <= today) dueOut += 1;
     }
     if (s.status === "reserved" && s.checkIn === today) arrivals += 1;
-    if (s.status !== "checked_out" && s.checkIn <= today && s.checkOut > today) takenTonight += 1;
+    if (overdue(s, today) || (s.status !== "checked_out" && s.checkIn <= today && s.checkOut > today)) takenTonight.add(s.roomId);
   }
-  return { inHouse, arrivals, dueOut, freeTonight: Math.max(roomsInService - takenTonight, 0) };
+  return { inHouse, arrivals, dueOut, freeTonight: Math.max(roomsInService - takenTonight.size, 0) };
 }
 
 /** First in-service room of a type with no stay over [checkIn, checkOut), or undefined. */

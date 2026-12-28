@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, addisToday, boardSummary, dayRange, firstFreeRoom, placeStays } from "./room-board";
+import { addDays, addisToday, boardSummary, dayRange, firstFreeRoom, keepOverdue, placeStays } from "./room-board";
 
 const stay = (id: string, checkIn: string, checkOut: string, roomId = "r1") => ({ id, roomId, checkIn, checkOut });
 
@@ -60,10 +60,10 @@ describe("boardSummary", () => {
   it("counts in-house, arrivals and rooms due out", () => {
     const s = boardSummary(
       [
-        { checkIn: "2026-11-06", checkOut: "2026-11-08", status: "in_house" },
-        { checkIn: "2026-11-07", checkOut: "2026-11-10", status: "in_house" },
-        { checkIn: "2026-11-08", checkOut: "2026-11-09", status: "reserved" },
-        { checkIn: "2026-11-01", checkOut: "2026-11-03", status: "checked_out" },
+        { roomId: "a", checkIn: "2026-11-06", checkOut: "2026-11-08", status: "in_house" },
+        { roomId: "b", checkIn: "2026-11-07", checkOut: "2026-11-10", status: "in_house" },
+        { roomId: "c", checkIn: "2026-11-08", checkOut: "2026-11-09", status: "reserved" },
+        { roomId: "d", checkIn: "2026-11-01", checkOut: "2026-11-03", status: "checked_out" },
       ],
       today,
       5,
@@ -71,8 +71,24 @@ describe("boardSummary", () => {
     expect(s).toEqual({ inHouse: 2, arrivals: 1, dueOut: 1, freeTonight: 3 });
   });
   it("never goes below zero free rooms", () => {
-    const s = boardSummary([{ checkIn: today, checkOut: "2026-11-09", status: "reserved" }], today, 0);
+    const s = boardSummary([{ roomId: "a", checkIn: today, checkOut: "2026-11-09", status: "reserved" }], today, 0);
     expect(s.freeTonight).toBe(0);
+  });
+});
+
+describe("a guest who should have left before today", () => {
+  const today = "2026-11-08";
+  const late = { roomId: "a", checkIn: "2026-11-01", checkOut: "2026-11-05", status: "in_house" as const };
+  const next = { roomId: "a", checkIn: today, checkOut: "2026-11-09", status: "reserved" as const };
+  it("is in the house, due out, and the room is not free, counted once", () => {
+    expect(boardSummary([late], today, 3)).toEqual({ inHouse: 1, arrivals: 0, dueOut: 1, freeTonight: 2 });
+    expect(boardSummary([late, next], today, 3)).toEqual({ inHouse: 1, arrivals: 1, dueOut: 1, freeTonight: 2 });
+  });
+  it("stays on the board up to tonight, and never lies over the next guest", () => {
+    expect(keepOverdue([late], today)[0].checkOut).toBe("2026-11-09");
+    expect(keepOverdue([late, next], today).map((s) => s.checkOut)).toEqual([today, "2026-11-09"]);
+    const leavesToday = { ...late, checkOut: today };
+    expect(keepOverdue([leavesToday], today)).toEqual([leavesToday]);
   });
 });
 

@@ -20,7 +20,7 @@ export function housekeepingSheet(rooms: HkRoom[], stays: HkStay[], today: strin
   for (const r of rooms) {
     if (!r.inService) continue;
     const mine = live.filter((s) => s.roomId === r.id);
-    const leaving = mine.find((s) => s.checkOut === today && (s.status === "in_house" || s.status === "checked_out"));
+    const leaving = mine.find((s) => (s.status === "in_house" && s.checkOut <= today) || (s.status === "checked_out" && s.checkOut === today));
     const arriving = mine.some((s) => s.checkIn === today && s.status === "reserved");
     const staying = mine.some((s) => s.status === "in_house" && s.checkIn < today && s.checkOut > today);
     let task: HkTask | null = null;

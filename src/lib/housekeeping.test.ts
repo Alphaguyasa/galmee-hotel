@@ -25,6 +25,10 @@ describe("housekeepingSheet", () => {
     ]);
   });
 
+  it("keeps a room on the sheet whose guest should have left before today and is still in it", () => {
+    const late = housekeepingSheet([{ id: "a", number: "1", typeName: "Twin", inService: true, dirty: false }], [{ roomId: "a", checkIn: "2026-12-01", checkOut: "2026-12-05", status: "in_house" }], today);
+    expect(late.map((r) => [r.task, r.departed])).toEqual([["afterDeparture", false]]);
+  });
   it("says whether the guest has already left, and skips rooms out of service", () => {
     expect(rows.find((r) => r.number === "101")?.departed).toBe(true);
     expect(rows.find((r) => r.number === "110")?.departed).toBe(false);

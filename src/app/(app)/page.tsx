@@ -10,7 +10,7 @@ import { BOARD_DAYS, RoomBoard } from "@/components/hotel/room-board";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
-import { addDays, addisToday, boardSummary, dayRange } from "@/lib/room-board";
+import { addDays, addisToday, boardSummary, dayRange, keepOverdue } from "@/lib/room-board";
 import { cn } from "@/lib/utils";
 import { getPendingSync, listBoardStays, listRooms } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
@@ -63,7 +63,7 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
     { label: t("arrivals"), value: summary.arrivals },
     { label: t("dueOut"), value: summary.dueOut },
   ];
-  const windowed = stays.filter((s) => s.checkIn < addDays(from, BOARD_DAYS) && s.checkOut > from);
+  const windowed = keepOverdue(stays, today).filter((s) => s.checkIn < addDays(from, BOARD_DAYS) && s.checkOut > from);
   const dirtyRooms = rooms.filter((r) => r.dirty && r.inService);
   const navClass = cn(buttonVariants({ variant: "outline", size: "icon" }), "bg-card");
 
