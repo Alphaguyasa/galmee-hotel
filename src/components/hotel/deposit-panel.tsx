@@ -12,6 +12,7 @@ import { formatClock } from "@/lib/clock";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import type { DepositDTO, DepositSettingsDTO } from "@/server/dal/deposits";
+import { TapForm } from "@/components/galmee/tap-form";
 
 /** On a reservation: ask for a Telebirr deposit, note when it arrived, or stop waiting for it. */
 export async function DepositPanel({
@@ -69,11 +70,11 @@ export async function DepositPanel({
               </p>
             </div>
           </ActionForm>
-          <form action={cancelDepositAction.bind(null, stay, deposit.id)}>
+          <TapForm action={cancelDepositAction.bind(null, stay, deposit.id)}>
             <Button type="submit" variant="ghost" className="h-auto min-h-11 justify-start px-0 text-left whitespace-normal underline underline-offset-4">
               {t("stop")}
             </Button>
-          </form>
+          </TapForm>
         </>
       ) : (
         <>

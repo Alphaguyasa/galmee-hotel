@@ -46,6 +46,7 @@ import { getRegisterSuggestions, getSiteSettings, getStay, guestsStillIn, hadOth
 import { getSession } from "@/server/dal/session";
 import { hasWaitlist } from "@/server/dal/waitlist";
 import { uuidParam } from "@/server/validation";
+import { TapForm } from "@/components/galmee/tap-form";
 
 export default async function StayPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -417,11 +418,11 @@ export default async function StayPage({ params }: { params: Promise<{ id: strin
                 <div className="flex items-center gap-2">
                   <span className="num">{birr(c.amount)}</span>
                   {canManage && c.reversible && stay.status === "in_house" ? (
-                    <form action={reverseChargeAction.bind(null, stay.id, c.id)}>
+                    <TapForm action={reverseChargeAction.bind(null, stay.id, c.id)}>
                       <Button type="submit" variant="ghost" size="sm" className="h-12 text-destructive">
                         {t("reverse")}
                       </Button>
-                    </form>
+                    </TapForm>
                   ) : null}
                 </div>
               </li>

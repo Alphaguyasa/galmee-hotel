@@ -22,6 +22,7 @@ import { seasonState } from "@/lib/rate-plans";
 import { addisToday } from "@/lib/room-board";
 import { listRatePlans } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { TapForm } from "@/components/galmee/tap-form";
 
 export default async function RatesPage() {
   const { profile } = await getSession();
@@ -122,17 +123,17 @@ export default async function RatesPage() {
                 {plan.isDefault ? null : (
                   <div className="flex flex-wrap gap-2">
                     {plan.seasonFrom ? null : (
-                      <form action={makeRatePlanDefaultAction.bind(null, plan.id)}>
+                      <TapForm action={makeRatePlanDefaultAction.bind(null, plan.id)}>
                         <Button type="submit" variant="outline" className="h-12 bg-card">
                           {t("makeUsual")}
                         </Button>
-                      </form>
+                      </TapForm>
                     )}
-                    <form action={setRatePlanActiveAction.bind(null, plan.id, !plan.active)}>
+                    <TapForm action={setRatePlanActiveAction.bind(null, plan.id, !plan.active)}>
                       <Button type="submit" variant="ghost" className="h-12">
                         {plan.active ? t("switchOff") : t("switchOn")}
                       </Button>
-                    </form>
+                    </TapForm>
                   </div>
                 )}
               </li>

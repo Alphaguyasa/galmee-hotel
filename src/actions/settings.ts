@@ -8,11 +8,18 @@ import * as hotel from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
 import { roomNumbers } from "@/lib/room-numbers";
 import { editRoomSchema, editRoomTypeSchema, formToObject, ratePlanPriceSchema, ratePlanSchema, ratePlanSeasonSchema, rateSchema, roomSchema, roomToFixSchema, roomTypeSchema, siteSchema, uuidParam } from "@/server/validation";
+import { getTranslations } from "next-intl/server";
+import type { TapAnswer } from "@/components/galmee/tap-form";
 
 // RLS already limits these writes to owners and managers; this returns a clear message first.
 async function requireManager(): Promise<boolean> {
   const { profile } = await getSession();
   return profile.role !== "staff";
+}
+
+/** A button's answer: nothing when it worked, else the reason in the reader's language. */
+async function tapped(result: hotel.MutationResult): Promise<TapAnswer> {
+  return result.ok ? undefined : { error: (await getTranslations("errors"))(result.error, { who: "" }) };
 }
 
 function refresh() {
@@ -78,19 +85,21 @@ export async function setRatePlanSeasonAction(_prev: ActionState, formData: Form
   return { done: true };
 }
 
-export async function setRatePlanActiveAction(plan: string, active: boolean): Promise<void> {
+export async function setRatePlanActiveAction(plan: string, active: boolean): Promise<TapAnswer> {
   if (!(await requireManager())) redirect("/");
   if (!uuidParam.safeParse(plan).success) return;
-  await hotel.setRatePlanActive(plan, active);
+  const result = await hotel.setRatePlanActive(plan, active);
   refresh();
+  return tapped(result);
 }
 
-export async function makeRatePlanDefaultAction(plan: string): Promise<void> {
+export async function makeRatePlanDefaultAction(plan: string): Promise<TapAnswer> {
   if (!(await requireManager())) redirect("/");
   if (!uuidParam.safeParse(plan).success) return;
-  await hotel.makeRatePlanDefault(plan);
+  const result = await hotel.makeRatePlanDefault(plan);
   refresh();
   revalidatePath("/h/[slug]", "page");
+  return tapped(result);
 }
 
 export async function addRoomAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -137,11 +146,12 @@ export async function editRoomTypeAction(_prev: ActionState, formData: FormData)
   return { done: true };
 }
 
-export async function setRoomServiceAction(room: string, inService: boolean): Promise<void> {
+export async function setRoomServiceAction(room: string, inService: boolean): Promise<TapAnswer> {
   if (!(await requireManager())) redirect("/");
   if (!uuidParam.safeParse(room).success) return;
-  await hotel.setRoomInService(room, inService);
+  const result = await hotel.setRoomInService(room, inService);
   refresh();
+  return tapped(result);
 }
 
 export async function saveSiteAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

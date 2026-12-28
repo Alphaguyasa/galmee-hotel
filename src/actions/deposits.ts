@@ -6,6 +6,14 @@ import type { ActionState } from "@/actions/stays";
 import * as deposits from "@/server/dal/deposits";
 import { getSession, getUserId } from "@/server/dal/session";
 import { depositConfirmSchema, depositRequestSchema, depositSettingsSchema, formToObject, telegramChat, uuidParam } from "@/server/validation";
+import { getTranslations } from "next-intl/server";
+import type { TapAnswer } from "@/components/galmee/tap-form";
+import type { MutationResult } from "@/server/dal/hotel";
+
+/** A button's answer: nothing when it worked, else the reason in the reader's language. */
+async function tapped(result: MutationResult): Promise<TapAnswer> {
+  return result.ok ? undefined : { error: (await getTranslations("errors"))(result.error, { who: "" }) };
+}
 
 function refresh(stay: string) {
   revalidatePath("/");
@@ -33,11 +41,12 @@ export async function confirmDepositAction(_prev: ActionState, formData: FormDat
   return { done: true };
 }
 
-export async function cancelDepositAction(stay: string, deposit: string): Promise<void> {
+export async function cancelDepositAction(stay: string, deposit: string): Promise<TapAnswer> {
   if (!(await getUserId())) redirect("/login");
   if (!uuidParam.safeParse(stay).success || !uuidParam.safeParse(deposit).success) return;
-  await deposits.cancelDeposit(deposit);
+  const result = await deposits.cancelDeposit(deposit);
   refresh(stay);
+  return tapped(result);
 }
 
 export async function saveDepositSettingsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

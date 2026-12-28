@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { listOpenDeposits } from "@/server/dal/deposits";
 import { listBoardStays, listNewRequests, listOfferRooms, listRatePlans } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { TapForm } from "@/components/galmee/tap-form";
 
 export default async function RequestsPage() {
   const [requests, deposits, t, tDeposit, locale] = await Promise.all([
@@ -67,11 +68,11 @@ export default async function RequestsPage() {
                 <Link href={`/stays/new?request=${r.id}`} prefetch={false} className={buttonVariants()}>
                   {t("confirm")}
                 </Link>
-                <form action={declineRequestAction.bind(null, r.id)} className="grid">
+                <TapForm action={declineRequestAction.bind(null, r.id)} className="grid">
                   <Button type="submit" variant="outline">
                     {t("decline")}
                   </Button>
-                </form>
+                </TapForm>
               </div>
             </li>
           ))}

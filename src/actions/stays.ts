@@ -15,6 +15,8 @@ import {
   reversePaymentSchema,
   uuidParam,
 } from "@/server/validation";
+import { getTranslations } from "next-intl/server";
+import type { TapAnswer } from "@/components/galmee/tap-form";
 
 /** `error` is a key in the `errors` message namespace. */
 export type ActionState = { error?: string; /** The name an error speaks of. */ who?: string; done?: boolean } | undefined;
@@ -22,6 +24,11 @@ export type ActionState = { error?: string; /** The name an error speaks of. */ 
 // Server Actions are public endpoints: every one checks the login, validates, and the RPCs re-check tenant and role.
 async function requireLogin() {
   if (!(await getUserId())) redirect("/login");
+}
+
+/** A button's answer: nothing when it worked, else the reason in the reader's language. */
+async function tapped(result: hotel.MutationResult): Promise<TapAnswer> {
+  return result.ok ? undefined : { error: (await getTranslations("errors"))(result.error, { who: "" }) };
 }
 
 function refresh(stay: string) {
@@ -47,11 +54,12 @@ export async function createStayAction(_prev: ActionState, formData: FormData): 
   redirect(`/stays/${result.data}`);
 }
 
-export async function reverseChargeAction(stay: string, charge: string): Promise<void> {
+export async function reverseChargeAction(stay: string, charge: string): Promise<TapAnswer> {
   await requireLogin();
   if (!uuidParam.safeParse(stay).success || !uuidParam.safeParse(charge).success) return;
-  await hotel.reverseCharge(charge);
+  const result = await hotel.reverseCharge(charge);
   refresh(stay);
+  return tapped(result);
 }
 
 export async function reversePaymentAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -117,11 +125,12 @@ export async function loadDemoDataAction(): Promise<ActionState> {
   return { done: true };
 }
 
-export async function declineRequestAction(id: string): Promise<void> {
+export async function declineRequestAction(id: string): Promise<TapAnswer> {
   await requireLogin();
   if (!uuidParam.safeParse(id).success) return;
-  await hotel.declineRequest(id);
+  const result = await hotel.declineRequest(id);
   revalidatePath("/requests");
+  return tapped(result);
 }
 
 /** Closes the hotel day and opens the night report, ready to print. */

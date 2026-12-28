@@ -18,6 +18,7 @@ import { getHouse } from "@/server/dal/house";
 import { getDepositSettings } from "@/server/dal/deposits";
 import { getSiteSettings, listRoomSettings, listRoomTypes } from "@/server/dal/hotel";
 import { getSession } from "@/server/dal/session";
+import { TapForm } from "@/components/galmee/tap-form";
 
 export default async function SettingsPage() {
   const { profile, tenant } = await getSession();
@@ -158,11 +159,11 @@ export default async function SettingsPage() {
                         </select>
                       </div>
                     </ActionForm>
-                    <form action={setRoomServiceAction.bind(null, room.id, !room.inService)}>
+                    <TapForm action={setRoomServiceAction.bind(null, room.id, !room.inService)}>
                       <Button type="submit" variant="ghost" className="h-auto min-h-12 px-0 underline underline-offset-4">
                         {room.inService ? t("takeOut") : t("putBack")}
                       </Button>
-                    </form>
+                    </TapForm>
                   </div>
                 </details>
               </li>
