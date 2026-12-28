@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, addisToday, boardSummary, dayRange, firstFreeRoom, keepOverdue, placeStays } from "./room-board";
+import { addDays, addisToday, addOverdueNights, boardSummary, dayRange, firstFreeRoom, keepOverdue, placeStays, stillHere } from "./room-board";
 
 const stay = (id: string, checkIn: string, checkOut: string, roomId = "r1") => ({ id, roomId, checkIn, checkOut });
 
@@ -89,6 +89,19 @@ describe("a guest who should have left before today", () => {
     expect(keepOverdue([late, next], today).map((s) => s.checkOut)).toEqual([today, "2026-11-09"]);
     const leavesToday = { ...late, checkOut: today };
     expect(keepOverdue([leavesToday], today)).toEqual([leavesToday]);
+  });
+});
+
+describe("nights of a guest who should have left", () => {
+  const today = "2026-11-08";
+  const late = { checkIn: "2026-11-01", checkOut: "2026-11-05", status: "in_house" };
+  it("counts them as slept, tonight too, and leaves everybody else alone", () => {
+    expect(stillHere(late, today).checkOut).toBe("2026-11-09");
+    for (const s of [{ ...late, checkOut: today }, { ...late, checkOut: "2026-11-12" }, { ...late, status: "checked_out" }]) expect(stillHere(s, today)).toBe(s);
+  });
+  it("puts them into the days of the report the database left out", () => {
+    const days = ["2026-11-04", "2026-11-05", "2026-11-08", "2026-11-09"].map((day) => ({ day, occupied: 1 }));
+    expect(addOverdueNights(days, [late, { ...late, checkOut: "2026-11-12" }], today).map((d) => d.occupied)).toEqual([1, 2, 2, 1]);
   });
 });
 

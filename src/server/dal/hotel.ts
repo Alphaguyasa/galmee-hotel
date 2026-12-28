@@ -8,7 +8,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { hotelErrorKey, type HotelErrorKey } from "@/lib/hotel-errors";
 import type { BoardStatus } from "@/lib/room-board";
-import { addDays } from "@/lib/room-board";
+import { addDays, addisToday, addOverdueNights, stillHere } from "@/lib/room-board";
 import { parseNightReport, type NightReport } from "@/lib/night-audit";
 import { recentDistinct, type RegisterSuggestionsDTO } from "@/lib/guest-register";
 import { breakfastList, type BreakfastList } from "@/lib/breakfast";
@@ -765,7 +765,15 @@ export async function dailyReport(from: string, to: string): Promise<ReportDayDT
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("ht_daily_report", { p_from: from, p_to: to });
   if (error) throw new Error("report_unavailable");
-  return (data ?? []).map((d) => ({ ...d, income: Number(d.income) }));
+  const { rows } = await readPages(
+    (a, b) => supabase.from("ht_stays").select("id, check_in, check_out, status").eq("status", "in_house").lte("check_out", to).order("id").range(a, b),
+    10_000,
+  );
+  return addOverdueNights(
+    (data ?? []).map((d) => ({ ...d, income: Number(d.income) })),
+    rows.map((s) => ({ checkIn: s.check_in, checkOut: s.check_out, status: s.status })),
+    addisToday(),
+  );
 }
 
 export type RequestDTO = {
@@ -985,11 +993,11 @@ async function listStaysBetween(from: string, to: string): Promise<ForecastStay[
       .select("id, check_in, check_out, status")
       .in("status", ["reserved", "in_house", "checked_out"])
       .lt("check_in", to)
-      .gt("check_out", from)
+      .or(`check_out.gt.${from},status.eq.in_house`)
       .order("id")
       .range(page * PAGE, page * PAGE + PAGE - 1);
     if (error) throw new Error("stays_unavailable");
-    for (const s of data ?? []) stays.push({ checkIn: s.check_in, checkOut: s.check_out, status: s.status });
+    for (const s of data ?? []) stays.push(stillHere({ checkIn: s.check_in, checkOut: s.check_out, status: s.status }, addisToday()));
     if ((data ?? []).length < PAGE) break;
   }
   return stays;
@@ -1002,10 +1010,10 @@ export async function listEarningStays(from: string, to: string): Promise<Earnin
     (first, last) =>
       supabase
         .from("ht_stays")
-        .select("id, check_in, check_out, nightly_rate, final_room_total, source, ht_rooms(room_type_id)")
+        .select("id, check_in, check_out, status, nightly_rate, final_room_total, source, ht_rooms(room_type_id)")
         .in("status", ["in_house", "checked_out"])
         .lte("check_in", to)
-        .gt("check_out", from)
+        .or(`check_out.gt.${from},status.eq.in_house`)
         .order("id")
         .range(first, last),
     20_000,
@@ -1014,7 +1022,7 @@ export async function listEarningStays(from: string, to: string): Promise<Earnin
     roomTypeId: s.ht_rooms?.room_type_id ?? "",
     source: s.source,
     checkIn: s.check_in,
-    checkOut: s.check_out,
+    checkOut: stillHere({ checkOut: s.check_out, status: s.status }, addisToday()).checkOut,
     nightlyRate: Number(s.nightly_rate),
     finalRoomTotal: s.final_room_total === null || s.final_room_total === undefined ? null : Number(s.final_room_total),
   }));

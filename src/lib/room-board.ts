@@ -61,6 +61,15 @@ export type SummaryStay = { roomId: string; checkIn: string; checkOut: string; s
 /** In the house although the day of leaving has passed: nobody checked the guest out, so the room is not free. */
 const overdue = (s: { checkOut: string; status: BoardStatus }, today: string) => s.status === "in_house" && s.checkOut < today;
 
+/** For counting nights: an overdue guest has slept here every night up to now and has the room tonight, as the bill counts. */
+export const stillHere = <T extends { checkOut: string; status: string }>(s: T, today: string): T => (s.status === "in_house" && s.checkOut < today ? { ...s, checkOut: addDays(today, 1) } : s);
+
+/** Adds the nights of overdue guests to the days of the report, which the database counts by the planned day of leaving. */
+export function addOverdueNights<D extends { day: string; occupied: number }>(days: readonly D[], inHouse: readonly { checkIn: string; checkOut: string; status: string }[], today: string): D[] {
+  const late = inHouse.filter((s) => stillHere(s, today) !== s);
+  return days.map((d) => ({ ...d, occupied: d.occupied + (d.day <= today ? late.filter((s) => s.checkOut <= d.day).length : 0) }));
+}
+
 /** For the board: an overdue guest keeps the room up to tonight, unless somebody else is written in for tonight. */
 export function keepOverdue<T extends SummaryStay>(stays: T[], today: string): T[] {
   const tonight = new Set(stays.filter((s) => s.status !== "checked_out" && s.checkIn <= today && s.checkOut > today).map((s) => s.roomId));
